@@ -29,17 +29,18 @@ body{font-family:'Spline Sans',system-ui,sans-serif;background:var(--paper);colo
 .nav button{width:100%;text-align:left;background:none;border:none;color:#c3d2e0;font:500 14px 'Spline Sans',sans-serif;padding:9px 12px;border-radius:9px;cursor:pointer;display:flex;align-items:center;gap:10px}
 .nav button:hover{background:rgba(255,255,255,.07);color:#fff}
 .nav button.active{background:var(--gold);color:#1a1206;font-weight:600}
-.nav button.locked{opacity:.55}
+.nav button.locked{color:#9fb3c6}
 .nav .ico{width:22px;text-align:center;font-size:12px;font-weight:700;opacity:.9}
-.nav .tag{margin-left:auto;font-size:10.5px;opacity:.75}
-.nav-sec{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#7c93a8;padding:16px 16px 6px}
+.nav .tag{margin-left:auto;font-size:10.5px;color:#b7c7d6;text-align:right;line-height:1.2}
+.nav button.active .tag{color:#1a1206}
+.nav-sec{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:#a9bccd;padding:16px 16px 6px}
 .main{flex:1;min-width:0;display:flex;flex-direction:column}
 .topbar{display:none;background:var(--navy);color:#fff;padding:12px 16px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40}
 .topbar .crest{font-family:'Fraunces',serif;font-weight:800;font-size:18px}
 .topbar .crest em{color:var(--gold-soft);font-style:normal}
 .burger{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;padding:6px 11px;font-size:17px;cursor:pointer}
 .content{flex:1;padding:44px 52px 90px;max-width:900px;width:100%;margin:0 auto}
-.eyebrow{font-size:11.5px;letter-spacing:2.6px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px}
+.eyebrow{font-size:11.5px;letter-spacing:2.6px;text-transform:uppercase;color:#8a5f1c;font-weight:600;margin-bottom:8px}
 h1.page{font-family:'Fraunces',serif;font-weight:800;font-size:40px;line-height:1.08;letter-spacing:-.8px;margin-bottom:12px}
 .lede{font-size:17.5px;color:var(--ink-soft);max-width:66ch;margin-bottom:30px}
 h2.sec{font-family:'Fraunces',serif;font-weight:800;font-size:26px;margin:44px 0 12px;letter-spacing:-.4px;padding-bottom:8px;border-bottom:2px solid var(--line);scroll-margin-top:70px}
@@ -76,7 +77,7 @@ table.t td{padding:9px 11px;border-bottom:1px solid var(--line-soft);vertical-al
 .bar{height:8px;background:var(--line-soft);border-radius:99px;overflow:hidden}
 .bar>i{display:block;height:100%;background:var(--teal)}
 .toc{columns:2;column-gap:28px;margin:0 0 10px}
-.toc a{display:block;padding:3px 0;text-decoration:none;color:var(--navy);font-size:14.5px;break-inside:avoid}
+.toc a{display:block;padding:6px 0;text-decoration:none;color:var(--navy);font-size:14.5px;break-inside:avoid}
 .toc a.done::after{content:" ✓";color:var(--green);font-weight:700}
 .secdone{margin:18px 0 6px}
 .secdone label{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--ink-soft);cursor:pointer}
@@ -104,14 +105,41 @@ details.say[open] summary{margin-bottom:8px}
 .face .front-t{font-family:'Fraunces',serif;font-size:24px;font-weight:600;text-align:center}
 .face .hint{font-size:12px;color:var(--ink-soft);text-align:center;margin-top:12px}
 .hidden{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line-soft)}
 .check input{margin-top:5px;width:18px;height:18px;flex-shrink:0}
 .small{font-size:13px;color:var(--ink-soft)}
+:focus-visible{outline:3px solid var(--navy-2);outline-offset:2px;border-radius:6px}
+.sidebar :focus-visible,.topbar :focus-visible{outline-color:var(--gold-soft)}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--gold);color:#1a1206;font-weight:700;padding:10px 16px;border-radius:10px;text-decoration:none}
+.skip:focus{top:12px}
+a.pill{padding:6px 12px;text-decoration:none}
+a.pill:hover{background:var(--line)}
+h1.page:focus{outline:none}
+.scrim{display:none}
+/* outside-course rows */
+details.watch{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details.watch>summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:12px 16px}
+details.watch>summary::-webkit-details-marker{display:none}
+details.watch>summary::before{content:"▸";color:var(--navy-2);font-size:13px;transition:transform .15s}
+details.watch[open]>summary::before{transform:rotate(90deg)}
+details.watch .w-t{flex:1;min-width:0}
+details.watch .w-t strong{display:block;color:var(--navy);font-weight:600;line-height:1.35}
+details.watch .w-meta{font-size:12px;color:var(--ink-soft)}
+details.watch .w-done{font-size:12px;font-weight:700;color:var(--green);white-space:nowrap}
+details.watch .w-body{padding:0 16px 14px}
+details.watch.is-done>summary strong{color:var(--ink-soft)}
+.kbd{font:600 11px 'Spline Sans Mono',monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--card)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:90;transition:opacity .18s,transform .18s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flash-in,.toast,.sidebar,details.watch>summary::before{transition:none!important}}
 .video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000;margin:8px 0 14px}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media(max-width:880px){
-  .sidebar{position:fixed;left:-280px;z-index:60;transition:left .2s;width:270px}
-  body.nav-open .sidebar{left:0;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+  .sidebar{position:fixed;left:-280px;z-index:60;transition:left .2s,visibility .2s;width:270px;visibility:hidden}
+  body.nav-open .sidebar{left:0;visibility:visible}
+  body.nav-open .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:55}
+  .burger{min-width:44px;min-height:40px}
   .topbar{display:flex}
   .content{padding:24px 18px 70px}
   h1.page{font-size:30px}
@@ -123,20 +151,23 @@ details.say[open] summary{margin-bottom:8px}
 </style>
 </head>
 <body>
+<a class="skip" href="#view" id="skip">Skip to content</a>
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <div class="brand"><div class="crest">AI Project <em>Manager</em></div><div class="sub">Interactive course · 6 modules</div></div>
-    <ul class="nav" id="nav"></ul>
+    <nav aria-label="Course"><ul class="nav" id="nav"></ul></nav>
   </aside>
+  <div class="scrim" id="scrim"></div>
   <div class="main">
-    <div class="topbar"><div class="crest">AI Project <em>Manager</em></div><button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button></div>
-    <main class="content" id="view"></main>
+    <div class="topbar"><div class="crest">AI Project <em>Manager</em></div><button class="burger" id="burger" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">☰</button></div>
+    <main class="content" id="view" tabindex="-1"></main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>
 </div>
 <script>
 /* ============ COURSE CONTENT ============ */
 const COURSE = {
-  version: "2.1 · Modules 1–2 · 16 Dec 2026",
+  version: "2.2 · Modules 1–2 · 17 Dec 2026",
   scenario: {
     name: "Meridia",
     project: "Meridia triage tool"
@@ -2137,19 +2168,42 @@ const NAV = [
   {sec:'More'}, {v:'sources', ico:'§', t:'Sources'}, {v:'settings', ico:'⚙', t:'Progress & settings'}
 ];
 function buildNav(){
-  $('#nav').innerHTML = NAV.map(n => n.sec ? `<li class="nav-sec">${n.sec}</li>` :
-    `<li><button data-v="${n.v}" class="${n.locked?'locked':''}"><span class="ico">${n.ico}</span><span>${esc(n.t)}</span>${n.tag?`<span class="tag">${esc(n.tag)}</span>`:''}</button></li>`).join('');
+  $('#nav').innerHTML = NAV.map(n => n.sec ? `<li class="nav-sec" aria-hidden="true">${n.sec}</li>` :
+    `<li><button data-v="${n.v}" class="${n.locked?'locked':''}"${n.locked?` aria-label="${esc(n.t)}, opens ${esc(n.tag)}"`:''}><span class="ico" aria-hidden="true">${n.ico}</span><span>${esc(n.t)}</span>${n.tag?`<span class="tag" aria-hidden="true">${esc(n.tag)}</span>`:''}</button></li>`).join('');
   $('#nav').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) go(b.dataset.v); });
+  $('#burger').addEventListener('click', () => setNav(!document.body.classList.contains('nav-open')));
+  $('#scrim').addEventListener('click', () => setNav(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('nav-open')) { setNav(false); $('#burger').focus(); } });
+  $('#skip').addEventListener('click', e => { e.preventDefault(); const h = $('#view h1') || $('#view'); h.setAttribute('tabindex','-1'); h.focus(); });
+  window.addEventListener('popstate', () => { const v = fromHash(); if (v) go(v, {push:false}); });
 }
-function go(v){
+function setNav(open){
+  document.body.classList.toggle('nav-open', open);
+  $('#burger').setAttribute('aria-expanded', String(open));
+  $('#burger').setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  if (open) { const a = $('#nav button.active') || $('#nav button'); a && a.focus(); }
+}
+const validView = v => { if (!v) return false; const [n, a] = v.split(':'); return !!RENDER[n] && (n !== 'module' || MODULES.some(m => m.id === a)); };
+const fromHash = () => { const v = decodeURIComponent(location.hash.slice(1)); return validView(v) ? v : null; };
+const TITLES = { home:'Home', quiz:'Question drill', flashcards:'Flashcards', radar:'What employers ask', gate:'Exit gate', sources:'Sources', settings:'Progress & settings', python:'Python (CS50P)', academy:'Claude Academy' };
+let firstRender = true;
+function go(v, opts = {}){
+  if (!validView(v)) v = 'home';
   state.last = v; save();
-  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.v === v));
-  document.body.classList.remove('nav-open');
+  if (opts.push !== false && location.hash !== '#' + v) history.pushState(null, '', '#' + v);
+  document.querySelectorAll('#nav button').forEach(b => { const on = b.dataset.v === v; b.classList.toggle('active', on); if (on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+  setNav(false);
   const [name, arg] = v.split(':');
   const c = $('#view');
   (RENDER[name] || RENDER.home)(c, arg);
+  const mod = name === 'module' ? MODULES.find(m => m.id === arg) : null;
+  document.title = (mod ? `Module ${mod.n}: ${mod.title}` : (TITLES[name] || 'Home')) + ' · AI Project Manager';
   window.scrollTo(0,0);
+  if (!firstRender) { const h = c.querySelector('h1'); if (h) { h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); } }
+  firstRender = false;
 }
+let toastT;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800); }
 
 /* ---------- helpers ---------- */
 const modProgress = m => { if (!m.sections) return 0; const d = state.done[m.id] || {}; return Math.round(100 * m.sections.filter(s => d[s.id]).length / m.sections.length); };
@@ -2168,7 +2222,7 @@ RENDER.home = c => {
   <h1 class="page">Learn it well enough to explain it to a steering committee.</h1>
   <p class="lede">Six modules over eleven weeks, from how language models work to delivering an AI project in a regulated company. Every concept is taught through one running project, the <strong>triage tool</strong> at Meridia, a fictional Belgian motor and home insurer, where you are the project manager. It is the same company as your portfolio piece, the Meridia AI delivery pack.</p>
   <div class="grid">
-    <div class="card"><div class="eyebrow">This week</div><h3 class="sub" style="margin-top:0">Module ${m1.n} · ${esc(m1.title)}</h3><div class="bar" style="margin:8px 0 10px"><i style="width:${modProgress(m1)}%"></i></div><p class="small">${modProgress(m1)}% of sections done</p><button class="btn btn-primary" data-go="module:${m1.id}">Continue</button></div>
+    <div class="card"><div class="eyebrow">This week</div><h3 class="sub" style="margin-top:0">Module ${m1.n} · ${esc(m1.title)}</h3><div class="bar" style="margin:8px 0 10px"><i style="width:${modProgress(m1)}%"></i></div><p class="small">${modProgress(m1)}% of sections done${WATCH.some(w => w.m === m1.n) ? ` · outside courses: ${watchCount(WATCH.filter(w => w.m === m1.n))}` : ''}</p><button class="btn btn-primary" data-go="module:${m1.id}">Continue</button></div>
     <div class="card"><div class="eyebrow">Practice</div><p style="margin-bottom:6px"><strong>${ans}</strong> questions answered · <strong>${pct}%</strong> correct</p><p class="small">${dueMistakes().length} mistakes due · ${dueCards().length} flashcards due</p><div class="row"><button class="btn btn-ghost" data-go="quiz">Drill</button><button class="btn btn-ghost" data-go="flashcards">Flashcards</button></div></div>
   </div>
   <h2 class="sec">How each week works</h2>
@@ -2188,16 +2242,29 @@ RENDER.home = c => {
 function bindGo(c){ c.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); go(el.dataset.go); })); }
 
 /* ---------- outside courses ---------- */
-const watchCard = w => `<div class="card"><div class="row" style="justify-content:space-between"><div class="eyebrow">${esc(w.src)} · ${esc(w.wk)}</div>${w.mins ? `<span class="pill">${w.mins >= 60 ? Math.round(w.mins/60) + ' h' : w.mins + ' min'}</span>` : ''}</div>
-  <h3 class="sub" style="margin-top:2px">${esc(w.t)}</h3>
-  ${w.yt ? `<div class="video"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${esc(w.yt)}" allowfullscreen title="${esc(w.t)}"></iframe></div>` : ''}
+const watchCard = w => `<details class="watch${state.watch[w.k] ? ' is-done' : ''}" data-wk="${esc(w.k)}">
+  <summary><span class="w-t"><strong>${esc(w.t)}</strong><span class="w-meta">${esc(w.src)} · ${esc(w.wk)}${w.mins ? ' · ' + (w.mins >= 60 ? Math.round(w.mins/60) + ' h' : w.mins + ' min') : ''}${w.yt ? ' · video' : ' · course'}</span></span><span class="w-done"${state.watch[w.k] ? '' : ' hidden'}>✓ Done</span></summary>
+  <div class="w-body">
+  ${w.yt ? `<div class="video" data-yt="${esc(w.yt)}" data-title="${esc(w.t)}"></div>` : ''}
   <p style="margin:6px 0"><strong>Why:</strong> ${esc(w.why)}</p>
   <p style="margin:6px 0"><strong>Do:</strong> ${esc(w.do)}</p>
-  <div class="row" style="margin-top:8px"><a class="pill" href="${esc(w.url)}" target="_blank" rel="noopener">${w.src === 'CS50P' ? 'Week page' : (w.yt ? 'Lesson page' : 'Open course')}</a>${w.ps ? `<a class="pill" href="${esc(w.ps)}" target="_blank" rel="noopener">Problem set</a>` : ''}${w.notes ? `<a class="pill" href="${esc(w.notes)}" target="_blank" rel="noopener">Notes</a>` : ''}${w.course && w.yt ? `<span class="pill">${esc(w.course)}</span>` : ''}</div>
-  <div class="secdone"><label><input type="checkbox" data-w="${esc(w.k)}" ${state.watch[w.k] ? 'checked' : ''}> Done</label></div></div>`;
+  <div class="row" style="margin-top:8px"><a class="pill" href="${esc(w.url)}" target="_blank" rel="noopener">${w.src === 'CS50P' ? 'Week page' : (w.yt ? 'Lesson page' : 'Open course')}<span class="sr-only"> (opens in a new tab)</span></a>${w.ps ? `<a class="pill" href="${esc(w.ps)}" target="_blank" rel="noopener">Problem set</a>` : ''}${w.notes ? `<a class="pill" href="${esc(w.notes)}" target="_blank" rel="noopener">Notes</a>` : ''}</div>
+  <div class="secdone"><label><input type="checkbox" data-w="${esc(w.k)}" ${state.watch[w.k] ? 'checked' : ''}> Done</label></div></div></details>`;
+const watchCount = ws => `<span data-wcount="${ws.map(w => w.k).join(' ')}">${ws.filter(w => state.watch[w.k]).length} of ${ws.length} done</span>`;
 const watchBlock = n => { const ws = WATCH.filter(w => w.m === n); if (!ws.length) return '';
-  return `<h2 class="sec" id="watch">Watch and do</h2><p>From CS50P (Harvard's free Python course) and Claude Academy (Anthropic's free courses), in the order this module uses them. ${ws.filter(w => state.watch[w.k]).length} of ${ws.length} done.</p>${ws.map(watchCard).join('')}`; };
-function bindWatch(c){ c.querySelectorAll('input[data-w]').forEach(cb => cb.addEventListener('change', () => { state.watch[cb.dataset.w] = cb.checked; save(); })); }
+  return `<h2 class="sec" id="watch">Watch and do</h2><p>From CS50P (Harvard's free Python course) and Claude Academy (Anthropic's free courses), in the order this module uses them. Open a row to watch. ${watchCount(ws)}.</p>${ws.map(watchCard).join('')}`; };
+function bindWatch(c){
+  c.querySelectorAll('details.watch').forEach(d => d.addEventListener('toggle', () => {
+    const v = d.querySelector('.video[data-yt]');
+    if (d.open && v && !v.firstChild) v.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(v.dataset.yt)}" allowfullscreen title="${esc(v.dataset.title)}"></iframe>`;
+  }));
+  c.querySelectorAll('input[data-w]').forEach(cb => cb.addEventListener('change', () => {
+    state.watch[cb.dataset.w] = cb.checked; save();
+    const d = cb.closest('details.watch'); d.classList.toggle('is-done', cb.checked); d.querySelector('.w-done').hidden = !cb.checked;
+    c.querySelectorAll('[data-wcount]').forEach(el => { const ks = el.dataset.wcount.split(' '); el.textContent = `${ks.filter(k => state.watch[k]).length} of ${ks.length} done`; });
+    toast(cb.checked ? 'Marked as done' : 'Marked as not done');
+  }));
+}
 
 /* ---------- module ---------- */
 RENDER.module = (c, id) => {
@@ -2233,10 +2300,11 @@ RENDER.module = (c, id) => {
   <div class="row"><button class="btn btn-primary" data-go="quiz">Question drill (${QUESTIONS.filter(q=>q.m===m.n).length} questions)</button><button class="btn btn-ghost" data-go="flashcards">Flashcards (${CARDS.filter(x=>x.m===m.n).length})</button></div>
   <h2 class="sec" id="src">Sources</h2>
   <ul class="list">${m.sources.map(([t,u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>
-  <p class="small">Prices, model names and limits change several times a year. Checked against the sources above on ${esc(COURSE.version.split('· ').pop())}.</p>`;
+  <p class="small">Prices, model names and limits change several times a year. Checked against the sources above on ${esc(COURSE.version.split('· ').pop())}.</p>
+  ${(() => { const nx = MODULES.find(x => x.n === m.n + 1); return nx ? `<div class="card" style="margin-top:26px"><div class="eyebrow">Next</div><div class="row" style="justify-content:space-between"><strong>Module ${nx.n} · ${esc(nx.title)}</strong><button class="btn ${nx.status==='open'?'btn-primary':'btn-ghost'}" data-go="module:${nx.id}">${nx.status==='open' ? 'Go to Module ' + nx.n : 'Opens ' + esc(weekStart(nx.week))}</button></div></div>` : ''; })()}`;
   const renderToc = () => { $('#toc').innerHTML = m.sections.map(s => `<a href="#${s.id}" class="${d[s.id]?'done':''}">${esc(s.title)}</a>`).join(''); };
   renderToc();
-  c.querySelectorAll('input[data-sec]').forEach(cb => cb.addEventListener('change', () => { d[cb.dataset.sec] = cb.checked; save(); renderToc(); }));
+  c.querySelectorAll('input[data-sec]').forEach(cb => cb.addEventListener('change', () => { d[cb.dataset.sec] = cb.checked; save(); renderToc(); toast(cb.checked ? `${modProgress(m)}% of Module ${m.n} done` : 'Section unticked'); }));
   bindWatch(c);
   c.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = document.getElementById(a.getAttribute('href').slice(1)); if (t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); } }));
   bindGo(c);
@@ -2266,15 +2334,19 @@ function renderQ(){
   if (qz.i >= qz.list.length){
     area.innerHTML = `<div class="card"><h3 class="sub" style="margin-top:0">Session complete</h3><p><strong>${qz.right}</strong> correct out of ${qz.log.length} answers.</p>
     ${qz.mode==='test' ? qz.log.map(l => `<p class="small"><strong>${l.ok?'✓':'✗'}</strong> ${esc(l.q.q)}<br>${l.ok?'':`Correct: ${esc(l.q.a[l.q.c])}. `}${esc(l.q.e)}</p>`).join('') : ''}
-    <button class="btn btn-primary" onclick="location.reload()">Done</button></div>`;
+    <button class="btn btn-primary" id="qDone">Back to the drill menu</button></div>`;
+    $('#qDone').onclick = () => go('quiz', {push:false});
+    $('#qDone').focus();
     return;
   }
   const q = qz.list[qz.i];
   area.innerHTML = `<div class="card"><div class="small" style="margin-bottom:8px">Question ${qz.i+1} of ${qz.list.length} · ${esc(q.t)}</div>
     <div class="q-stem">${esc(q.q)}</div>
     ${q.a.map((o,k) => `<button class="opt" data-k="${k}"><span class="k">${LET[k]}</span>${esc(o)}</button>`).join('')}
-    <div id="qFb"></div></div>`;
+    <div id="qFb" aria-live="polite"></div>
+    <p class="small" style="margin:12px 0 0">Keys: <span class="kbd">A</span>–<span class="kbd">D</span> to answer, <span class="kbd">Enter</span> for the next question.</p></div>`;
   area.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.k));
+  if (qz.i > 0) area.querySelector('.opt').focus({preventScroll:true});
 }
 function answer(k){
   const q = qz.list[qz.i], ok = k === q.c;
@@ -2288,7 +2360,15 @@ function answer(k){
   document.querySelectorAll('.opt').forEach(b => { b.disabled = true; const kk = +b.dataset.k; if (kk === q.c) b.classList.add('right'); else if (kk === k) b.classList.add('wrong'); });
   $('#qFb').innerHTML = `<div class="callout ${ok?'c-ok':'c-trap'} expl"><div class="ct">${ok?'Correct':'Not quite'}</div><p>${esc(q.e)}</p></div><button class="btn btn-primary" id="qNext">Next</button>`;
   $('#qNext').onclick = () => { qz.i++; renderQ(); };
+  $('#qNext').focus({preventScroll:true});
 }
+document.addEventListener('keydown', e => {
+  if ((e.target.matches && e.target.matches('input,textarea,select,summary')) || e.metaKey || e.ctrlKey || e.altKey) return;
+  const area = document.getElementById('qArea'); if (!area || !qz) return;
+  const k = 'abcd'.indexOf(e.key.toLowerCase());
+  const btn = area.querySelector(`.opt[data-k="${k}"]`);
+  if (k >= 0 && btn && !btn.disabled) { e.preventDefault(); btn.click(); }
+});
 
 /* ---------- flashcards (SM-2 style spaced repetition) ---------- */
 let fc = null;
@@ -2308,9 +2388,12 @@ function renderFc(){
   if (fc.i >= fc.list.length){ area.innerHTML = `<div class="card"><strong>Deck complete.</strong> <span class="small">Cards you rated "Again" were shown again before the end.</span></div>`; return; }
   const {c} = fc.list[fc.i];
   area.innerHTML = `<div class="small">${fc.i+1} of ${fc.list.length}</div>
-  <div class="flash" id="flash"><div class="flash-in"><div class="face"><div class="front-t">${esc(c.f)}</div><div class="hint">Tap to flip</div></div><div class="face back"><p style="margin:0">${esc(c.b)}</p></div></div></div>
+  <div class="flash" id="flash" role="button" tabindex="0" aria-label="Flip card: ${esc(c.f)}"><div class="flash-in"><div class="face"><div class="front-t">${esc(c.f)}</div><div class="hint">Tap, or press Space, to flip</div></div><div class="face back"><p style="margin:0">${esc(c.b)}</p></div></div></div>
   <div class="row hidden" id="fcRate"><button class="btn btn-ghost" data-g="0">Again</button><button class="btn btn-ghost" data-g="1">Hard</button><button class="btn btn-primary" data-g="2">Good</button><button class="btn btn-gold" data-g="3">Easy</button></div>`;
-  $('#flash').onclick = () => { $('#flash').classList.add('flipped'); $('#fcRate').classList.remove('hidden'); };
+  const flip = () => { $('#flash').classList.add('flipped'); $('#flash').setAttribute('aria-label', `Answer: ${c.b}`); $('#fcRate').classList.remove('hidden'); $('#fcRate [data-g="2"]').focus({preventScroll:true}); };
+  $('#flash').onclick = flip;
+  $('#flash').onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } };
+  if (fc.i > 0) $('#flash').focus({preventScroll:true});
   area.querySelectorAll('[data-g]').forEach(b => b.onclick = () => rate(+b.dataset.g));
 }
 function rate(g){
@@ -2359,7 +2442,7 @@ RENDER.python = c => {
   c.innerHTML = `<div class="eyebrow">Outside courses</div><h1 class="page">Python with CS50P</h1>
   <p class="lede">CS50P is Harvard's free introduction to programming with Python. You don't need all of it: the goal is to read and justify every line of the lab scripts. The weeks below are in the order the study plan uses them, not CS50's numbering.</p>
   <div class="callout c-pm"><div class="ct">How to use it</div><ul class="list"><li>Watch the lecture, then do at least two problems from the week's problem set. Reading code isn't the same as writing it.</li><li>After each week, open the lab script you're on and explain the lines that use what you just learned.</li><li>CS50 offers a free certificate for the full course, which needs every problem set and a final project. This plan doesn't aim for it.</li></ul></div>
-  <p>${ws.filter(w => state.watch[w.k]).length} of ${ws.length} weeks done.</p>
+  <p>${watchCount(ws)}.</p>
   ${ws.map(watchCard).join('')}
   <p class="small">Course home: <a href="https://cs50.harvard.edu/python/" target="_blank" rel="noopener">cs50.harvard.edu/python</a>. CS50's materials are Harvard's; the descriptions here are ours.</p>`;
   bindWatch(c);
@@ -2373,7 +2456,7 @@ RENDER.academy = c => {
   ${ACADEMY_MAP.map(([t,u,m,why]) => `<tr><td><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></td><td>${esc(m)}</td><td>${esc(why)}</td></tr>`).join('')}</table></div>
   <div class="callout c-trap"><div class="ct">Two things to know</div><ul class="list"><li>Some demos were recorded on older models (the evals course says August 2026). The method holds; the scores and prices won't match today's.</li><li>Progress, quizzes and badges are kept on the Academy site, not here. Tick "Done" here to track your plan.</li></ul></div>
   <h2 class="sec">Every video and course, in plan order</h2>
-  <p>${ws.filter(w => state.watch[w.k]).length} of ${ws.length} done.</p>
+  <p>${watchCount(ws)}. Open a row to watch.</p>
   ${ws.map(watchCard).join('')}
   <p class="small">Academy home: <a href="https://academy.claude.com/" target="_blank" rel="noopener">academy.claude.com</a>.</p>`;
   bindWatch(c);
@@ -2398,7 +2481,7 @@ RENDER.settings = c => {
 };
 
 buildNav();
-go(state.last && (RENDER[state.last.split(':')[0]]) ? state.last : 'home');
+{ const start = fromHash() || (validView(state.last) ? state.last : 'home'); history.replaceState(null, '', '#' + start); go(start, {push:false}); }
 })();
 
 </script>
