@@ -136,7 +136,7 @@ details.say[open] summary{margin-bottom:8px}
 <script>
 /* ============ COURSE CONTENT ============ */
 const COURSE = {
-  version: "2.0 · Modules 1–2 · 16 Dec 2026",
+  version: "2.1 · Modules 1–2 · 16 Dec 2026",
   scenario: {
     name: "Meridia",
     project: "Meridia triage tool"
@@ -1713,12 +1713,407 @@ const CARDS = [
 }
 ];
 
+/* Outside courses: CS50P (Harvard) and Claude Academy (Anthropic). Embedded from their official YouTube videos; descriptions are ours. */
+const WATCH = [
+{
+"k": "cs-0",
+"src": "CS50P",
+"m": 1,
+"wk": "Week 5 · 14–20 Dec",
+"t": "Week 0: Functions, Variables",
+"yt": "JP7ITIXGpHk",
+"url": "https://cs50.harvard.edu/python/weeks/0/",
+"ps": "https://cs50.harvard.edu/python/psets/0/",
+"notes": "https://cs50.harvard.edu/python/notes/0/",
+"why": "The basics every lab script uses: variables, functions, return values and f-strings.",
+"do": "Watch the lecture, then do Problem Set 0 (Indoor Voice, Playback Speed, Making Faces, Einstein, Tip Calculator)."
+},
+{
+"k": "cs-1",
+"src": "CS50P",
+"m": 0,
+"wk": "Week 6 · 21–27 Dec",
+"t": "Week 1: Conditionals",
+"yt": "_b6NgY_pMdw",
+"url": "https://cs50.harvard.edu/python/weeks/1/",
+"ps": "https://cs50.harvard.edu/python/psets/1/",
+"notes": "https://cs50.harvard.edu/python/notes/1/",
+"why": "if, elif and else are how a script decides: the retry rule in lab 2 and every pass mark in the scorer.",
+"do": "Watch, then do Problem Set 1."
+},
+{
+"k": "cs-2",
+"src": "CS50P",
+"m": 0,
+"wk": "Week 6 · 21–27 Dec",
+"t": "Week 2: Loops",
+"yt": "-7xg8pGcP6w",
+"url": "https://cs50.harvard.edu/python/weeks/2/",
+"ps": "https://cs50.harvard.edu/python/psets/2/",
+"notes": "https://cs50.harvard.edu/python/notes/2/",
+"why": "Loops, lists and dictionaries: running 50 messages three times is a loop over a list of dictionaries.",
+"do": "Watch, then do Problem Set 2."
+},
+{
+"k": "cs-3",
+"src": "CS50P",
+"m": 2,
+"wk": "Week 7 · 28 Dec–3 Jan",
+"t": "Week 3: Exceptions",
+"yt": "LW7g1169v7w",
+"url": "https://cs50.harvard.edu/python/weeks/3/",
+"ps": "https://cs50.harvard.edu/python/psets/3/",
+"notes": "https://cs50.harvard.edu/python/notes/3/",
+"why": "try and except are how lab 2 survives an API error or a failed validation without crashing.",
+"do": "Watch, then do Problem Set 3."
+},
+{
+"k": "cs-6",
+"src": "CS50P",
+"m": 2,
+"wk": "Week 7 · 28 Dec–3 Jan",
+"t": "Week 6: File I/O",
+"yt": "KD-Yoel6EVQ",
+"url": "https://cs50.harvard.edu/python/weeks/6/",
+"ps": "https://cs50.harvard.edu/python/psets/6/",
+"notes": "https://cs50.harvard.edu/python/notes/6/",
+"why": "Reading and writing CSV files: lab 2 reads the 50 test messages and writes the results this way.",
+"do": "Watch the parts on files and CSV first, then do Scourgify and Lines of Code from Problem Set 6."
+},
+{
+"k": "cs-7",
+"src": "CS50P",
+"m": 2,
+"wk": "Week 7 · 28 Dec–3 Jan",
+"t": "Week 7: Regular Expressions",
+"yt": "hy3sd9MOAcc",
+"url": "https://cs50.harvard.edu/python/weeks/7/",
+"ps": "https://cs50.harvard.edu/python/psets/7/",
+"notes": "https://cs50.harvard.edu/python/notes/7/",
+"why": "The notation behind the IBAN and national register number masks in Module 2.",
+"do": "Watch, then do NUMB3RS and Working 9 to 5 from Problem Set 7. Afterwards, read the two masking patterns in lab 2 out loud, piece by piece."
+},
+{
+"k": "cs-4",
+"src": "CS50P",
+"m": 3,
+"wk": "Week 8 · 4–10 Jan",
+"t": "Week 4: Libraries",
+"yt": "MztLZWibctI",
+"url": "https://cs50.harvard.edu/python/weeks/4/",
+"ps": "https://cs50.harvard.edu/python/psets/4/",
+"notes": "https://cs50.harvard.edu/python/notes/4/",
+"why": "Installing and importing packages, and calling a web API: how lab 3 brings in an embeddings model.",
+"do": "Watch, then do Problem Set 4. Bitcoin Price Index is the closest to calling the Claude API."
+},
+{
+"k": "cs-5",
+"src": "CS50P",
+"m": 4,
+"wk": "Weeks 9–10 · 11–24 Jan",
+"t": "Week 5: Unit Tests",
+"yt": "tIrcxwLqzjQ",
+"url": "https://cs50.harvard.edu/python/weeks/5/",
+"ps": "https://cs50.harvard.edu/python/psets/5/",
+"notes": "https://cs50.harvard.edu/python/notes/5/",
+"why": "assert and pytest: the same idea as an eval, a list of inputs with the answer you expect.",
+"do": "Watch, then do Problem Set 5. Then write two tests for your mask() function."
+},
+{
+"k": "cs-8",
+"src": "CS50P",
+"m": 0,
+"wk": "Optional, after 28 Feb",
+"t": "Week 8: Object-Oriented Programming",
+"yt": "e4fwY9ZsxPw",
+"url": "https://cs50.harvard.edu/python/weeks/8/",
+"ps": "https://cs50.harvard.edu/python/psets/8/",
+"notes": "https://cs50.harvard.edu/python/notes/8/",
+"why": "Classes explain what the Pydantic model in lab 2 really is. Useful, not needed for the exit gate.",
+"do": "Watch when the AI plan is done."
+},
+{
+"k": "cs-9",
+"src": "CS50P",
+"m": 0,
+"wk": "Optional, after 28 Feb",
+"t": "Week 9: Et Cetera",
+"yt": "6pgodt1mezg",
+"url": "https://cs50.harvard.edu/python/weeks/9/",
+"ps": "",
+"notes": "https://cs50.harvard.edu/python/notes/9/",
+"why": "A tour of extra Python features. Finishing CS50P also needs a final project, which this plan doesn't include.",
+"do": "Watch when the AI plan is done."
+},
+{
+"k": "ac-platform",
+"src": "Claude Academy",
+"m": 1,
+"wk": "Week 5 · 14–20 Dec",
+"t": "What is the Claude Platform?",
+"yt": "RfeC02NmLqs",
+"mins": 6,
+"url": "https://academy.claude.com/courses/claude-platform-101/what-is-the-claude-platform",
+"course": "Claude Platform 101",
+"why": "The map: the API, the SDKs and the Console you will use for every lab.",
+"do": "Watch before lab 1."
+},
+{
+"k": "ac-first-call",
+"src": "Claude Academy",
+"m": 1,
+"wk": "Week 5 · 14–20 Dec",
+"t": "Your first API call",
+"yt": "j0ftK_R5DTs",
+"mins": 5,
+"url": "https://academy.claude.com/courses/claude-platform-101/your-first-api-call",
+"course": "Claude Platform 101",
+"why": "Getting a key, keeping it out of your code, and reading a response: step 1 of lab 1.",
+"do": "Watch, then set up your key as lab 1 describes. The lesson uses JavaScript; the labs use Python, but the request is the same."
+},
+{
+"k": "ac-agent-loop",
+"src": "Claude Academy",
+"m": 0,
+"wk": "Week 6 · 21–27 Dec",
+"t": "The agent loop explained",
+"yt": "tBIdyIoCQVU",
+"mins": 7,
+"url": "https://academy.claude.com/courses/claude-platform-101/the-agent-loop-explained",
+"course": "Claude Platform 101",
+"why": "Pairs with this week's reading on agents: what a loop is, and what has to stop it.",
+"do": "Watch after reading Building effective agents."
+},
+{
+"k": "ac-tool-use",
+"src": "Claude Academy",
+"m": 2,
+"wk": "Week 7 · 28 Dec–3 Jan",
+"t": "What is tool use?",
+"yt": "Ao759wXbRc0",
+"mins": 8,
+"url": "https://academy.claude.com/courses/claude-platform-101/what-is-tool-use",
+"course": "Claude Platform 101",
+"why": "Section 6 of this module as a demo: how a tool is described and who runs it.",
+"do": "Watch before step 4 of lab 2."
+},
+{
+"k": "ac-thinking",
+"src": "Claude Academy",
+"m": 2,
+"wk": "Week 7 · 28 Dec–3 Jan",
+"t": "What is thinking?",
+"yt": "4SunBsMGRwA",
+"mins": 5,
+"url": "https://academy.claude.com/courses/claude-platform-101/what-is-thinking",
+"course": "Claude Platform 101",
+"why": "When thinking helps and what it costs. Lab 2 turns it off for classification; know why.",
+"do": "Watch, then explain in one sentence why lab 2 disables thinking."
+},
+{
+"k": "ac-mcp",
+"src": "Claude Academy",
+"m": 2,
+"wk": "Week 7 · 28 Dec–3 Jan",
+"t": "MCP",
+"yt": "hftmYd97LBw",
+"mins": 6,
+"url": "https://academy.claude.com/courses/claude-platform-101/mcp",
+"course": "Claude Platform 101",
+"why": "Why MCP exists when tools already do: the maintenance problem behind section 9.",
+"do": "Watch after section 9."
+},
+{
+"k": "ac-tool-course",
+"src": "Claude Academy",
+"m": 2,
+"wk": "Week 7, optional",
+"t": "Course: Tool use with the Messages API",
+"yt": "",
+"mins": 90,
+"url": "https://academy.claude.com/courses/tool-use-with-the-messages-api",
+"course": "9 lessons, 1 quiz",
+"why": "Strict tool use, parallel calls, web search and cost. Deeper than this module needs.",
+"do": "Take it if lab 2's tool step felt shaky."
+},
+{
+"k": "ac-context",
+"src": "Claude Academy",
+"m": 3,
+"wk": "Week 8 · 4–10 Jan",
+"t": "Context management",
+"yt": "jZQ6b_vVHRc",
+"mins": 6,
+"url": "https://academy.claude.com/courses/claude-platform-101/context-management",
+"course": "Claude Platform 101",
+"why": "What fills a context window and how to keep it small: half of the RAG vs long context argument.",
+"do": "Watch before writing the lab 3 memo."
+},
+{
+"k": "ac-evals-1",
+"src": "Claude Academy",
+"m": 4,
+"wk": "Weeks 9–10 · 11–24 Jan",
+"t": "Evals 1: When to use what model",
+"yt": "FWtxyIlkIGc",
+"url": "https://academy.claude.com/courses/introduction-to-evals/when-to-use-what-model",
+"course": "Introduction to evals",
+"why": "Set an accuracy floor first, then compare cost per completed task. The same logic as Meridia's pass marks.",
+"do": "Watch. Its example company is called Meridian: a different, unrelated fictional firm."
+},
+{
+"k": "ac-evals-2",
+"src": "Claude Academy",
+"m": 4,
+"wk": "Weeks 9–10 · 11–24 Jan",
+"t": "Evals 2: Build a minimum viable eval",
+"yt": "UiC4gbDGnoU",
+"url": "https://academy.claude.com/courses/introduction-to-evals/build-a-minimum-viable-eval",
+"course": "Introduction to evals",
+"why": "Graders per field, an LLM judge, and hand-checking the judge: the design of score.py.",
+"do": "Watch before writing score.py."
+},
+{
+"k": "ac-evals-3",
+"src": "Claude Academy",
+"m": 4,
+"wk": "Weeks 9–10 · 11–24 Jan",
+"t": "Evals 3: Iterate the prompt before you upgrade the model",
+"yt": "4czF_ac02ic",
+"mins": 10,
+"url": "https://academy.claude.com/courses/introduction-to-evals/iterate-the-prompt-before-you-upgrade-the-model",
+"course": "Introduction to evals",
+"why": "Read the failures, fix the prompt, rerun everything: exactly the prompt v2 step of lab 4.",
+"do": "Watch before prompt v2."
+},
+{
+"k": "ac-evals-4",
+"src": "Claude Academy",
+"m": 4,
+"wk": "Weeks 9–10 · 11–24 Jan",
+"t": "Evals 4: Evals in production",
+"yt": "qpSyAg0_lHY",
+"mins": 10,
+"url": "https://academy.claude.com/courses/introduction-to-evals/evals-in-production",
+"course": "Introduction to evals",
+"why": "Running the suite on every change and watching for drift: the monitoring half of Module 4.",
+"do": "Watch, then take the course quiz for the badge."
+},
+{
+"k": "ac-bedrock",
+"src": "Claude Academy",
+"m": 5,
+"wk": "Weeks 11–12, optional",
+"t": "Course: Claude with Amazon Bedrock",
+"yt": "",
+"mins": 480,
+"url": "https://academy.claude.com/courses/claude-with-amazon-bedrock",
+"course": "65 lessons, 8 quizzes",
+"why": "Meridia runs Claude on Bedrock in an EU region. Skim the setup lessons so you can talk about it.",
+"do": "Skim the first section only; the rest is beyond this plan."
+},
+{
+"k": "ac-managed",
+"src": "Claude Academy",
+"m": 6,
+"wk": "Weeks 13–14 · 8–21 Feb",
+"t": "What are managed agents?",
+"yt": "haeslvB0zpg",
+"mins": 7,
+"url": "https://academy.claude.com/courses/claude-platform-101/what-are-managed-agents",
+"course": "Claude Platform 101",
+"why": "Running your own loop or letting the platform run it: a build or buy choice for the kycBank Analyst view.",
+"do": "Watch before the agent design page."
+},
+{
+"k": "ac-teams",
+"src": "Claude Academy",
+"m": 6,
+"wk": "Weeks 13–14 · 8–21 Feb",
+"t": "Course: Building effective human-agent teams",
+"yt": "",
+"mins": 45,
+"url": "https://academy.claude.com/courses/building-effective-human-agent-teams",
+"course": "5 lessons, 1 quiz",
+"why": "Preparing a team to work with agents: the adoption side of Module 6.",
+"do": "Take it, including the quiz."
+},
+{
+"k": "ac-subagents",
+"src": "Claude Academy",
+"m": 6,
+"wk": "Weeks 13–14, optional",
+"t": "Course: Introduction to subagents",
+"yt": "",
+"mins": 45,
+"url": "https://academy.claude.com/courses/introduction-to-subagents",
+"course": "4 lessons",
+"why": "Splitting a task across agents: background for the \"one agent or several\" trade-off.",
+"do": "Optional."
+}
+];
+const ACADEMY_MAP = [
+[
+"AI Fluency: Framework and foundations",
+"https://academy.claude.com/courses/ai-fluency-framework-foundations",
+"Module 1 and the whole course",
+"The 4D framework (Delegation, Description, Discernment, Diligence). Your NotebookLM 4Ds video recaps it."
+],
+[
+"AI capabilities and limitations",
+"https://academy.claude.com/courses/ai-capabilities-and-limitations",
+"Module 1",
+"Next-token prediction, knowledge, working memory and context limits."
+],
+[
+"Claude Platform 101",
+"https://academy.claude.com/courses/claude-platform-101",
+"Modules 1, 2, 3 and 6",
+"The API from the first call to managed agents. Its short videos are embedded in the modules."
+],
+[
+"Tool use with the Messages API",
+"https://academy.claude.com/courses/tool-use-with-the-messages-api",
+"Module 2",
+"Optional depth on tools."
+],
+[
+"Introduction to Model Context Protocol",
+"https://academy.claude.com/courses/introduction-to-model-context-protocol",
+"Module 2",
+"Building MCP servers and clients. Optional for a PM."
+],
+[
+"Introduction to evals",
+"https://academy.claude.com/courses/introduction-to-evals",
+"Module 4",
+"All four videos are embedded in Module 4."
+],
+[
+"Claude with Amazon Bedrock",
+"https://academy.claude.com/courses/claude-with-amazon-bedrock",
+"Module 5",
+"How Meridia's chosen platform works. Skim."
+],
+[
+"Building effective human-agent teams",
+"https://academy.claude.com/courses/building-effective-human-agent-teams",
+"Module 6",
+"Adoption and team readiness."
+],
+[
+"Introduction to subagents",
+"https://academy.claude.com/courses/introduction-to-subagents",
+"Module 6",
+"Optional."
+]
+];
 </script>
 <script>
 /* ============ APP ENGINE ============ */
 (function(){
 const KEY = 'aipm.v1';
-const blank = () => ({ done:{}, cards:{}, mistakes:{}, gate:{}, stats:{answered:0, correct:0}, last:'home' });
+const blank = () => ({ done:{}, cards:{}, mistakes:{}, gate:{}, watch:{}, stats:{answered:0, correct:0}, last:'home' });
 let state = blank();
 try { const raw = localStorage.getItem(KEY); if (raw) state = Object.assign(blank(), JSON.parse(raw)); } catch(e) {}
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
@@ -1736,6 +2131,7 @@ const weekStart = w => { const st = w.split('–')[0].trim(); return /[A-Za-z]/.
 const NAV = [
   {sec:'Start'}, {v:'home', ico:'⌂', t:'Home'},
   {sec:'Modules'}, ...MODULES.map(m => ({v:'module:'+m.id, ico:String(m.n), t:m.title, locked:m.status!=='open', tag:m.status!=='open'?weekStart(m.week):''})),
+  {sec:'Outside courses'}, {v:'python', ico:'Py', t:'Python (CS50P)'}, {v:'academy', ico:'✳', t:'Claude Academy'},
   {sec:'Practice'}, {v:'quiz', ico:'?', t:'Question drill'}, {v:'flashcards', ico:'▤', t:'Flashcards'},
   {sec:'Career'}, {v:'radar', ico:'◎', t:'What employers ask'}, {v:'gate', ico:'✓', t:'Exit gate'},
   {sec:'More'}, {v:'sources', ico:'§', t:'Sources'}, {v:'settings', ico:'⚙', t:'Progress & settings'}
@@ -1778,6 +2174,7 @@ RENDER.home = c => {
   <h2 class="sec">How each week works</h2>
   <ol class="list">
     <li><strong>Watch</strong> the module video (made in NotebookLM from the module script) for the big picture.</li>
+    <li><strong>Watch and do</strong> the CS50P and Claude Academy items listed in the module. Python is learned there, not in the lessons.</li>
     <li><strong>Read</strong> the lesson. Tick each section when you could explain it without looking.</li>
     <li><strong>Do the lab.</strong> Each one builds the next piece of Meridia's triage tool, with synthetic data only.</li>
     <li><strong>Practise</strong> with the question drill and flashcards. Mistakes come back on a spaced schedule.</li>
@@ -1790,6 +2187,18 @@ RENDER.home = c => {
 };
 function bindGo(c){ c.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); go(el.dataset.go); })); }
 
+/* ---------- outside courses ---------- */
+const watchCard = w => `<div class="card"><div class="row" style="justify-content:space-between"><div class="eyebrow">${esc(w.src)} · ${esc(w.wk)}</div>${w.mins ? `<span class="pill">${w.mins >= 60 ? Math.round(w.mins/60) + ' h' : w.mins + ' min'}</span>` : ''}</div>
+  <h3 class="sub" style="margin-top:2px">${esc(w.t)}</h3>
+  ${w.yt ? `<div class="video"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${esc(w.yt)}" allowfullscreen title="${esc(w.t)}"></iframe></div>` : ''}
+  <p style="margin:6px 0"><strong>Why:</strong> ${esc(w.why)}</p>
+  <p style="margin:6px 0"><strong>Do:</strong> ${esc(w.do)}</p>
+  <div class="row" style="margin-top:8px"><a class="pill" href="${esc(w.url)}" target="_blank" rel="noopener">${w.src === 'CS50P' ? 'Week page' : (w.yt ? 'Lesson page' : 'Open course')}</a>${w.ps ? `<a class="pill" href="${esc(w.ps)}" target="_blank" rel="noopener">Problem set</a>` : ''}${w.notes ? `<a class="pill" href="${esc(w.notes)}" target="_blank" rel="noopener">Notes</a>` : ''}${w.course && w.yt ? `<span class="pill">${esc(w.course)}</span>` : ''}</div>
+  <div class="secdone"><label><input type="checkbox" data-w="${esc(w.k)}" ${state.watch[w.k] ? 'checked' : ''}> Done</label></div></div>`;
+const watchBlock = n => { const ws = WATCH.filter(w => w.m === n); if (!ws.length) return '';
+  return `<h2 class="sec" id="watch">Watch and do</h2><p>From CS50P (Harvard's free Python course) and Claude Academy (Anthropic's free courses), in the order this module uses them. ${ws.filter(w => state.watch[w.k]).length} of ${ws.length} done.</p>${ws.map(watchCard).join('')}`; };
+function bindWatch(c){ c.querySelectorAll('input[data-w]').forEach(cb => cb.addEventListener('change', () => { state.watch[cb.dataset.w] = cb.checked; save(); })); }
+
 /* ---------- module ---------- */
 RENDER.module = (c, id) => {
   const m = MODULES.find(x => x.id === id) || MODULES[0];
@@ -1798,7 +2207,9 @@ RENDER.module = (c, id) => {
     <p class="lede">${esc(m.goal)}</p>
     <div class="callout c-jd"><div class="ct">Why employers care</div><ul class="list">${m.jd.map(j=>`<li>${esc(j)}</li>`).join('')}</ul></div>
     ${m.videos ? `<h2 class="sec">Videos</h2><p>The lessons for this module aren't built yet. Watch these in order.</p>${m.videoNote ? `<div class="callout c-trap"><div class="ct">Dates have changed</div><p>${esc(m.videoNote)}</p></div>` : ''}${m.videos.map((v,i) => `<div class="card"><div class="eyebrow">Video ${i+1} of ${m.videos.length}</div><h3 class="sub" style="margin-top:0">${esc(v.t)}</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.id)}" allowfullscreen title="${esc(v.t)}"></iframe></div></div>`).join('')}` : ''}
+    ${watchBlock(m.n)}
     <p>${m.videos ? 'The lessons, lab and questions' : 'This module'} open in the week of ${esc(m.week)}. Finish the modules before it first: each one builds on the one before.</p>`;
+    bindWatch(c);
     return;
   }
   const d = state.done[m.id] = state.done[m.id] || {};
@@ -1809,7 +2220,8 @@ RENDER.module = (c, id) => {
   <div class="callout c-jd"><div class="ct">Why employers care</div><ul class="list">${m.jd.map(j=>`<li>${esc(j)}</li>`).join('')}</ul></div>
   <div class="card"><div class="eyebrow">Video lesson</div>${m.video ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(m.video)}" allowfullscreen title="Module ${m.n} video"></iframe></div>` : `<p class="small" style="margin:0">The NotebookLM video for this module will appear here once you've generated it from the Module ${m.n} script and sent the YouTube link.</p>`}</div>
   <div class="card"><div class="eyebrow">In this module</div><div class="toc" id="toc"></div>
-  <div class="row" style="margin-top:10px"><a href="#say" class="pill">Say it out loud</a><a href="#lab" class="pill">Lab</a><a href="#practice" class="pill">Practice</a><a href="#src" class="pill">Sources</a></div></div>
+  <div class="row" style="margin-top:10px">${WATCH.some(w => w.m === m.n) ? '<a href="#watch" class="pill">Watch and do</a>' : ''}<a href="#say" class="pill">Say it out loud</a><a href="#lab" class="pill">Lab</a><a href="#practice" class="pill">Practice</a><a href="#src" class="pill">Sources</a></div></div>
+  ${watchBlock(m.n)}
   ${m.sections.map(s => `<h2 class="sec" id="${s.id}">${esc(s.title)}</h2>${s.html}
     <div class="secdone"><label><input type="checkbox" data-sec="${s.id}" ${d[s.id]?'checked':''}> I could explain this section without looking</label></div>`).join('')}
   <h2 class="sec" id="say">Say it out loud</h2>
@@ -1825,6 +2237,7 @@ RENDER.module = (c, id) => {
   const renderToc = () => { $('#toc').innerHTML = m.sections.map(s => `<a href="#${s.id}" class="${d[s.id]?'done':''}">${esc(s.title)}</a>`).join(''); };
   renderToc();
   c.querySelectorAll('input[data-sec]').forEach(cb => cb.addEventListener('change', () => { d[cb.dataset.sec] = cb.checked; save(); renderToc(); }));
+  bindWatch(c);
   c.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = document.getElementById(a.getAttribute('href').slice(1)); if (t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); } }));
   bindGo(c);
 };
@@ -1941,10 +2354,35 @@ RENDER.gate = c => {
 };
 
 /* ---------- sources ---------- */
+RENDER.python = c => {
+  const ws = WATCH.filter(w => w.src === 'CS50P');
+  c.innerHTML = `<div class="eyebrow">Outside courses</div><h1 class="page">Python with CS50P</h1>
+  <p class="lede">CS50P is Harvard's free introduction to programming with Python. You don't need all of it: the goal is to read and justify every line of the lab scripts. The weeks below are in the order the study plan uses them, not CS50's numbering.</p>
+  <div class="callout c-pm"><div class="ct">How to use it</div><ul class="list"><li>Watch the lecture, then do at least two problems from the week's problem set. Reading code isn't the same as writing it.</li><li>After each week, open the lab script you're on and explain the lines that use what you just learned.</li><li>CS50 offers a free certificate for the full course, which needs every problem set and a final project. This plan doesn't aim for it.</li></ul></div>
+  <p>${ws.filter(w => state.watch[w.k]).length} of ${ws.length} weeks done.</p>
+  ${ws.map(watchCard).join('')}
+  <p class="small">Course home: <a href="https://cs50.harvard.edu/python/" target="_blank" rel="noopener">cs50.harvard.edu/python</a>. CS50's materials are Harvard's; the descriptions here are ours.</p>`;
+  bindWatch(c);
+};
+RENDER.academy = c => {
+  const ws = WATCH.filter(w => w.src === 'Claude Academy');
+  c.innerHTML = `<div class="eyebrow">Outside courses</div><h1 class="page">Claude Academy</h1>
+  <p class="lede">Anthropic's free courses. The short lesson videos that fit a module are embedded in that module; this page shows everything in one list, plus the courses to take on the Academy site for their quizzes and badges.</p>
+  <h2 class="sec">Which course fits which module</h2>
+  <div class="tablewrap"><table class="t"><tr><th>Course</th><th>Fits</th><th>Why</th></tr>
+  ${ACADEMY_MAP.map(([t,u,m,why]) => `<tr><td><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></td><td>${esc(m)}</td><td>${esc(why)}</td></tr>`).join('')}</table></div>
+  <div class="callout c-trap"><div class="ct">Two things to know</div><ul class="list"><li>Some demos were recorded on older models (the evals course says August 2026). The method holds; the scores and prices won't match today's.</li><li>Progress, quizzes and badges are kept on the Academy site, not here. Tick "Done" here to track your plan.</li></ul></div>
+  <h2 class="sec">Every video and course, in plan order</h2>
+  <p>${ws.filter(w => state.watch[w.k]).length} of ${ws.length} done.</p>
+  ${ws.map(watchCard).join('')}
+  <p class="small">Academy home: <a href="https://academy.claude.com/" target="_blank" rel="noopener">academy.claude.com</a>.</p>`;
+  bindWatch(c);
+};
 RENDER.sources = c => {
   c.innerHTML = `<div class="eyebrow">More</div><h1 class="page">Sources</h1>
   <p class="lede">Every fact in the lessons is taken from these pages. Prices and model details change often: check the live page before quoting a number.</p>
   ${openMods().map(m => `<h2 class="sec">Module ${m.n} · ${esc(m.title)}</h2><ul class="list">${m.sources.map(([t,u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>`).join('')}
+  <h2 class="sec">Outside courses</h2><ul class="list"><li><a href="https://cs50.harvard.edu/python/" target="_blank" rel="noopener">CS50P: CS50's Introduction to Programming with Python (Harvard)</a></li><li><a href="https://academy.claude.com/" target="_blank" rel="noopener">Claude Academy (Anthropic)</a></li></ul>
   <h2 class="sec">Job postings</h2><ul class="list">${RADAR.filter(r=>r.url).map(r => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.role)} · ${esc(r.org)}</a></li>`).join('')}</ul>`;
 };
 
