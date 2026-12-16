@@ -836,7 +836,8 @@ print("".join(b.text for b in response.content if b.type == "text"))</code></pre
     { id: "ura8V68TpKI", t: "General-purpose AI models and systemic risk" },
     { id: "D06_KEsd0W4", t: "Governance, sandboxes and enforcement" },
     { id: "XLSbjCEgK3w", t: "Transparency and AI literacy rules" }
-  ] },
+  ],
+  videoNote: "These videos were made from the original text of Regulation (EU) 2024/1689. The Digital Omnibus (Regulation (EU) 2026/1744) later moved the high-risk dates: Annex III systems from 2 Dec 2027, AI in regulated products (Annex I) from 2 Aug 2028. Where a video gives an earlier date for high-risk obligations, use these." },
 { id: "m6", n: 6, title: "Delivering AI: agents, use cases, value and adoption", week: "8–21 Feb", start: "2027-02-08", status: "locked",
   goal: "Prioritise use cases, build the business case, run Agile for AI and drive adoption; capstone case study.",
   jd: ["Use cases and business cases (ABN AMRO, GenAI Project Lead)", "Measure and communicate realised impact (Projective Group)"] }
@@ -1769,7 +1770,7 @@ RENDER.home = c => {
   c.innerHTML = `
   <div class="eyebrow">AI Project Manager · interactive course</div>
   <h1 class="page">Learn it well enough to explain it to a steering committee.</h1>
-  <p class="lede">Six modules, one per week, from how language models work to delivering an AI project in a regulated company. Every concept is taught through one running project, the <strong>triage tool</strong> at Meridia, a fictional Belgian motor and home insurer, where you are the project manager. It is the same company as your portfolio piece, the Meridia AI delivery pack.</p>
+  <p class="lede">Six modules over eleven weeks, from how language models work to delivering an AI project in a regulated company. Every concept is taught through one running project, the <strong>triage tool</strong> at Meridia, a fictional Belgian motor and home insurer, where you are the project manager. It is the same company as your portfolio piece, the Meridia AI delivery pack.</p>
   <div class="grid">
     <div class="card"><div class="eyebrow">This week</div><h3 class="sub" style="margin-top:0">Module ${m1.n} · ${esc(m1.title)}</h3><div class="bar" style="margin:8px 0 10px"><i style="width:${modProgress(m1)}%"></i></div><p class="small">${modProgress(m1)}% of sections done</p><button class="btn btn-primary" data-go="module:${m1.id}">Continue</button></div>
     <div class="card"><div class="eyebrow">Practice</div><p style="margin-bottom:6px"><strong>${ans}</strong> questions answered · <strong>${pct}%</strong> correct</p><p class="small">${dueMistakes().length} mistakes due · ${dueCards().length} flashcards due</p><div class="row"><button class="btn btn-ghost" data-go="quiz">Drill</button><button class="btn btn-ghost" data-go="flashcards">Flashcards</button></div></div>
@@ -1796,7 +1797,7 @@ RENDER.module = (c, id) => {
     c.innerHTML = `<div class="eyebrow">Module ${m.n} · week of ${esc(m.week)}</div><h1 class="page">${esc(m.title)}</h1>
     <p class="lede">${esc(m.goal)}</p>
     <div class="callout c-jd"><div class="ct">Why employers care</div><ul class="list">${m.jd.map(j=>`<li>${esc(j)}</li>`).join('')}</ul></div>
-    ${m.videos ? `<h2 class="sec">Videos</h2><p>The lessons for this module aren't built yet. Watch these in order.</p>${m.videos.map((v,i) => `<div class="card"><div class="eyebrow">Video ${i+1} of ${m.videos.length}</div><h3 class="sub" style="margin-top:0">${esc(v.t)}</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.id)}" allowfullscreen title="${esc(v.t)}"></iframe></div></div>`).join('')}` : ''}
+    ${m.videos ? `<h2 class="sec">Videos</h2><p>The lessons for this module aren't built yet. Watch these in order.</p>${m.videoNote ? `<div class="callout c-trap"><div class="ct">Dates have changed</div><p>${esc(m.videoNote)}</p></div>` : ''}${m.videos.map((v,i) => `<div class="card"><div class="eyebrow">Video ${i+1} of ${m.videos.length}</div><h3 class="sub" style="margin-top:0">${esc(v.t)}</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.id)}" allowfullscreen title="${esc(v.t)}"></iframe></div></div>`).join('')}` : ''}
     <p>${m.videos ? 'The lessons, lab and questions' : 'This module'} open in the week of ${esc(m.week)}. Finish the modules before it first: each one builds on the one before.</p>`;
     return;
   }
