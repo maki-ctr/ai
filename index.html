@@ -448,7 +448,14 @@ run(thinking=True)                      # experiment 3: thinking on</code></pre>
   jd: ["Model evaluation and monitoring (EY)", "LLMOps practices (EY)"] },
 { id: "m5", n: 5, title: "Governance: EU AI Act, GDPR, DORA, ISO/IEC 42001", week: "14–20 Dec", status: "locked",
   goal: "Tell a bank or insurer what the rules mean for their delivery plan and timeline.",
-  jd: ["EU AI Act compliance (Pauwels)", "AI Act, GDPR, DORA, NIST AI RMF, ISO/IEC 42001 (EY)"] },
+  jd: ["EU AI Act compliance (Pauwels)", "AI Act, GDPR, DORA, NIST AI RMF, ISO/IEC 42001 (EY)"],
+  videos: [
+    { id: "jbEOg7-Rp9A", t: "Risk-based classification: prohibited, high-risk, transparency and minimal risk" },
+    { id: "G3kwRCjAmSM", t: "High-risk AI obligations for providers and deployers" },
+    { id: "ura8V68TpKI", t: "General-purpose AI models and systemic risk" },
+    { id: "D06_KEsd0W4", t: "Governance, sandboxes and enforcement" },
+    { id: "XLSbjCEgK3w", t: "Transparency and AI literacy rules" }
+  ] },
 { id: "m6", n: 6, title: "Delivering AI: use cases, value and adoption", week: "21–27 Dec", status: "locked",
   goal: "Prioritise use cases, build the business case, run Agile for AI and drive adoption; capstone case study.",
   jd: ["Use cases and business cases (ABN AMRO, GenAI Project Lead)", "Measure and communicate realised impact (Projective Group)"] }
@@ -988,7 +995,8 @@ RENDER.module = (c, id) => {
     c.innerHTML = `<div class="eyebrow">Module ${m.n} · week of ${esc(m.week)}</div><h1 class="page">${esc(m.title)}</h1>
     <p class="lede">${esc(m.goal)}</p>
     <div class="callout c-jd"><div class="ct">Why employers care</div><ul class="list">${m.jd.map(j=>`<li>${esc(j)}</li>`).join('')}</ul></div>
-    <p>This module opens in the week of ${esc(m.week)}. Finish Module 1 first: each module builds on the one before.</p>`;
+    ${m.videos ? `<h2 class="sec">Videos</h2><p>The lessons for this module aren't built yet. Watch these in order.</p>${m.videos.map((v,i) => `<div class="card"><div class="eyebrow">Video ${i+1} of ${m.videos.length}</div><h3 class="sub" style="margin-top:0">${esc(v.t)}</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.id)}" allowfullscreen title="${esc(v.t)}"></iframe></div></div>`).join('')}` : ''}
+    <p>${m.videos ? 'The lessons, lab and questions' : 'This module'} open in the week of ${esc(m.week)}. Finish Module 1 first: each module builds on the one before.</p>`;
     return;
   }
   const d = state.done[m.id] = state.done[m.id] || {};
