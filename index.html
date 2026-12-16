@@ -254,6 +254,9 @@ h1.page:focus{outline:none}
   .tabbar button.active{color:var(--accent-fill)}
   .toast{bottom:92px}
 }
+#qArea,#fcArea{scroll-margin-top:76px}
+@media (prefers-color-scheme:dark){pre{border:1px solid var(--sep-soft)}}
+@media(max-width:880px){.topbar .crest{opacity:0;transition:opacity .15s}.topbar.titled .crest{opacity:1}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -2342,8 +2345,18 @@ function go(v, opts = {}){
   document.title = (mod ? `Module ${mod.n}: ${mod.title}` : (TITLES[name] || 'Today')) + ' · AI Project Manager';
   $('#topTitle').textContent = mod ? `Module ${mod.n}` : (TITLES[name] || 'Today');
   window.scrollTo(0,0);
+  watchTitle(c);
   if (!firstRender) { const h = c.querySelector('h1'); if (h) { h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); } }
   firstRender = false;
+}
+let titleObs;
+function watchTitle(c){
+  const bar = document.querySelector('.topbar'), h = c.querySelector('h1');
+  if (titleObs) titleObs.disconnect();
+  if (!h || !('IntersectionObserver' in window)) { bar.classList.add('titled'); return; }
+  bar.classList.remove('titled');
+  titleObs = new IntersectionObserver(([e]) => bar.classList.toggle('titled', !e.isIntersecting), {rootMargin:'-56px 0px 0px 0px'});
+  titleObs.observe(h);
 }
 let toastT;
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800); }
@@ -2378,7 +2391,7 @@ RENDER.home = c => {
     </div>
   </div>
   <div class="grid">
-    <div class="card"><div class="eyebrow">Practice</div><div class="stat">${pct}<small>% correct</small></div><p class="small">${ans} answered · ${dueMistakes().length} mistakes and ${dueCards().length} flashcards due</p><div class="row"><button class="btn btn-ghost" data-go="quiz">Question drill</button><button class="btn btn-ghost" data-go="flashcards">Flashcards</button></div></div>
+    <div class="card"><div class="eyebrow">Practice</div><div class="stat">${ans ? `${pct}<small>% correct</small>` : '<small style="font-size:22px;color:var(--label)">No answers yet</small>'}</div><p class="small">${ans} answered · ${dueMistakes().length} mistakes and ${dueCards().length} flashcards due</p><div class="row"><button class="btn btn-ghost" data-go="quiz">Question drill</button><button class="btn btn-ghost" data-go="flashcards">Flashcards</button></div></div>
     <div class="card"><div class="eyebrow">Exit gate</div><div class="stat">${gateN}<small> of ${GATE.length} passed</small></div><p class="small">The CV changes only when all ${GATE.length} questions are answered out loud, with no notes.</p><div class="row"><button class="btn btn-ghost" data-go="gate">Open the exit gate</button></div></div>
   </div>
   <h2 class="sec">Modules</h2>
@@ -2439,7 +2452,7 @@ RENDER.module = (c, id) => {
   <h1 class="page">${esc(m.title)}</h1>
   <p class="lede">${esc(m.goal)}</p>
   <div class="callout c-jd"><div class="ct">Why employers care</div><ul class="list">${m.jd.map(j=>`<li>${esc(j)}</li>`).join('')}</ul></div>
-  <div class="card"><div class="eyebrow">Video lesson</div>${m.video ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(m.video)}" allowfullscreen title="Module ${m.n} video"></iframe></div>` : `<p class="small" style="margin:0">The NotebookLM video for this module will appear here once you've generated it from the Module ${m.n} script and sent the YouTube link.</p>`}</div>
+  ${m.video ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(m.video)}" allowfullscreen title="Module ${m.n} video"></iframe></div>` : ''}
   <h2 class="sec" style="margin-top:36px">In this module</h2>
   <div class="group toc" id="toc"></div>
   <div class="jumps">${WATCH.some(w => w.m === m.n) ? '<a href="#watch" class="pill">Watch and do</a>' : ''}<a href="#say" class="pill">Say it out loud</a><a href="#lab" class="pill">Lab</a><a href="#practice" class="pill">Practice</a><a href="#src" class="pill">Sources</a></div>
@@ -2487,7 +2500,7 @@ RENDER.quiz = c => {
   $('#qMist').onclick = () => startQuiz(shuffle(QUESTIONS.filter(q => mist.includes(q.id))), 'drill');
   $('#qTen').onclick = () => startQuiz(shuffle(pool).slice(0,10), 'test');
 };
-function startQuiz(list, mode){ qz = {list, i:0, mode, right:0, total:list.length, log:[]}; renderQ(); }
+function startQuiz(list, mode){ qz = {list, i:0, mode, right:0, total:list.length, log:[]}; renderQ(); $('#qArea').scrollIntoView({behavior:'smooth', block:'start'}); }
 function renderQ(){
   const area = $('#qArea');
   if (qz.i >= qz.list.length){
@@ -2505,7 +2518,7 @@ function renderQ(){
     <div id="qFb" aria-live="polite"></div>
     <p class="small" style="margin:12px 0 0">Keys: <span class="kbd">A</span>–<span class="kbd">D</span> to answer, <span class="kbd">Enter</span> for the next question.</p></div>`;
   area.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.k));
-  if (qz.i > 0) area.querySelector('.opt').focus({preventScroll:true});
+  if (qz.i > 0) { area.querySelector('.opt').focus({preventScroll:true}); area.scrollIntoView({behavior:'smooth', block:'start'}); }
 }
 function answer(k){
   const q = qz.list[qz.i], ok = k === q.c;
@@ -2520,6 +2533,7 @@ function answer(k){
   $('#qFb').innerHTML = `<div class="callout ${ok?'c-ok':'c-trap'} expl"><div class="ct">${ok?'Correct':'Not quite'}</div><p>${esc(q.e)}</p></div><button class="btn btn-primary" id="qNext">Next</button>`;
   $('#qNext').onclick = () => { qz.i++; renderQ(); };
   $('#qNext').focus({preventScroll:true});
+  $('#qNext').scrollIntoView({behavior:'smooth', block:'nearest'});
 }
 document.addEventListener('keydown', e => {
   if ((e.target.matches && e.target.matches('input,textarea,select,summary')) || e.metaKey || e.ctrlKey || e.altKey) return;
