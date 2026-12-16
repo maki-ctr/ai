@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Malick Manso">
+<title>AI Project Manager — Interactive Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Spline+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1f24; --ink-soft:#454d56; --paper:#f4f1ea; --card:#fffdf8; --line:#d9d2c4; --line-soft:#e6e0d3;
+  --navy:#1c3b5a; --navy-2:#244c73; --teal:#1f6f78; --teal-soft:#dcecee; --gold:#b07c2b; --gold-soft:#d9a94f;
+  --green:#2f6b4f; --green-soft:#e0ede6; --red:#a93b2e; --red-soft:#f3e3df; --amber-soft:#f6ecd7;
+  --shadow:0 1px 2px rgba(26,31,36,.04),0 8px 24px rgba(26,31,36,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Spline Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+.mono,code,pre{font-family:'Spline Sans Mono',ui-monospace,monospace}
+.shell{display:flex;min-height:100vh}
+.sidebar{width:264px;flex-shrink:0;background:var(--navy);color:#e8eef3;position:sticky;top:0;height:100vh;overflow-y:auto;padding:26px 0 30px}
+.brand{padding:0 24px 20px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:10px}
+.brand .crest{font-family:'Fraunces',serif;font-weight:800;font-size:24px;line-height:1.08;letter-spacing:-.4px}
+.brand .crest em{color:var(--gold-soft);font-style:normal}
+.brand .sub{font-size:10.5px;letter-spacing:2.4px;text-transform:uppercase;color:#9bb0c4;margin-top:7px}
+.nav{list-style:none;padding:0 12px}
+.nav button{width:100%;text-align:left;background:none;border:none;color:#c3d2e0;font:500 14px 'Spline Sans',sans-serif;padding:9px 12px;border-radius:9px;cursor:pointer;display:flex;align-items:center;gap:10px}
+.nav button:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav button.active{background:var(--gold);color:#1a1206;font-weight:600}
+.nav button.locked{opacity:.55}
+.nav .ico{width:22px;text-align:center;font-size:12px;font-weight:700;opacity:.9}
+.nav .tag{margin-left:auto;font-size:10.5px;opacity:.75}
+.nav-sec{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#7c93a8;padding:16px 16px 6px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{display:none;background:var(--navy);color:#fff;padding:12px 16px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40}
+.topbar .crest{font-family:'Fraunces',serif;font-weight:800;font-size:18px}
+.topbar .crest em{color:var(--gold-soft);font-style:normal}
+.burger{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;padding:6px 11px;font-size:17px;cursor:pointer}
+.content{flex:1;padding:44px 52px 90px;max-width:900px;width:100%;margin:0 auto}
+.eyebrow{font-size:11.5px;letter-spacing:2.6px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px}
+h1.page{font-family:'Fraunces',serif;font-weight:800;font-size:40px;line-height:1.08;letter-spacing:-.8px;margin-bottom:12px}
+.lede{font-size:17.5px;color:var(--ink-soft);max-width:66ch;margin-bottom:30px}
+h2.sec{font-family:'Fraunces',serif;font-weight:800;font-size:26px;margin:44px 0 12px;letter-spacing:-.4px;padding-bottom:8px;border-bottom:2px solid var(--line);scroll-margin-top:70px}
+h3.sub{font-family:'Fraunces',serif;font-weight:600;font-size:19px;margin:24px 0 8px;color:var(--navy)}
+p{margin-bottom:13px}
+ul.list,ol.list{margin:4px 0 16px 22px}
+ul.list li,ol.list li{margin-bottom:6px}
+a{color:var(--teal)}
+code{background:var(--line-soft);padding:1px 6px;border-radius:5px;font-size:.88em}
+pre{background:#14212e;color:#e6edf3;padding:16px 18px;border-radius:12px;overflow-x:auto;font-size:13px;line-height:1.55;margin:10px 0 18px}
+pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:18px}
+.callout{border-radius:12px;padding:14px 18px;margin:14px 0 18px;border-left:4px solid}
+.callout .ct{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:5px}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+.c-scn{background:var(--teal-soft);border-color:var(--teal)} .c-scn .ct{color:var(--teal)}
+.c-pm{background:var(--amber-soft);border-color:var(--gold)} .c-pm .ct{color:#8a5f1c}
+.c-trap{background:var(--red-soft);border-color:var(--red)} .c-trap .ct{color:var(--red)}
+.c-jd{background:#e7ebf2;border-color:var(--navy-2)} .c-jd .ct{color:var(--navy-2)}
+.c-ok{background:var(--green-soft);border-color:var(--green)} .c-ok .ct{color:var(--green)}
+table.t{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:14px;background:var(--card);border-radius:10px;overflow:hidden}
+table.t th{background:var(--navy);color:#fff;text-align:left;padding:9px 11px;font-weight:600;font-size:13px}
+table.t td{padding:9px 11px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.tablewrap{overflow-x:auto}
+.btn{font:600 14px 'Spline Sans',sans-serif;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid transparent}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-gold{background:var(--gold);color:#1a1206}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--line-soft);color:var(--ink-soft)}
+.pill.ok{background:var(--green-soft);color:var(--green)}
+.bar{height:8px;background:var(--line-soft);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--teal)}
+.toc{columns:2;column-gap:28px;margin:0 0 10px}
+.toc a{display:block;padding:3px 0;text-decoration:none;color:var(--navy);font-size:14.5px;break-inside:avoid}
+.toc a.done::after{content:" ✓";color:var(--green);font-weight:700}
+.secdone{margin:18px 0 6px}
+.secdone label{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--ink-soft);cursor:pointer}
+details.say{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+details.say summary{cursor:pointer;font-weight:600}
+details.say[open] summary{margin-bottom:8px}
+.figure{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0 18px}
+.figure svg{width:100%;height:auto;display:block}
+.figure .cap{font-size:13px;color:var(--ink-soft);margin-top:8px}
+/* quiz */
+.q-stem{font-size:17px;font-weight:600;margin-bottom:14px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:9px;font:15px 'Spline Sans',sans-serif;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--navy-2)}
+.opt .k{display:inline-block;width:24px;font-weight:700;color:var(--navy)}
+.opt.right{background:var(--green-soft);border-color:var(--green)}
+.opt.wrong{background:var(--red-soft);border-color:var(--red)}
+.opt[disabled]{cursor:default}
+.expl{margin-top:10px}
+/* flashcards */
+.flash{perspective:1200px;margin:10px 0 14px;cursor:pointer}
+.flash-in{position:relative;min-height:230px;transition:transform .45s;transform-style:preserve-3d}
+.flash.flipped .flash-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;justify-content:center;box-shadow:var(--shadow)}
+.face.back{transform:rotateY(180deg);background:#fbf7ee}
+.face .front-t{font-family:'Fraunces',serif;font-size:24px;font-weight:600;text-align:center}
+.face .hint{font-size:12px;color:var(--ink-soft);text-align:center;margin-top:12px}
+.hidden{display:none!important}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.check input{margin-top:5px;width:18px;height:18px;flex-shrink:0}
+.small{font-size:13px;color:var(--ink-soft)}
+.video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000;margin:8px 0 14px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:880px){
+  .sidebar{position:fixed;left:-280px;z-index:60;transition:left .2s;width:270px}
+  body.nav-open .sidebar{left:0;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+  .topbar{display:flex}
+  .content{padding:24px 18px 70px}
+  h1.page{font-size:30px}
+  .lede{font-size:16px}
+  h2.sec{font-size:22px}
+  .toc{columns:1}
+  .face .front-t{font-size:20px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="crest">AI Project <em>Manager</em></div><div class="sub">Interactive course · 6 modules</div></div>
+    <ul class="nav" id="nav"></ul>
+  </aside>
+  <div class="main">
+    <div class="topbar"><div class="crest">AI Project <em>Manager</em></div><button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button></div>
+    <main class="content" id="view"></main>
+  </div>
+</div>
+<script>
+/* ============ COURSE CONTENT ============ */
+const COURSE = {
+  version: "1.0 · Module 1 · 14 Nov 2026",
+  scenario: {
+    name: "Kestrel Insurance",
+    project: "Project Lighthouse"
+  }
+};
+
+const MODULES = [
+{
+  id: "m1", n: 1, title: "How LLMs actually work", week: "16–22 Nov", status: "open",
+  goal: "Explain what a language model does, why it gets things wrong, what it costs per document and which model to start with — in plain words, to a steering committee.",
+  jd: ["Solid understanding of Generative AI, LLMs (Pauwels Consulting, AI Project Manager)", "Good understanding of AI solution building blocks (EY, AI Project Manager – Financial Services)", "Technically literate, no production code (Board of Innovation, AI Solution Lead)"],
+  sections: [
+  { id: "s0", title: "Your project: Lighthouse at Kestrel", html: `
+<p><strong>Kestrel Insurance</strong> is a fictional mid-sized insurer in Brussels. Its complaints team handles about 2,000 complaints a month, in English, French and Dutch. Each one is read by a person, sorted into a category, routed to the right team and answered with a letter. The backlog is growing, and the COO wants to know whether AI can help.</p>
+<p>You are the project manager for <strong>Project Lighthouse</strong>: an AI assistant that reads each complaint, classifies it, flags urgent ones and drafts a reply for a human to check. Over six modules you'll take Lighthouse from idea to pilot. Every concept is taught through a decision you have to make on this project.</p>
+<div class="callout c-scn"><div class="ct">Lighthouse · this week</div>
+<p>The steering committee meets in three weeks. Inès, the COO and your sponsor, has sent three questions: <em>What is this technology, really? What will it cost to run? What can go wrong?</em> Module 1 gives you the answers.</p></div>
+<p>This scenario mirrors your own complaint-classifier build on purpose. The labs use your build, so that what you learn here becomes evidence you can show.</p>` },
+
+  { id: "s1", title: "What an LLM actually does", html: `
+<p>A large language model (LLM) is a program trained to do one thing: given some text, predict what text comes next. It generates an answer one small piece at a time. It predicts the next piece, adds it to the text, then predicts again, until the answer is complete.</p>
+<p>It learned to do this by processing an enormous amount of text during <strong>training</strong>. From that text it absorbed patterns: grammar, facts, styles of writing, how arguments are built, how a complaint letter usually sounds. It doesn't store the text like a database. It stores patterns, as billions of numbers called <strong>weights</strong>.</p>
+<p>A raw text predictor isn't yet a useful assistant. Vendors then run <strong>post-training</strong>: further training that teaches the model to follow instructions, answer helpfully, decline harmful requests and admit uncertainty. That's what turns "autocomplete" into something you can give a task to.</p>
+<div class="callout c-pm"><div class="ct">PM lens</div>
+<p>The useful mental model: a very well-read new colleague. They write fluently and know a lot in general. But they have never seen Kestrel's files, they have no memory of yesterday's conversation, and when they don't know something they may answer confidently anyway. Everything you design around the model compensates for those three facts.</p></div>
+<div class="callout c-trap"><div class="ct">Common misconception</div>
+<p>"The AI looks up the answer." It doesn't, unless you build that in. By default it generates the most plausible continuation of your text. Plausible is often correct, but it is not the same thing.</p></div>` },
+
+  { id: "s2", title: "Training vs inference", html: `
+<p>These two words come up in every technical conversation, and interviewers use them to check that you understand the basics.</p>
+<div class="tablewrap"><table class="t">
+<tr><th></th><th>Training</th><th>Inference</th></tr>
+<tr><td><strong>What it is</strong></td><td>Building the model from data</td><td>Using the finished model to answer a request</td></tr>
+<tr><td><strong>Who does it</strong></td><td>The vendor (Anthropic, OpenAI, Google, Mistral…)</td><td>You, every time your app calls the model</td></tr>
+<tr><td><strong>How often</strong></td><td>Rarely: a new model version every few months</td><td>Thousands of times a day</td></tr>
+<tr><td><strong>Cost</strong></td><td>Enormous, paid by the vendor</td><td>Per request, paid by you (priced per token)</td></tr>
+</table></div>
+<p>The key consequence: <strong>using a model doesn't change it.</strong> When Lighthouse sends 2,000 complaints a month, the model doesn't gradually learn Kestrel's categories. Its weights stay exactly the same. The only things it knows about Kestrel are what you put into each request.</p>
+<p>So how do you make a model "know" your business? There are three routes, and you'll meet all of them in this course:</p>
+<ol class="list">
+<li><strong>Put it in the prompt:</strong> instructions, definitions and examples in every request (Module 2).</li>
+<li><strong>Retrieve it:</strong> automatically find the relevant documents and add them to the request (RAG, Module 3).</li>
+<li><strong>Fine-tune:</strong> train the model further on your own examples. It's powerful but expensive to maintain, not every vendor offers it for every model, and it's rarely the first step for a business project.</li>
+</ol>
+<h3 class="sub">Knowledge cutoff</h3>
+<p>Because training happens at a point in time, every model has a <strong>knowledge cutoff</strong>: a date after which it has no reliable knowledge. For the current Claude models it's June 2026. Ask about anything later, like a regulation changed last month, and the model may not know it, or may guess. If Lighthouse needs current facts, you provide them in the request.</p>
+<div class="callout c-scn"><div class="ct">Lighthouse</div>
+<p>Kestrel's compliance officer asks: "If we use it for six months, will it learn from our complaints?" Your answer: <em>"No, not by itself. The model is fixed. It only knows what we send with each request. If we want it to get better at our categories, we improve our instructions and examples, and we measure the effect. Using it doesn't change the model. Whether the vendor may use our data to train future models is a contract question we'll confirm before any real data is sent."</em></p></div>` },
+
+  { id: "s3", title: "Tokens: the unit of everything", html: `
+<p>Models don't read words. They read <strong>tokens</strong>: chunks of text that can be a whole word, part of a word, a number or a punctuation mark. A common word might be one token; a long or rare word, or a word in a less common language, gets split into several.</p>
+<p>Tokens matter to a PM for three reasons. <strong>Price</strong>: you pay per token. <strong>Limits</strong>: the context window is measured in tokens. <strong>Speed</strong>: more output tokens means a longer wait.</p>
+<h3 class="sub">How many words is a token?</h3>
+<p>You'll often read "a token is about three-quarters of a word". That rule is out of date for Claude. Anthropic's documentation says that on the current tokenizer, <strong>1 million tokens is roughly 555,000 English words</strong> (older models fit about 750,000). So for current Claude models a token is about half a word, and an English word averages close to two tokens. Text in Dutch, French or Portuguese often splits into more tokens than the same message in English, so measure with your real data rather than assuming.</p>
+<div class="callout c-trap"><div class="ct">Trap</div>
+<p>"1 token = 1 word" will make every cost estimate wrong, roughly by a factor of two. When you need a real number, count tokens on a sample of your own documents. The API reports the exact count for every request.</p></div>
+<h3 class="sub">Input and output are priced differently</h3>
+<p>Every request has <strong>input tokens</strong> (everything you send: instructions, documents, conversation history) and <strong>output tokens</strong> (everything the model writes back). For current Claude models, output costs five times as much as input. Claude Sonnet 5.5, for example, costs $2 per million input tokens and $10 per million output tokens.</p>
+<p>That doesn't mean output always dominates the bill. Lighthouse sends a long complaint and gets back a short category, so the input volume is much bigger. You'll do the maths in section 9.</p>` },
+
+  { id: "s4", title: "The context window", html: `
+<p>The <strong>context window</strong> is the maximum amount of text, in tokens, that the model can take into account in a single request. It includes the model's own answer. Think of it as the model's desk: everything it needs must be on the desk at the same time, and whatever isn't on the desk doesn't exist for it.</p>
+<p>The current Claude models have a 1-million-token context window. That's roughly 555,000 English words, or several thick books.</p>
+<div class="figure">
+<svg viewBox="0 0 760 210" role="img" aria-label="Everything in one request must fit in the context window, including the answer" font-family="Spline Sans, sans-serif">
+<text x="20" y="28" font-size="15" font-weight="700" fill="#1a1f24">Everything in one request must fit, including the answer</text>
+<rect x="20" y="48" width="720" height="74" rx="10" fill="none" stroke="#1c3b5a" stroke-width="2"/>
+<rect x="24" y="52" width="110" height="66" rx="7" fill="#dcecee"/><text x="79" y="82" font-size="12.5" text-anchor="middle" fill="#1a1f24" font-weight="600">Instructions</text><text x="79" y="100" font-size="11" text-anchor="middle" fill="#454d56">system prompt</text>
+<rect x="138" y="52" width="110" height="66" rx="7" fill="#dcecee"/><text x="193" y="82" font-size="12.5" text-anchor="middle" fill="#1a1f24" font-weight="600">Examples</text><text x="193" y="100" font-size="11" text-anchor="middle" fill="#454d56">how to answer</text>
+<rect x="252" y="52" width="150" height="66" rx="7" fill="#dcecee"/><text x="327" y="82" font-size="12.5" text-anchor="middle" fill="#1a1f24" font-weight="600">Documents</text><text x="327" y="100" font-size="11" text-anchor="middle" fill="#454d56">policies, past cases</text>
+<rect x="406" y="52" width="120" height="66" rx="7" fill="#dcecee"/><text x="466" y="82" font-size="12.5" text-anchor="middle" fill="#1a1f24" font-weight="600">History</text><text x="466" y="100" font-size="11" text-anchor="middle" fill="#454d56">earlier turns</text>
+<rect x="530" y="52" width="96" height="66" rx="7" fill="#dcecee"/><text x="578" y="82" font-size="12.5" text-anchor="middle" fill="#1a1f24" font-weight="600">Message</text><text x="578" y="100" font-size="11" text-anchor="middle" fill="#454d56">the complaint</text>
+<rect x="630" y="52" width="106" height="66" rx="7" fill="#f6ecd7" stroke="#b07c2b" stroke-dasharray="4 3"/><text x="683" y="82" font-size="12.5" text-anchor="middle" fill="#1a1f24" font-weight="600">Output</text><text x="683" y="100" font-size="11" text-anchor="middle" fill="#454d56">thinking + answer</text>
+<line x1="24" y1="140" x2="626" y2="140" stroke="#1f6f78" stroke-width="2"/><text x="325" y="160" font-size="12" text-anchor="middle" fill="#1f6f78" font-weight="600">input tokens (you send them, every request)</text>
+<line x1="630" y1="140" x2="736" y2="140" stroke="#b07c2b" stroke-width="2"/><text x="683" y="160" font-size="12" text-anchor="middle" fill="#8a5f1c" font-weight="600">output tokens</text>
+<text x="20" y="194" font-size="12" fill="#454d56">Context window of current Claude models: 1,000,000 tokens (roughly 555,000 English words)</text>
+</svg>
+<div class="cap">The model sees only what's inside this box. Nothing from earlier requests carries over unless you send it again.</div></div>
+<h3 class="sub">The API is stateless</h3>
+<p>This surprises many people. When you chat with an AI app, it seems to remember the conversation. Through the API it doesn't: <strong>every request is independent</strong>. The app creates the illusion of memory by sending the whole conversation again with each new message. That's why long conversations cost more per message: the history is re-sent, and re-billed, every time. (Prompt caching reduces this: re-sent text that's cached is billed at a small fraction of the normal input price. Your developers will know it; you only need to know it exists.)</p>
+<h3 class="sub">Bigger isn't free</h3>
+<p>A huge context window is useful, but filling it has costs. More input tokens means a higher price per call and a slower response. Some models also charge more above a threshold: on Claude Haiku 5.5, a request with a prompt over 100,000 tokens is billed at the higher rate for the whole request, $0.50 instead of $0.10 per million input tokens and $2.50 instead of $0.50 per million output tokens. And don't assume the model weighs every page of a very long input equally well. If quality on long documents matters, test it.</p>
+<div class="callout c-pm"><div class="ct">PM lens</div>
+<p>When someone proposes "just put all 4,000 policy documents in every request", the answer is usually no. Even if they fit, every call would be slow and expensive. The better design is to find the few relevant passages and send only those. That's RAG, in Module 3.</p></div>` },
+
+  { id: "s5", title: "Why the same question gets different answers", html: `
+<p>At each step, the model doesn't have a single "right" next token. It has a ranking of likely candidates, and generation involves choosing among them. That's why the same request can produce slightly different wording, and occasionally a different decision, from one run to the next.</p>
+<p>On older models, developers controlled this randomness with a setting called <strong>temperature</strong>: low for predictable, high for varied. You'll still see temperature in articles, and other vendors still offer it. But on the current Claude models it's gone: Anthropic's documentation says to remove <code>temperature</code>, <code>top_p</code> and <code>top_k</code>, the API rejects them with an error, and the current Python SDK no longer accepts them at all. You shape the model's behaviour through clear instructions, examples and a fixed output format instead.</p>
+<div class="callout c-trap"><div class="ct">Trap</div>
+<p>"We'll set temperature to zero so the answers are always the same." On current Claude models that request fails outright. And even where temperature exists, zero reduces variation but doesn't guarantee identical output, and it never prevents wrong answers.</p></div>
+<div class="callout c-pm"><div class="ct">PM lens: this changes how you test</div>
+<p>Traditional software is deterministic: the same input gives the same output, so one passing test proves a lot. AI features aren't. One good demo proves almost nothing. Acceptance criteria have to be <strong>statistical</strong>: "at least 90% correct category on our 50-case test set", not "classifies this complaint correctly". Module 4 (evals) is built on this idea.</p></div>` },
+
+  { id: "s6", title: "Hallucination: fluent, confident, wrong", html: `
+<p>A <strong>hallucination</strong> is output that sounds right but is false: an invented policy clause, a wrong date, a citation that doesn't exist. It happens because the model is built to produce plausible text, nothing guarantees that text is checked against a source, and training has tended to reward a confident guess over "I don't know". Models do have some internal sense of when they don't know something, but it misfires.</p>
+<h3 class="sub">When it's more likely</h3>
+<ul class="list">
+<li><strong>Specific facts the model wasn't given:</strong> clause numbers, amounts, dates, names, reference numbers.</li>
+<li><strong>Rare or niche topics</strong> with little training text behind them.</li>
+<li><strong>Events after the knowledge cutoff.</strong></li>
+<li><strong>Questions that assume something false</strong> ("Which article of our policy covers X?" when none does): the model tends to play along.</li>
+<li><strong>Requests for sources or quotes</strong> it doesn't actually have in front of it.</li>
+</ul>
+<p>It's less likely when the answer is in the text you provided: summarising a complaint you pasted in, or sorting it into categories you defined.</p>
+<h3 class="sub">What actually reduces it</h3>
+<ol class="list">
+<li><strong>Ground it:</strong> give the model the source text and tell it to answer only from that (RAG, Module 3).</li>
+<li><strong>Allow "I don't know":</strong> say explicitly that "not found" is an acceptable answer.</li>
+<li><strong>Ask for evidence:</strong> require a supporting quote from the source, so a reviewer can check it quickly.</li>
+<li><strong>Keep a human in the loop</strong> where errors are costly, such as customer letters.</li>
+<li><strong>Measure it:</strong> track how often it happens on a test set (Module 4).</li>
+</ol>
+<div class="callout c-trap"><div class="ct">Trap</div>
+<p>"The bigger model doesn't hallucinate." Bigger models tend to make fewer errors, but none is error-free. Never promise a steering committee that hallucination is eliminated. Promise that it is <em>reduced, detected and contained</em>.</p></div>
+<div class="callout c-scn"><div class="ct">Lighthouse</div>
+<p>Classification is low-risk: the model picks from your list, using the complaint you sent. Reply drafting is higher-risk: a letter could promise a refund or cite a clause that doesn't exist. Your design decision: <em>drafts are never sent without human approval, and every factual claim in a draft must come from Kestrel's own documents.</em></p></div>` },
+
+  { id: "s7", title: "Thinking models and effort", html: `
+<p>Current models can <strong>think</strong> before they answer: they work through the problem internally, then write the response. This improves results on complex tasks like multi-step reasoning, analysis or tricky judgement calls.</p>
+<p>On current Claude models, thinking is <strong>adaptive</strong>: the model decides how much to think. You steer it with an <strong>effort</strong> setting (from low up to max) that guides how many tokens the model spends overall, on thinking and on the answer. It's a signal, not a strict budget. How far you can switch thinking off depends on the model: fully on Claude Haiku 5.5, only the up-front thinking on Sonnet 5.5, and not at all on Opus 5.5. Two facts matter for a PM:</p>
+<ul class="list">
+<li><strong>Thinking is billed as output tokens</strong>, even when you don't see the thinking text. A short answer can still cost many output tokens if the model thought a lot first.</li>
+<li><strong>Thinking adds latency.</strong> More thinking means a slower response.</li>
+</ul>
+<p>For a simple, high-volume task like sorting complaints into five categories, little or no thinking is usually enough. For a complex judgement, such as whether a complaint signals a regulatory breach, more thinking may pay off. Don't guess: compare both on your test set and look at quality, cost and speed together.</p>
+<div class="callout c-pm"><div class="ct">PM lens</div>
+<p>Effort is a business dial, not a technical detail. It trades thoroughness against cost and speed. When the team proposes a setting, ask what the test results were at the level below.</p></div>` },
+
+  { id: "s8", title: "Choosing a model", html: `
+<p>Vendors sell model families in tiers: small and fast, mid-range, and large. Here is Anthropic's current lineup, from its documentation (November 2026):</p>
+<div class="tablewrap"><table class="t">
+<tr><th>Model</th><th>Built for</th><th>Price per million tokens (input / output)</th><th>Speed</th></tr>
+<tr><td>Claude Haiku 5.5</td><td>High-volume tasks: classification, extraction, routing</td><td>$0.10 / $0.50 (prompts up to 100K tokens)</td><td>Fastest</td></tr>
+<tr><td>Claude Sonnet 5.5</td><td>Best balance of speed and intelligence; everyday enterprise work</td><td>$2 / $10</td><td>Fast</td></tr>
+<tr><td>Claude Opus 5.5</td><td>Long-running agentic and complex knowledge work</td><td>$4 / $20</td><td>Moderate</td></tr>
+<tr><td>Claude Fable 5.2</td><td>Top tier</td><td>$8 / $40</td><td>Moderate</td></tr>
+</table></div>
+<p>All four have a 1-million-token context window. The <strong>Batch API</strong> halves the price for work that doesn't need an instant answer, such as reclassifying last month's complaints overnight.</p>
+<h3 class="sub">The rule of thumb</h3>
+<p>Anthropic describes two ways to choose. <strong>Efficiency-first:</strong> start with the smallest model that might work, measure it, and move up only if it misses your quality bar. <strong>Capability-first:</strong> start with the most capable model to prove the task can be done at all, then try cheaper models and keep the cheapest that still passes. For a simple, high-volume task like Lighthouse classification, efficiency-first is the sensible start: try Haiku. For a complex task like drafting sensitive replies, capability-first can save time. Different tasks in one product can use different models.</p>
+<h3 class="sub">Vendors and where models run</h3>
+<p>Claude isn't the only option. OpenAI (often used through Microsoft Azure), Google and the French company Mistral are common in European enterprises. Many Belgian job descriptions mention Azure. Claude models are available through Anthropic's own API and also through cloud platforms, including Microsoft Foundry, Amazon Bedrock and Google Cloud. So "we're an Azure shop" doesn't rule out any particular model, but it does shape procurement, security review and where the data is processed.</p>
+<div class="callout c-trap"><div class="ct">Trap</div>
+<p>Prices and model names change several times a year. In an interview, show that you know the <em>pattern</em> (tiers, input vs output pricing, batch discounts) and that you'd check current figures. Don't recite numbers as permanent facts.</p></div>` },
+
+  { id: "s9", title: "The cost estimate Inès asked for", html: `
+<p>Here's the calculation you'll take to the steering committee. Assumptions for Lighthouse classification:</p>
+<ul class="list">
+<li>2,000 complaints a month.</li>
+<li>Each request: about 800 tokens of instructions and examples, plus a complaint of about 700 tokens, so <strong>1,500 input tokens</strong>.</li>
+<li>Each answer: a short structured result of about <strong>150 output tokens</strong>, with as little thinking as each model allows.</li>
+</ul>
+<p>Monthly volume: 2,000 × 1,500 = <strong>3,000,000 input tokens</strong>, and 2,000 × 150 = <strong>300,000 output tokens</strong>.</p>
+<div class="tablewrap"><table class="t">
+<tr><th>Model</th><th>Input cost</th><th>Output cost</th><th>Per month</th></tr>
+<tr><td>Haiku 5.5</td><td>3.0M × $0.10 = $0.30</td><td>0.3M × $0.50 = $0.15</td><td><strong>$0.45</strong></td></tr>
+<tr><td>Sonnet 5.5</td><td>3.0M × $2 = $6.00</td><td>0.3M × $10 = $3.00</td><td><strong>$9.00</strong></td></tr>
+<tr><td>Opus 5.5</td><td>3.0M × $4 = $12.00</td><td>0.3M × $20 = $6.00</td><td><strong>$18.00</strong></td></tr>
+</table></div>
+<p class="small">Footnote: only Haiku 5.5 can switch thinking off completely. Sonnet 5.5 can skip its up-front thinking. On Opus 5.5 thinking is always on, so its $18 is a minimum; the real figure depends on how much it thinks, which you'd measure at low effort.</p>
+<p>Notice two things. First, <strong>input is two-thirds of the bill</strong> even though output costs five times more per token, because Lighthouse sends ten times more tokens than it gets back. Second, if thinking were on and each answer used 1,000 output tokens instead of 150, Sonnet's monthly cost would rise from $9 to $26 (3.0M × $2 + 2.0M × $10). Still small, but nearly triple.</p>
+<div class="callout c-pm"><div class="ct">The real message for the steering committee</div>
+<p>At Kestrel's volume, <strong>model fees are not the business case.</strong> Even the most expensive option here costs less than an hour of staff time per month. The real costs are integration with the complaints system, human review time, security and GDPR work, monitoring, and change management. Those are what your plan and budget should focus on. Model cost only becomes a major line at very high volumes, such as millions of documents a month.</p></div>
+<div class="callout c-trap"><div class="ct">Trap</div>
+<p>These are estimates. Before you commit to a number, run 20 real-shaped (synthetic) complaints through the API and read the actual token counts. That's this week's lab.</p></div>` },
+
+  { id: "s10", title: "Questions to ask before any data leaves Kestrel", html: `
+<p>Module 5 covers governance in depth, but a PM raises these from day one, before a single real complaint is sent to any model:</p>
+<ol class="list">
+<li><strong>Where is the data processed and stored?</strong> Which region, which cloud, which provider. Check which data zones each platform actually offers for the model you want: it differs by platform and changes over time.</li>
+<li><strong>Is it retained, and for how long? Is it used to train models?</strong> Check the vendor's commercial terms. Don't rely on assumptions.</li>
+<li><strong>Is there personal data in the prompts?</strong> Complaints contain names, policy numbers and sometimes health details. Under GDPR you minimise or mask what the model doesn't need.</li>
+<li><strong>Who approved this use?</strong> Data protection officer, security, compliance. Their sign-off is on your critical path, so plan for it.</li>
+</ol>
+<div class="callout c-scn"><div class="ct">Lighthouse</div>
+<p>Your plan: build and test with synthetic complaints only. Real data is used only after the DPO and security review, and with policy numbers and names masked before anything is sent to the model.</p></div>` },
+
+  { id: "s11", title: "What employers ask, and what you can now say", html: `
+<p>Belgian AI PM postings from the past year describe exactly this module's content:</p>
+<ul class="list">
+<li>Pauwels Consulting (AI Project Manager, Brussels) lists a "solid understanding of Generative AI, LLMs, and RAG-based architectures" as a must-have.</li>
+<li>EY (AI Project Manager, Financial Services) asks for a good understanding of AI solution building blocks: LLMs, RAG, agents, vector databases, model evaluation and monitoring.</li>
+<li>Board of Innovation (AI Solution Lead) wants someone technically literate in LLM apps, RAG and agents, and in where they break, without writing production code.</li>
+</ul>
+<p>After this module you can explain the first building block, the model itself, with the PM consequences: cost, limits, variability and risk. RAG comes in Module 3, agents in Module 2, evaluation and monitoring in Module 4.</p>
+<div class="callout c-jd"><div class="ct">Interview line you can use</div>
+<p>"The way I think about an LLM as a PM: it's a capable generalist with no access to our data, no memory between calls, and a tendency to answer confidently when it doesn't know. So my job is to design around that: ground it in our documents, keep humans on high-risk outputs, and measure quality on a test set before anyone says it's ready."</p></div>` }
+  ],
+  say: [
+    { q: "What is a large language model, in two sentences?", a: "A model trained on a huge amount of text to predict what comes next; it writes answers one token at a time. Post-training then teaches it to follow instructions, so it behaves like an assistant, but it generates plausible text rather than looking facts up." },
+    { q: "Does the model learn from our data when we use it?", a: "No. Using a model (inference) doesn't change its weights. It only knows what we send in each request. To make it better at our task we improve the instructions and examples, add retrieval of our documents, or in rare cases fine-tune, and we measure the effect each time." },
+    { q: "Why does the model make things up, and how do you contain it?", a: "It's built to produce plausible text, nothing guarantees it's checked against a source, and training has tended to reward confident guesses. It's worst on specific facts it wasn't given, niche topics and events after its cutoff. I contain it by grounding answers in our documents, allowing 'not found', asking for supporting quotes, keeping human review on risky outputs and measuring the error rate on a test set." },
+    { q: "What does the context window limit, in plain words?", a: "How much the model can consider in one request, measured in tokens, including its own answer. Anything outside it doesn't exist for the model. The API is stateless, so conversation history has to be re-sent and re-billed on every call. Filling a big window also costs money and time." },
+    { q: "What would Lighthouse cost per month, and is that the business case?", a: "About $0.45 on Haiku, $9 on Sonnet or at least $18 on Opus for 2,000 complaints, assuming 1,500 input and 150 output tokens each. So model fees aren't the business case. Integration, human review, compliance work and adoption are the real costs, and quality and risk drive the model choice." },
+    { q: "Which model would you start with, and why?", a: "For a simple, high-volume task like classification I'd go efficiency-first: start with the smallest model that could do it, Haiku, and move up only if our test set shows it missing the quality bar. For a complex task I might go capability-first: prove it works on the strongest model, then step down to the cheapest one that still passes. Different tasks in the same product can use different models." }
+  ],
+  lab: `
+<p><strong>Goal:</strong> see tokens, cost, speed and variability with your own eyes, on synthetic complaints, using your Claude API key.</p>
+<div class="callout c-trap"><div class="ct">Two rules</div>
+<ul class="list"><li><strong>Synthetic data only.</strong> No real company documents, ever.</li>
+<li><strong>Never put your API key in the code</strong> or commit it to GitHub. Set it as an environment variable.</li></ul></div>
+<h3 class="sub">Step 1 · Set up (15 min)</h3>
+<p class="small">Requires Python 3.10 or newer.</p>
+<pre><code>pip install anthropic
+# macOS / Linux
+export ANTHROPIC_API_KEY="your-key-here"
+# Windows PowerShell
+$env:ANTHROPIC_API_KEY="your-key-here"</code></pre>
+<h3 class="sub">Step 2 · Write 20 synthetic complaints (30 min)</h3>
+<p>Create <code>complaints.txt</code> with one complaint per line. Mix the five categories and the three languages, and include a few hard ones (two problems in one complaint, vague wording). Five to start you off:</p>
+<pre><code>I was charged twice for my car insurance premium in October. Please refund the second payment.
+My water damage claim was filed eight weeks ago and nobody has called me back.
+Votre courrier dit que le vol à l'étranger est couvert, mais votre agent dit le contraire.
+De medewerker aan de telefoon was onbeleefd en heeft gewoon opgehangen.
+I moved house, my premium went up and nobody explained why. Also, I was on hold for 40 minutes.</code></pre>
+<h3 class="sub">Step 3 · The script (Claude can help you write it; you must explain every line)</h3>
+<pre><code>import time
+import anthropic
+
+client = anthropic.Anthropic()          # reads ANTHROPIC_API_KEY from your environment
+
+MODEL = "claude-haiku-5-5"
+PRICE_IN, PRICE_OUT = 0.10, 0.50        # USD per million tokens (prompts up to 100K tokens)
+CATEGORIES = ["billing", "claim delay", "policy wording", "customer service", "other"]
+
+INSTRUCTIONS = (
+    "You classify insurance customer complaints. "
+    "Reply with exactly one category from this list and nothing else: "
+    + ", ".join(CATEGORIES) + "."
+)
+
+def classify(text, thinking=False):
+    extra = {} if thinking else {"thinking": {"type": "disabled"}}
+    start = time.time()
+    response = client.messages.create(
+        model=MODEL,
+        max_tokens=16000 if thinking else 50,
+        system=INSTRUCTIONS,
+        messages=[{"role": "user", "content": text}],
+        **extra,
+    )
+    seconds = time.time() - start
+    if response.stop_reason == "max_tokens":
+        print("  warning: answer cut off by max_tokens")
+    answer = "".join(b.text for b in response.content if b.type == "text").strip()
+    return answer, response.usage.input_tokens, response.usage.output_tokens, seconds
+
+def run(thinking=False):
+    complaints = [l.strip() for l in open("complaints.txt", encoding="utf-8") if l.strip()]
+    total_in = total_out = 0
+    for i, text in enumerate(complaints, 1):
+        answer, n_in, n_out, secs = classify(text, thinking)
+        total_in += n_in
+        total_out += n_out
+        print(f"{i:&gt;2}  {answer:&lt;18} in={n_in:&lt;5} out={n_out:&lt;5} {secs:.1f}s")
+    cost = (total_in * PRICE_IN + total_out * PRICE_OUT) / 1_000_000
+    print(f"Thinking={thinking}: {total_in} in, {total_out} out, "
+          f"\${cost:.5f} total, \${cost / len(complaints) * 1000:.3f} per 1,000 complaints")
+
+run(thinking=False)                     # experiment 1: baseline
+print([classify(open("complaints.txt", encoding="utf-8").readline())[0] for _ in range(5)])  # experiment 2
+run(thinking=True)                      # experiment 3: thinking on</code></pre>
+<details class="say"><summary>Line-by-line: what each part does</summary>
+<ul class="list">
+<li><code>anthropic.Anthropic()</code> creates a client. It finds your key in the environment, so the key never appears in the code.</li>
+<li><code>MODEL</code> and the two prices are constants at the top, so changing model means changing one line (remember to update the prices too).</li>
+<li><code>INSTRUCTIONS</code> is the <strong>system prompt</strong>: the standing instructions sent with every request.</li>
+<li><code>thinking: {"type": "disabled"}</code> switches thinking off for Haiku 5.5. Leaving it out lets the model think adaptively.</li>
+<li><code>max_tokens</code> caps the output. With thinking on, the cap must leave room for the thinking tokens too, so it's much higher. If the cap is hit, <code>stop_reason</code> says so and the script warns you.</li>
+<li><code>messages</code> holds the conversation. Here it's one user message, the complaint. The API is stateless, so nothing else is remembered.</li>
+<li>The answer is read from content blocks of type <code>text</code>. When thinking is on, a thinking block can come first, so you select blocks by type, not by position.</li>
+<li><code>response.usage</code> gives the exact input and output token counts that you're billed for.</li>
+<li><code>run()</code> loops over the file, prints one line per complaint and computes total cost and cost per 1,000 complaints.</li>
+<li>Experiment 2 classifies the first complaint five times, to show you whether answers vary.</li>
+</ul></details>
+<h3 class="sub">Step 4 · Record what you see (20 min)</h3>
+<ol class="list">
+<li><strong>Tokens:</strong> average input tokens per complaint. Do French and Dutch complaints use more tokens than English ones of similar length?</li>
+<li><strong>Cost:</strong> cost per 1,000 complaints with thinking off and with thinking on. How many times more output tokens did thinking use?</li>
+<li><strong>Speed:</strong> average seconds per complaint, off vs on.</li>
+<li><strong>Variability:</strong> did the five runs of the same complaint all give the same category?</li>
+<li><strong>Accuracy (rough):</strong> how many of the 20 would you have categorised differently? Keep this list; Module 4 turns it into a proper test set.</li>
+</ol>
+<div class="callout c-ok"><div class="ct">Done when</div>
+<p>You have the script, your 20 complaints and a five-line note with your numbers. These numbers become your answer to "what would it cost?" in interviews, because you measured them yourself.</p></div>`,
+  sources: [
+    ["Claude Sonnet 5.5 overview: pricing, context window, tokenizer words-per-token note, sampling parameters", "https://platform.claude.com/docs/en/models/sonnet-5-5/overview"],
+    ["Claude Haiku 5.5 overview: tiered pricing, tokenizer note", "https://platform.claude.com/docs/en/models/haiku-5-5/overview"],
+    ["Claude Opus 5.5 overview: pricing, Batch API discount", "https://platform.claude.com/docs/en/models/opus-5-5/overview"],
+    ["Context windows: includes the response itself; the model's working memory", "https://platform.claude.com/docs/en/build-with-claude/context-windows"],
+    ["Anthropic engineering: effective context engineering (why very long contexts degrade)", "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"],
+    ["Thinking: thinking tokens billed as output; effort", "https://platform.claude.com/docs/en/build-with-claude/thinking"],
+    ["Thinking settings per model (Haiku 5.5 can switch thinking off)", "https://platform.claude.com/docs/en/about-claude/models/extended-thinking-models"],
+    ["Effort parameter", "https://platform.claude.com/docs/en/build-with-claude/effort"],
+    ["Choosing a model: efficiency-first vs capability-first", "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"],
+    ["Pauwels Consulting: AI Project Manager (Brussels)", "https://jobs.pauwelsconsulting.com/job/5f73cabf-ae5e-11f0-8116-7548b8f1dc05"],
+    ["EY: AI Project Manager – Financial Services (listing mirror)", "https://freehire.me/jobs/ai-project-manager-financial-services-careers-ey-com-k6qqlcp3"],
+    ["Optional watch: Andrej Karpathy, Intro to Large Language Models (YouTube, about 1 hour)", "https://www.youtube.com/results?search_query=karpathy+intro+to+large+language+models"]
+  ]
+},
+{ id: "m2", n: 2, title: "Prompts, structured output, tools and agents", week: "23–29 Nov", status: "locked",
+  goal: "Get reliable, machine-readable output; understand tool use and AI agents, and where they break.",
+  jd: ["Knowledge of chatbot or agent systems (Pauwels)", "LLM apps, RAG, agents and where they break (Board of Innovation)"] },
+{ id: "m3", n: 3, title: "RAG and vector databases", week: "30 Nov–6 Dec", status: "locked",
+  goal: "Draw the RAG pipeline, name where it fails, and choose between RAG, long context and fine-tuning.",
+  jd: ["RAG-based architectures (Pauwels)", "Vector databases (EY)"] },
+{ id: "m4", n: 4, title: "Evals, monitoring and LLMOps", week: "7–13 Dec", status: "locked",
+  goal: "Prove an AI feature is good enough to ship, and keep it that way in production.",
+  jd: ["Model evaluation and monitoring (EY)", "LLMOps practices (EY)"] },
+{ id: "m5", n: 5, title: "Governance: EU AI Act, GDPR, DORA, ISO/IEC 42001", week: "14–20 Dec", status: "locked",
+  goal: "Tell a bank or insurer what the rules mean for their delivery plan and timeline.",
+  jd: ["EU AI Act compliance (Pauwels)", "AI Act, GDPR, DORA, NIST AI RMF, ISO/IEC 42001 (EY)"] },
+{ id: "m6", n: 6, title: "Delivering AI: use cases, value and adoption", week: "21–27 Dec", status: "locked",
+  goal: "Prioritise use cases, build the business case, run Agile for AI and drive adoption; capstone case study.",
+  jd: ["Use cases and business cases (ABN AMRO, GenAI Project Lead)", "Measure and communicate realised impact (Projective Group)"] }
+];
+
+/* Employer requirements radar: what Benelux AI PM/PO postings ask for, mapped to modules */
+const RADAR = [
+  { role: "AI Project Manager (GenAI pilot: Azure-hosted RAG chatbot)", org: "Pauwels Consulting, Brussels · posted late 2025", url: "https://jobs.pauwelsconsulting.com/job/5f73cabf-ae5e-11f0-8116-7548b8f1dc05",
+    asks: "GenAI, LLMs and RAG architectures; chatbot/agent systems; Azure; Agile adapted to AI; EU AI Act; user adoption. English required, French or Dutch an advantage.", mods: [1,2,3,5,6] },
+  { role: "AI Project Manager – Financial Services", org: "EY, Belgium", url: "https://freehire.me/jobs/ai-project-manager-financial-services-careers-ey-com-k6qqlcp3",
+    asks: "LLMs, RAG, agents, vector databases, evaluation and monitoring; LLMOps; AI Act, GDPR, DORA, NIST AI RMF, ISO/IEC 42001; value tracking. Fluent Dutch or French required, so a skills map rather than a target for you.", mods: [1,2,3,4,5,6] },
+  { role: "AI Project Manager (GenAI in financial institutions)", org: "Projective Group, Diegem", url: "https://4dayweek.io/job/ai-project-manager-at-projective-group-83d98da9",
+    asks: "End-to-end delivery of AI and GenAI projects; roadmaps, backlog and budget; vendor coordination; change management; measuring realised impact; AI governance a plus. Fluent Dutch and English required, so a skills map rather than a target for you.", mods: [5,6] },
+  { role: "AI Solution Lead", org: "Board of Innovation, Antwerp", url: "",
+    asks: "From your own Nov 2026 research: technically literate in LLM apps, RAG, agents and where they break (no production code); a point of view on AI; delivery and pre-sales.", mods: [1,2,3,4,6] },
+  { role: "GenAI Project Lead", org: "ABN AMRO, Amsterdam · likely closed, kept as reference", url: "https://www.werkenbijabnamro.nl/en/vacancy/9154/genai-project-lead-2",
+    asks: "Co-create AI use cases and business cases with the business; agentic AI solutions; banking context.", mods: [2,6] },
+  { role: "Project Manager, Clinical AI", org: "DeepHealth, Rotterdam", url: "",
+    asks: "From your Sep 2026 application: cross-functional AI delivery with MDR and GDPR deliverable tracking.", mods: [5,6] }
+];
+
+/* Exit gate: the 10 questions to answer out loud before the CV changes */
+const GATE = [
+  { q: "Explain how an LLM produces an answer, and why it sometimes makes things up.", m: 1 },
+  { q: "Walk through a RAG pipeline and name three ways it fails.", m: 3 },
+  { q: "RAG, long context or fine-tuning for a 4,000-document policy chatbot: which, and why?", m: 3 },
+  { q: "How do you know an AI feature is ready to ship? Use your own numbers.", m: 4 },
+  { q: "Precision vs recall, using a real trade-off from your classifier.", m: 4 },
+  { q: "Write acceptance criteria for an AI feature on the spot.", m: 6 },
+  { q: "What the EU AI Act means for an insurer's pricing model, including dates.", m: 5 },
+  { q: "Three production risks of a customer-facing AI feature, and how you'd control each.", m: 5 },
+  { q: "Build vs buy for an AI capability in a regulated company.", m: 6 },
+  { q: "Walk through your classifier case study in three minutes, including what didn't work.", m: 6 }
+];
+
+const QUESTIONS = [
+{
+"id": "m1q01",
+"m": 1,
+"t": "LLM basics",
+"q": "What does a large language model fundamentally do when it writes a response?",
+"a": [
+"Searches the internet for each question and summarises what it finds",
+"Predicts the next token repeatedly, using patterns learned in training",
+"Applies a set of rules the vendor's engineers wrote by hand",
+"Retrieves the answer from a database of verified facts"
+],
+"c": 1,
+"e": "An LLM generates text one token at a time by predicting what comes next. It doesn't look facts up unless you build retrieval or tools around it."
+},
+{
+"id": "m1q02",
+"m": 1,
+"t": "Training vs inference",
+"q": "Kestrel's compliance officer asks: \"If we use the model through the API for six months, will it learn our complaint categories?\" What is the best answer?",
+"a": [
+"Only if the same conversation is kept open for the whole six months",
+"Yes. Each API call slightly updates the model's weights with your examples",
+"No. Using it doesn't change the model; it only knows what each request contains",
+"Yes, but only on the higher model tiers, which keep learning continuously from usage"
+],
+"c": 2,
+"e": "Inference (using the model) leaves the weights unchanged. To improve results you change instructions and examples, add retrieval, or fine-tune, and then measure the effect."
+},
+{
+"id": "m1q03",
+"m": 1,
+"t": "Tokens",
+"q": "Which statement about tokens on current Claude models is most accurate?",
+"a": [
+"One token always equals exactly one word, whatever the language you write in",
+"1M tokens is about 555,000 English words, so a token is roughly half a word",
+"Tokens are counted only on the model's output, never on the text you send",
+"One token equals one character, so a 1,000-character complaint is 1,000 tokens"
+],
+"c": 1,
+"e": "Anthropic's documentation says the current tokenizer fits about 555,000 English words in 1 million tokens (older models fit about 750,000). Input and output are both counted."
+},
+{
+"id": "m1q04",
+"m": 1,
+"t": "Cost",
+"q": "Lighthouse sends about 1,500 input tokens per complaint and gets back about 150 output tokens. Output costs five times more per token than input. Which part of the bill is bigger?",
+"a": [
+"Neither: API calls are charged a flat fee per request, whatever the length",
+"Input, because each request sends ten times more tokens than it returns",
+"Output, because output tokens cost five times more",
+"They're equal, because the two differences cancel out"
+],
+"c": 1,
+"e": "Per complaint, input is 1,500 units of price and output is 150 × 5 = 750 units. Input is two-thirds of the bill."
+},
+{
+"id": "m1q05",
+"m": 1,
+"t": "Context window",
+"q": "What is the context window?",
+"a": [
+"The maximum time a single request is allowed to run before it is cancelled",
+"How many past conversations with your organisation the model can still remember",
+"The most tokens the model can consider in one request, including its answer",
+"The total amount of text the model was trained on, measured in tokens"
+],
+"c": 2,
+"e": "The context window is the model's working space for one request: instructions, documents, history, the message, and the output."
+},
+{
+"id": "m1q06",
+"m": 1,
+"t": "Context window",
+"q": "The model API is \"stateless\". What does that mean for a Lighthouse chatbot?",
+"a": [
+"The model stores every conversation automatically and learns from it over time",
+"Each request must include whatever history the model needs; nothing is kept",
+"The model can't hold a multi-turn conversation at all, only single questions",
+"The API only accepts requests coming from one country or one region"
+],
+"c": 1,
+"e": "Apps create the impression of memory by re-sending the conversation with each message, which is also why long chats cost more per message."
+},
+{
+"id": "m1q07",
+"m": 1,
+"t": "Hallucination",
+"q": "In which request is hallucination MOST likely?",
+"a": [
+"Sorting a short complaint into categories you defined",
+"Quoting the exact clause number from a policy you didn't provide",
+"Rewriting a paragraph you supplied in simpler English",
+"Summarising a complaint you pasted into the prompt"
+],
+"c": 1,
+"e": "Hallucination is most likely for specific facts the model wasn't given. Tasks that work only on text you supplied are much safer."
+},
+{
+"id": "m1q08",
+"m": 1,
+"t": "Hallucination",
+"q": "Which control best reduces the risk of invented facts in Lighthouse reply drafts?",
+"a": [
+"Ground drafts in Kestrel's documents, require a quote and keep human approval",
+"Add 'never hallucinate or invent facts' in capital letters to the prompt",
+"Switch to the largest available model, since large models no longer hallucinate",
+"Set the temperature to zero so the model only gives its most certain answer"
+],
+"c": 0,
+"e": "Grounding, evidence and human review contain the risk. Bigger models still make errors, and temperature can't be set on current Claude models (and never prevented wrong answers anyway)."
+},
+{
+"id": "m1q09",
+"m": 1,
+"t": "Variability",
+"q": "A developer sets temperature=0 on Claude Sonnet 5.5 to make answers consistent. What happens?",
+"a": [
+"The model still answers, just with less creative and varied wording",
+"Every answer becomes identical, word for word, every time it is run again",
+"The price per token drops, because the model does less sampling work",
+"The request fails: current Claude models reject sampling parameters"
+],
+"c": 3,
+"e": "Current Claude models don't accept temperature, top_p or top_k: the API rejects them with an error (and the current Python SDK doesn't even accept the parameter). You steer behaviour with instructions, examples and output format."
+},
+{
+"id": "m1q10",
+"m": 1,
+"t": "Variability",
+"q": "Because AI outputs can vary between runs, how should acceptance criteria for an AI feature be written?",
+"a": [
+"As a threshold on a test set, e.g. at least 90% correct on 50 cases",
+"As the exact expected text, which every single output must match",
+"As one example that worked well in the demo",
+"Left out, because AI features can't be tested"
+],
+"c": 0,
+"e": "One passing example proves little for a non-deterministic system. Statistical criteria on a representative test set are the norm (Module 4)."
+},
+{
+"id": "m1q11",
+"m": 1,
+"t": "Thinking",
+"q": "How are the thinking tokens a model generates while producing a response billed on current Claude models?",
+"a": [
+"As input tokens, because the model reads its own thinking back",
+"Only on Claude Opus; the smaller models don't charge for thinking",
+"They're free, because the thinking isn't shown in the response",
+"As output tokens, even when you don't see the thinking text"
+],
+"c": 3,
+"e": "Anthropic's documentation states thinking tokens are billed as output tokens and count toward max_tokens, whether or not you see the thinking."
+},
+{
+"id": "m1q12",
+"m": 1,
+"t": "Model choice",
+"q": "For a simple, high-volume classification task, where should model selection start?",
+"a": [
+"Whichever model the vendor currently promotes most for enterprises",
+"Whichever model offers the largest context window for long complaints",
+"The smallest fast model, upgrading only if tests show it falls short",
+"The most capable model available, so quality is never the limiting factor"
+],
+"c": 2,
+"e": "For a simple, high-volume task, efficiency-first is right: start cheap and fast, measure, upgrade only on evidence. (For complex tasks, a capability-first start on the strongest model is also a valid approach.)"
+},
+{
+"id": "m1q13",
+"m": 1,
+"t": "Cost",
+"q": "2,000 complaints a month, 1,500 input and 150 output tokens each, on Claude Haiku 5.5 ($0.10 input / $0.50 output per million tokens). The monthly model cost is closest to:",
+"a": [
+"About $450",
+"About $45",
+"About $4,500",
+"Under $1"
+],
+"c": 3,
+"e": "3.0M input tokens × $0.10 = $0.30, plus 0.3M output tokens × $0.50 = $0.15. Total $0.45 a month."
+},
+{
+"id": "m1q14",
+"m": 1,
+"t": "Cost",
+"q": "A steering committee member says: \"So AI is basically free?\" What's the best PM answer?",
+"a": [
+"Fees are small at our volume; integration, review and compliance cost more",
+"Yes. Once it's set up, there are no other running costs worth tracking",
+"No. At our volume the per-token model fees will be the largest part of the budget",
+"We can't estimate any costs until the system has been live for a year"
+],
+"c": 0,
+"e": "At Kestrel's volume, model fees are trivial. The business case and budget should focus on integration, people, risk and adoption."
+},
+{
+"id": "m1q15",
+"m": 1,
+"t": "Training vs inference",
+"q": "What does a model's knowledge cutoff mean?",
+"a": [
+"It's the longest answer the model can give",
+"The model stops working after that date",
+"It has no reliable knowledge after a date unless you provide it",
+"It's when the data you sent is deleted"
+],
+"c": 2,
+"e": "Training happens at a point in time. For anything newer, such as a recent regulation change, supply the facts in the request."
+},
+{
+"id": "m1q16",
+"m": 1,
+"t": "Context window",
+"q": "On Claude Haiku 5.5, how are prompts over 100,000 tokens priced compared with shorter prompts?",
+"a": [
+"Higher: $0.50 instead of $0.10 per million input tokens",
+"The same price per token, whatever the length of the prompt you send",
+"They aren't allowed; Haiku rejects prompts above 100,000 tokens",
+"Lower per token, as a volume discount for very long prompts"
+],
+"c": 0,
+"e": "Haiku 5.5 has tiered pricing: above 100,000 prompt tokens the whole request is billed at the higher rate, including output ($2.50 instead of $0.50 per million). One more reason not to fill the context window by default."
+},
+{
+"id": "m1q17",
+"m": 1,
+"t": "Context window",
+"q": "A colleague proposes sending all 4,000 policy documents with every request, \"because the context window is 1 million tokens\". What's the main problem?",
+"a": [
+"Nothing: with a 1M-token window, more context always means better answers",
+"Sending documents to any AI model is always illegal under GDPR",
+"Models can't read long documents at all, only short messages of a few paragraphs",
+"Calls would be slow and costly; send only the relevant passages instead"
+],
+"c": 3,
+"e": "Even if it fit, every call would carry millions of tokens: slow and costly, and quality on very long inputs has to be tested. Retrieving the few relevant passages (RAG, Module 3) is usually faster, cheaper and easier to check."
+},
+{
+"id": "m1q18",
+"m": 1,
+"t": "LLM basics",
+"q": "What is post-training for?",
+"a": [
+"Turning a raw text predictor into an assistant that follows instructions",
+"Updating the model every night with the latest news, prices and events",
+"Translating the model so that it can also answer in languages other than English",
+"Compressing the model so that it can run offline on a laptop or a phone"
+],
+"c": 0,
+"e": "After pre-training on large amounts of text, vendors train further so the model follows instructions, is helpful and declines harmful requests."
+},
+{
+"id": "m1q19",
+"m": 1,
+"t": "Training vs inference",
+"q": "An interviewer asks: \"What's the difference between training and inference?\" Which answer is best?",
+"a": [
+"Training builds the model from data; inference is using it for each request",
+"They're two names for the same process, used by different vendors",
+"Inference is the stage where the model keeps learning from its users",
+"Training is writing the prompt, and inference is interpreting the model's answer"
+],
+"c": 0,
+"e": "Training creates the weights (rarely, at great cost). Inference uses them for every request you send, priced per token."
+},
+{
+"id": "m1q20",
+"m": 1,
+"t": "Variability",
+"q": "Why can the same complaint get a different category on two runs?",
+"a": [
+"The API routes each call to a randomly chosen model version",
+"Network errors sometimes alter the text while it's in transit",
+"The model is retrained between the two calls",
+"Generation involves choosing among likely next tokens, so outputs vary"
+],
+"c": 3,
+"e": "Variation is built into how text is generated. That's why you test on sets of cases, not single examples."
+},
+{
+"id": "m1q21",
+"m": 1,
+"t": "Variability",
+"q": "What most reduces inconsistent categories from the Lighthouse classifier?",
+"a": [
+"Sending longer complaints so the model has more context to work with",
+"Asking each question once and trusting the first answer the model gives",
+"Clear definitions with examples and a fixed output format, tested on a set",
+"Setting temperature to zero on Claude Sonnet 5.5 for all classification calls"
+],
+"c": 2,
+"e": "Clear instructions, examples and structured output reduce variation; measuring on a test set shows whether it worked. Temperature can't be set on current Claude models."
+},
+{
+"id": "m1q22",
+"m": 1,
+"t": "Data and GDPR",
+"q": "Before any real complaint is sent to a model API, which questions should the PM raise?",
+"a": [
+"Which fonts, colours and formatting styles the API supports in its responses to users",
+"Where data is processed, whether it's kept or used for training, and GDPR masking",
+"Whether the vendor's logo may be shown on Kestrel's customer letters and website",
+"How many GPUs and data centres the vendor owns, and how fast they are growing"
+],
+"c": 1,
+"e": "Data location, retention, training use and personal-data minimisation need DPO and security sign-off. Plan that on your critical path."
+},
+{
+"id": "m1q23",
+"m": 1,
+"t": "Model choice",
+"q": "Several Belgian AI PM postings ask for Azure experience. Can a Claude-based project run in a Microsoft environment?",
+"a": [
+"No. Claude is only available directly through Anthropic's own website and API",
+"Only for software coding tasks, not for business text like complaints",
+"Only in the United States, where Microsoft hosts the Claude models",
+"Yes. Anthropic lists Microsoft Foundry among the platforms that offer Claude"
+],
+"c": 3,
+"e": "Claude is available through Anthropic's API and through cloud platforms. The cloud choice shapes procurement, security review and data location."
+},
+{
+"id": "m1q24",
+"m": 1,
+"t": "Thinking",
+"q": "What does the effort setting on current Claude models control?",
+"a": [
+"It's a new name for temperature, controlling how random the wording is",
+"The language and tone of voice the model uses when it writes its final response",
+"How many tokens it spends thinking and answering: thoroughness vs cost",
+"How many users or applications can call the model at the same time"
+],
+"c": 2,
+"e": "Effort is a soft guide to how many tokens the model spends. It's a business dial: compare quality, cost and latency at different levels on your test set."
+}
+];
+const CARDS = [
+{
+"m": 1,
+"f": "Large language model (LLM)",
+"b": "A model trained on huge amounts of text to predict the next token. It writes answers one token at a time and produces plausible text, not looked-up facts."
+},
+{
+"m": 1,
+"f": "Token",
+"b": "A chunk of text: a word, part of a word, a number or punctuation. The unit of pricing, limits and speed. Current Claude tokenizer: 1M tokens ≈ 555,000 English words."
+},
+{
+"m": 1,
+"f": "Training vs inference",
+"b": "Training builds the model from data (vendor, rare, very costly). Inference uses the finished model for each request (you, constantly, priced per token). Inference doesn't change the model."
+},
+{
+"m": 1,
+"f": "Post-training",
+"b": "Further training after pre-training that turns a raw text predictor into an assistant: follows instructions, is helpful, declines harmful requests."
+},
+{
+"m": 1,
+"f": "Weights",
+"b": "The billions of numbers that store what a model learned. Fixed during use; only training or fine-tuning changes them."
+},
+{
+"m": 1,
+"f": "Knowledge cutoff",
+"b": "The date after which the model has no reliable knowledge. Current Claude models: June 2026. Newer facts must be supplied in the request."
+},
+{
+"m": 1,
+"f": "Context window",
+"b": "The maximum tokens the model can consider in one request, including its answer. Current Claude models: 1M tokens. Outside the window doesn't exist for the model."
+},
+{
+"m": 1,
+"f": "Stateless API",
+"b": "Each request is independent. Apps fake memory by re-sending the conversation, which is why long chats cost more per message."
+},
+{
+"m": 1,
+"f": "Hallucination",
+"b": "Fluent, confident, false output. Most likely for facts the model wasn't given, niche topics and post-cutoff events. Reduce, detect and contain it; never promise to eliminate it."
+},
+{
+"m": 1,
+"f": "Grounding",
+"b": "Giving the model the source text and telling it to answer only from that, ideally with a supporting quote. The core idea behind RAG."
+},
+{
+"m": 1,
+"f": "Temperature (and why it's gone)",
+"b": "Older setting for randomness. Current Claude models don't accept temperature, top_p or top_k; the API rejects them. Steer with instructions, examples and output format."
+},
+{
+"m": 1,
+"f": "Thinking and effort",
+"b": "Models can reason before answering. Thinking tokens are billed as output and add latency. Effort (low up to max) guides how many tokens the model spends on thinking and answering: thoroughness vs cost and speed."
+},
+{
+"m": 1,
+"f": "Input vs output pricing",
+"b": "Output costs more per token (5× on current Claude models, e.g. Sonnet 5.5: $2 in / $10 out per million). Which dominates the bill depends on volumes."
+},
+{
+"m": 1,
+"f": "Model tiers",
+"b": "Haiku 5.5 (fastest, from $0.10/$0.50), Sonnet 5.5 ($2/$10), Opus 5.5 ($4/$20), Fable 5.2 ($8/$40) per million tokens. Start small; upgrade on evidence."
+},
+{
+"m": 1,
+"f": "Batch API",
+"b": "For work that doesn't need an instant answer (e.g. overnight reclassification). 50% discount on input and output."
+},
+{
+"m": 1,
+"f": "Fine-tuning",
+"b": "Training a model further on your own examples. Powerful but costly to maintain; rarely the first step. Try prompting and retrieval first."
+}
+];
+
+</script>
+<script>
+/* ============ APP ENGINE ============ */
+(function(){
+const KEY = 'aipm.v1';
+const blank = () => ({ done:{}, cards:{}, mistakes:{}, gate:{}, stats:{answered:0, correct:0}, last:'home' });
+let state = blank();
+try { const raw = localStorage.getItem(KEY); if (raw) state = Object.assign(blank(), JSON.parse(raw)); } catch(e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LET = ['A','B','C','D'];
+const DAY = 864e5;
+const startOfDay = (plus=0) => { const d = new Date(); d.setHours(0,0,0,0); return d.getTime() + plus*DAY; };
+const shuffle = arr => { const a = arr.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const openMods = () => MODULES.filter(m => m.status === 'open');
+
+const weekStart = w => { const st = w.split('–')[0].trim(); return /[A-Za-z]/.test(st) ? st : st + ' ' + w.trim().split(' ').pop(); };
+/* ---------- navigation ---------- */
+const NAV = [
+  {sec:'Start'}, {v:'home', ico:'⌂', t:'Home'},
+  {sec:'Modules'}, ...MODULES.map(m => ({v:'module:'+m.id, ico:String(m.n), t:m.title, locked:m.status!=='open', tag:m.status!=='open'?weekStart(m.week):''})),
+  {sec:'Practice'}, {v:'quiz', ico:'?', t:'Question drill'}, {v:'flashcards', ico:'▤', t:'Flashcards'},
+  {sec:'Career'}, {v:'radar', ico:'◎', t:'What employers ask'}, {v:'gate', ico:'✓', t:'Exit gate'},
+  {sec:'More'}, {v:'sources', ico:'§', t:'Sources'}, {v:'settings', ico:'⚙', t:'Progress & settings'}
+];
+function buildNav(){
+  $('#nav').innerHTML = NAV.map(n => n.sec ? `<li class="nav-sec">${n.sec}</li>` :
+    `<li><button data-v="${n.v}" class="${n.locked?'locked':''}"><span class="ico">${n.ico}</span><span>${esc(n.t)}</span>${n.tag?`<span class="tag">${esc(n.tag)}</span>`:''}</button></li>`).join('');
+  $('#nav').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) go(b.dataset.v); });
+}
+function go(v){
+  state.last = v; save();
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.v === v));
+  document.body.classList.remove('nav-open');
+  const [name, arg] = v.split(':');
+  const c = $('#view');
+  (RENDER[name] || RENDER.home)(c, arg);
+  window.scrollTo(0,0);
+}
+
+/* ---------- helpers ---------- */
+const modProgress = m => { if (!m.sections) return 0; const d = state.done[m.id] || {}; return Math.round(100 * m.sections.filter(s => d[s.id]).length / m.sections.length); };
+const dueMistakes = () => Object.entries(state.mistakes).filter(([,v]) => v.due <= Date.now()).map(([k]) => k);
+const dueCards = () => CARDS.map((c,i) => ({c, key:'c'+i})).filter(x => openMods().some(m => m.n === x.c.m)).filter(x => { const s = state.cards[x.key]; return !s || s.due <= Date.now(); });
+
+const RENDER = {};
+
+/* ---------- home ---------- */
+RENDER.home = c => {
+  const m1 = MODULES[0];
+  const ans = state.stats.answered, pct = ans ? Math.round(100*state.stats.correct/ans) : 0;
+  c.innerHTML = `
+  <div class="eyebrow">AI Project Manager · interactive course</div>
+  <h1 class="page">Learn it well enough to explain it to a steering committee.</h1>
+  <p class="lede">Six modules, one per week, from how language models work to delivering an AI project in a regulated company. Every concept is taught through one running project, <strong>Lighthouse</strong> at the fictional Kestrel Insurance, where you are the project manager.</p>
+  <div class="grid">
+    <div class="card"><div class="eyebrow">This week</div><h3 class="sub" style="margin-top:0">Module 1 · ${esc(m1.title)}</h3><div class="bar" style="margin:8px 0 10px"><i style="width:${modProgress(m1)}%"></i></div><p class="small">${modProgress(m1)}% of sections done</p><button class="btn btn-primary" data-go="module:m1">Continue</button></div>
+    <div class="card"><div class="eyebrow">Practice</div><p style="margin-bottom:6px"><strong>${ans}</strong> questions answered · <strong>${pct}%</strong> correct</p><p class="small">${dueMistakes().length} mistakes due · ${dueCards().length} flashcards due</p><div class="row"><button class="btn btn-ghost" data-go="quiz">Drill</button><button class="btn btn-ghost" data-go="flashcards">Flashcards</button></div></div>
+  </div>
+  <h2 class="sec">How each week works</h2>
+  <ol class="list">
+    <li><strong>Watch</strong> the module video (made in NotebookLM from the module script) for the big picture.</li>
+    <li><strong>Read</strong> the lesson. Tick each section when you could explain it without looking.</li>
+    <li><strong>Do the lab</strong> on your own complaint classifier, with synthetic data only.</li>
+    <li><strong>Practise</strong> with the question drill and flashcards. Mistakes come back on a spaced schedule.</li>
+    <li><strong>Say it out loud.</strong> Each module ends with interview questions. Answer in under two minutes, then compare with the model answer.</li>
+  </ol>
+  <h2 class="sec">The six modules</h2>
+  ${MODULES.map(m => `<div class="card"><div class="row" style="justify-content:space-between"><strong>Module ${m.n} · ${esc(m.title)}</strong><span class="pill ${m.status==='open'?'ok':''}">${m.status==='open'?'Open':'Week of '+esc(m.week)}</span></div><p class="small" style="margin:6px 0 0">${esc(m.goal)}</p></div>`).join('')}
+  <p class="small" style="margin-top:18px">The CV is updated only after the <a href="#" data-go="gate">exit gate</a>: ten questions answered out loud, no notes.</p>`;
+  bindGo(c);
+};
+function bindGo(c){ c.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); go(el.dataset.go); })); }
+
+/* ---------- module ---------- */
+RENDER.module = (c, id) => {
+  const m = MODULES.find(x => x.id === id) || MODULES[0];
+  if (m.status !== 'open') {
+    c.innerHTML = `<div class="eyebrow">Module ${m.n} · week of ${esc(m.week)}</div><h1 class="page">${esc(m.title)}</h1>
+    <p class="lede">${esc(m.goal)}</p>
+    <div class="callout c-jd"><div class="ct">Why employers care</div><ul class="list">${m.jd.map(j=>`<li>${esc(j)}</li>`).join('')}</ul></div>
+    <p>This module opens in the week of ${esc(m.week)}. Finish Module 1 first: each module builds on the one before.</p>`;
+    return;
+  }
+  const d = state.done[m.id] = state.done[m.id] || {};
+  c.innerHTML = `
+  <div class="eyebrow">Module ${m.n} · week of ${esc(m.week)}</div>
+  <h1 class="page">${esc(m.title)}</h1>
+  <p class="lede">${esc(m.goal)}</p>
+  <div class="callout c-jd"><div class="ct">Why employers care</div><ul class="list">${m.jd.map(j=>`<li>${esc(j)}</li>`).join('')}</ul></div>
+  <div class="card"><div class="eyebrow">Video lesson</div>${m.video ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(m.video)}" allowfullscreen title="Module ${m.n} video"></iframe></div>` : `<p class="small" style="margin:0">The NotebookLM video for this module will appear here once you've generated it from the Module ${m.n} script and sent the YouTube link.</p>`}</div>
+  <div class="card"><div class="eyebrow">In this module</div><div class="toc" id="toc"></div>
+  <div class="row" style="margin-top:10px"><a href="#say" class="pill">Say it out loud</a><a href="#lab" class="pill">Lab</a><a href="#practice" class="pill">Practice</a><a href="#src" class="pill">Sources</a></div></div>
+  ${m.sections.map(s => `<h2 class="sec" id="${s.id}">${esc(s.title)}</h2>${s.html}
+    <div class="secdone"><label><input type="checkbox" data-sec="${s.id}" ${d[s.id]?'checked':''}> I could explain this section without looking</label></div>`).join('')}
+  <h2 class="sec" id="say">Say it out loud</h2>
+  <p>Answer each question out loud in under two minutes, with no notes. Then open the model answer and compare. If you can't, reread the section before moving on.</p>
+  ${m.say.map(s => `<details class="say"><summary>${esc(s.q)}</summary><p>${esc(s.a)}</p></details>`).join('')}
+  <h2 class="sec" id="lab">Lab · week of ${esc(m.week)}</h2>
+  ${m.lab}
+  <h2 class="sec" id="practice">Practice</h2>
+  <div class="row"><button class="btn btn-primary" data-go="quiz">Question drill (${QUESTIONS.filter(q=>q.m===m.n).length} questions)</button><button class="btn btn-ghost" data-go="flashcards">Flashcards (${CARDS.filter(x=>x.m===m.n).length})</button></div>
+  <h2 class="sec" id="src">Sources</h2>
+  <ul class="list">${m.sources.map(([t,u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>
+  <p class="small">Prices, model names and limits change several times a year. Checked against the sources above on ${esc(COURSE.version.split('· ').pop())}.</p>`;
+  const renderToc = () => { $('#toc').innerHTML = m.sections.map(s => `<a href="#${s.id}" class="${d[s.id]?'done':''}">${esc(s.title)}</a>`).join(''); };
+  renderToc();
+  c.querySelectorAll('input[data-sec]').forEach(cb => cb.addEventListener('change', () => { d[cb.dataset.sec] = cb.checked; save(); renderToc(); }));
+  c.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = document.getElementById(a.getAttribute('href').slice(1)); if (t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); } }));
+  bindGo(c);
+};
+
+/* ---------- question drill ---------- */
+let qz = null;
+RENDER.quiz = c => {
+  const pool = QUESTIONS.filter(q => openMods().some(m => m.n === q.m));
+  const mist = dueMistakes();
+  c.innerHTML = `
+  <div class="eyebrow">Practice</div><h1 class="page">Question drill</h1>
+  <p class="lede">Instant feedback with an explanation after every answer. Questions you miss come back later in the session, and again on a spaced schedule.</p>
+  <div class="row" style="margin-bottom:22px">
+    <button class="btn btn-primary" id="qAll">All open questions (${pool.length})</button>
+    <button class="btn btn-ghost" id="qMist" ${mist.length?'':'disabled'}>Mistakes due (${mist.length})</button>
+    <button class="btn btn-ghost" id="qTen">Quick test: 10 random</button>
+  </div>
+  <div id="qArea"></div>`;
+  $('#qAll').onclick = () => startQuiz(shuffle(pool), 'drill');
+  $('#qMist').onclick = () => startQuiz(shuffle(QUESTIONS.filter(q => mist.includes(q.id))), 'drill');
+  $('#qTen').onclick = () => startQuiz(shuffle(pool).slice(0,10), 'test');
+};
+function startQuiz(list, mode){ qz = {list, i:0, mode, right:0, total:list.length, log:[]}; renderQ(); }
+function renderQ(){
+  const area = $('#qArea');
+  if (qz.i >= qz.list.length){
+    area.innerHTML = `<div class="card"><h3 class="sub" style="margin-top:0">Session complete</h3><p><strong>${qz.right}</strong> correct out of ${qz.log.length} answers.</p>
+    ${qz.mode==='test' ? qz.log.map(l => `<p class="small"><strong>${l.ok?'✓':'✗'}</strong> ${esc(l.q.q)}<br>${l.ok?'':`Correct: ${esc(l.q.a[l.q.c])}. `}${esc(l.q.e)}</p>`).join('') : ''}
+    <button class="btn btn-primary" onclick="location.reload()">Done</button></div>`;
+    return;
+  }
+  const q = qz.list[qz.i];
+  area.innerHTML = `<div class="card"><div class="small" style="margin-bottom:8px">Question ${qz.i+1} of ${qz.list.length} · ${esc(q.t)}</div>
+    <div class="q-stem">${esc(q.q)}</div>
+    ${q.a.map((o,k) => `<button class="opt" data-k="${k}"><span class="k">${LET[k]}</span>${esc(o)}</button>`).join('')}
+    <div id="qFb"></div></div>`;
+  area.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.k));
+}
+function answer(k){
+  const q = qz.list[qz.i], ok = k === q.c;
+  state.stats.answered++; if (ok) state.stats.correct++;
+  if (ok) { if (state.mistakes[q.id]) { const m = state.mistakes[q.id]; m.streak = (m.streak||0)+1; if (m.streak >= 2) delete state.mistakes[q.id]; else m.due = startOfDay(3); } }
+  else { state.mistakes[q.id] = {due:startOfDay(1), streak:0}; if (qz.mode==='drill') qz.list.splice(Math.min(qz.i+4, qz.list.length), 0, q); }
+  save();
+  if (ok) qz.right++;
+  qz.log.push({q, ok});
+  if (qz.mode === 'test'){ qz.i++; renderQ(); return; }
+  document.querySelectorAll('.opt').forEach(b => { b.disabled = true; const kk = +b.dataset.k; if (kk === q.c) b.classList.add('right'); else if (kk === k) b.classList.add('wrong'); });
+  $('#qFb').innerHTML = `<div class="callout ${ok?'c-ok':'c-trap'} expl"><div class="ct">${ok?'Correct':'Not quite'}</div><p>${esc(q.e)}</p></div><button class="btn btn-primary" id="qNext">Next</button>`;
+  $('#qNext').onclick = () => { qz.i++; renderQ(); };
+}
+
+/* ---------- flashcards (SM-2 style spaced repetition) ---------- */
+let fc = null;
+RENDER.flashcards = c => {
+  const due = dueCards();
+  const all = CARDS.map((x,i) => ({c:x, key:'c'+i})).filter(x => openMods().some(m => m.n === x.c.m));
+  c.innerHTML = `<div class="eyebrow">Practice</div><h1 class="page">Flashcards</h1>
+  <p class="lede">Read the term, say the definition out loud, then flip. Rate yourself honestly: "Again" brings the card back today; "Easy" pushes it days out.</p>
+  <div class="row" style="margin-bottom:20px"><button class="btn btn-primary" id="fDue" ${due.length?'':'disabled'}>Due now (${due.length})</button><button class="btn btn-ghost" id="fAll">All open cards (${all.length})</button></div>
+  <div id="fcArea"></div>`;
+  $('#fDue').onclick = () => startFc(shuffle(due));
+  $('#fAll').onclick = () => startFc(shuffle(all));
+};
+function startFc(list){ fc = {list, i:0}; renderFc(); }
+function renderFc(){
+  const area = $('#fcArea');
+  if (fc.i >= fc.list.length){ area.innerHTML = `<div class="card"><strong>Deck complete.</strong> <span class="small">Cards you rated "Again" were shown again before the end.</span></div>`; return; }
+  const {c} = fc.list[fc.i];
+  area.innerHTML = `<div class="small">${fc.i+1} of ${fc.list.length}</div>
+  <div class="flash" id="flash"><div class="flash-in"><div class="face"><div class="front-t">${esc(c.f)}</div><div class="hint">Tap to flip</div></div><div class="face back"><p style="margin:0">${esc(c.b)}</p></div></div></div>
+  <div class="row hidden" id="fcRate"><button class="btn btn-ghost" data-g="0">Again</button><button class="btn btn-ghost" data-g="1">Hard</button><button class="btn btn-primary" data-g="2">Good</button><button class="btn btn-gold" data-g="3">Easy</button></div>`;
+  $('#flash').onclick = () => { $('#flash').classList.add('flipped'); $('#fcRate').classList.remove('hidden'); };
+  area.querySelectorAll('[data-g]').forEach(b => b.onclick = () => rate(+b.dataset.g));
+}
+function rate(g){
+  const cur = fc.list[fc.i], key = cur.key;
+  let {ease=2.5, interval=0, reps=0, lapses=0} = state.cards[key] || {};
+  if (g === 0){ reps = 0; lapses++; interval = 0; ease = Math.max(1.3, ease-0.2); fc.list.push(cur); }
+  else {
+    reps++;
+    if (g === 1){ ease = Math.max(1.3, ease-0.15); interval = reps===1 ? 1 : Math.max(1, Math.round(interval*1.2)); }
+    else if (g === 2){ interval = reps===1 ? 1 : reps===2 ? 3 : Math.round(interval*ease); }
+    else { ease += 0.15; interval = reps===1 ? 2 : reps===2 ? 4 : Math.round(interval*ease*1.3); }
+  }
+  state.cards[key] = {ease:+ease.toFixed(2), interval, reps, lapses, due: interval===0 ? Date.now() : startOfDay(interval)};
+  save(); fc.i++; renderFc();
+}
+
+/* ---------- employer radar ---------- */
+RENDER.radar = c => {
+  const counts = [1,2,3,4,5,6].map(n => RADAR.filter(r => r.mods.includes(n)).length);
+  c.innerHTML = `<div class="eyebrow">Career</div><h1 class="page">What employers ask</h1>
+  <p class="lede">Benelux AI project and product roles from your own applications and current postings, mapped to the modules that prepare you for them.</p>
+  <div class="callout c-jd"><div class="ct">The pattern across postings</div><ol class="list">
+  <li><strong>GenAI literacy:</strong> LLMs, RAG and agents, and where they break (Modules 1–3).</li>
+  <li><strong>Regulation:</strong> EU AI Act and GDPR in every financial-services posting; DORA and ISO/IEC 42001 in the most demanding ones (Module 5).</li>
+  <li><strong>Proving quality:</strong> evaluation and monitoring (Module 4).</li>
+  <li><strong>Value:</strong> use cases, business cases, adoption and measured impact (Module 6).</li>
+  <li><strong>Platform context:</strong> Azure appears often (Modules 1 and 6).</li></ol></div>
+  <div class="tablewrap"><table class="t"><tr><th>Role</th><th>What they ask</th><th>Modules</th></tr>
+  ${RADAR.map(r => `<tr><td><strong>${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.role)}</a>`:esc(r.role)}</strong><br><span class="small">${esc(r.org)}</span></td><td>${esc(r.asks)}</td><td>${r.mods.join(', ')}</td></tr>`).join('')}
+  </table></div>
+  <p class="small">Modules most in demand across these six roles: ${counts.map((n,i)=>`M${i+1}: ${n}`).join(' · ')}. Postings close and change; check the live page before applying.</p>`;
+};
+
+/* ---------- exit gate ---------- */
+RENDER.gate = c => {
+  c.innerHTML = `<div class="eyebrow">Career</div><h1 class="page">Exit gate</h1>
+  <p class="lede">The CV changes only when you can answer all ten out loud, with no notes, in about two minutes each. Tick an item only after a mock interview in which you answered it well.</p>
+  <div class="card">${GATE.map((g,i) => { const open = openMods().some(m => m.n === g.m); return `<div class="check"><input type="checkbox" data-g="${i}" ${state.gate[i]?'checked':''} ${open?'':'disabled'}><div><strong>${i+1}.</strong> ${esc(g.q)}<br><span class="small">${open?`Covered in Module ${g.m}. `+(g.m===1?'Model answer: Module 1, "Say it out loud".':''):`Unlocks with Module ${g.m}.`}</span></div></div>`; }).join('')}</div>
+  <p class="small">${Object.values(state.gate).filter(Boolean).length} of 10 passed.</p>`;
+  c.querySelectorAll('input[data-g]').forEach(cb => cb.addEventListener('change', () => { state.gate[cb.dataset.g] = cb.checked; save(); RENDER.gate(c); }));
+};
+
+/* ---------- sources ---------- */
+RENDER.sources = c => {
+  c.innerHTML = `<div class="eyebrow">More</div><h1 class="page">Sources</h1>
+  <p class="lede">Every fact in the lessons is taken from these pages. Prices and model details change often: check the live page before quoting a number.</p>
+  ${openMods().map(m => `<h2 class="sec">Module ${m.n} · ${esc(m.title)}</h2><ul class="list">${m.sources.map(([t,u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>`).join('')}
+  <h2 class="sec">Job postings</h2><ul class="list">${RADAR.filter(r=>r.url).map(r => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.role)} · ${esc(r.org)}</a></li>`).join('')}</ul>`;
+};
+
+/* ---------- settings ---------- */
+RENDER.settings = c => {
+  c.innerHTML = `<div class="eyebrow">More</div><h1 class="page">Progress & settings</h1>
+  <p class="lede">Progress is saved in this browser only. Export it to move to another device.</p>
+  <div class="row"><button class="btn btn-primary" id="exp">Export progress</button><label class="btn btn-ghost">Import progress<input type="file" id="imp" accept=".json" class="hidden"></label><button class="btn btn-ghost" id="rst">Reset everything</button></div>
+  <p class="small" style="margin-top:20px">Version ${esc(COURSE.version)}</p>`;
+  $('#exp').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state)], {type:'application/json'})); a.download = 'ai-course-progress.json'; a.click(); };
+  $('#imp').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { try { state = Object.assign(blank(), JSON.parse(t)); save(); go('home'); } catch(err) { $('#view').insertAdjacentHTML('beforeend','<p class="small">That file could not be read.</p>'); } }); };
+  $('#rst').onclick = () => { $('#rst').outerHTML = '<button class="btn btn-gold" id="rst2">Click again to erase all progress</button>'; $('#rst2').onclick = () => { state = blank(); save(); go('home'); }; };
+};
+
+buildNav();
+go(state.last && (RENDER[state.last.split(':')[0]]) ? state.last : 'home');
+})();
+
+</script>
+</body>
+</html>
