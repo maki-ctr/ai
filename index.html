@@ -121,8 +121,8 @@ h1.page:focus{outline:none}
 details.watch{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
 details.watch>summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:12px 16px}
 details.watch>summary::-webkit-details-marker{display:none}
-details.watch>summary::before{content:"▸";color:var(--navy-2);font-size:13px;transition:transform .15s}
-details.watch[open]>summary::before{transform:rotate(90deg)}
+details.watch>summary::before{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--navy-2);border-bottom:2px solid var(--navy-2);transform:rotate(-45deg);transition:transform .15s;margin:0 2px}
+details.watch[open]>summary::before{transform:rotate(45deg)}
 details.watch .w-t{flex:1;min-width:0}
 details.watch .w-t strong{display:block;color:var(--navy);font-weight:600;line-height:1.35}
 details.watch .w-meta{font-size:12px;color:var(--ink-soft)}
