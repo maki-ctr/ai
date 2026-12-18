@@ -180,6 +180,9 @@ details.say p{padding:0 18px 16px;margin:0;color:var(--label-2)}
 
 /* outside-course rows */
 details.watch{background:none}
+details.watch[data-src="Málick Manso"]{scroll-margin-top:80px}
+details.watch[data-src="Málick Manso"] .video{min-height:200px}
+details.watch[data-src="Málick Manso"]>summary::before{--wic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%233434eb' d='M6 3.5v17l14-8.5z'/%3E%3C/svg%3E")}
 details.watch>summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:center;padding:13px 18px}
 details.watch>summary:hover{background:var(--surface-2)}
 details.watch>summary::-webkit-details-marker{display:none}
@@ -2282,12 +2285,34 @@ const WATCH = [
 "do": "Optional."
 }
 ];
+/* Optional course videos. Keep these separate from the outside-course requirements. */
+const RECAPS = [
+  { yt: "ObL-Y59hNDY", place: "m1/s0", t: "AI Fluency: The 4Ds", wk: "AI fluency", why: "The 4Ds help you decide which parts of triage to delegate and which need a person.", do: "Pick one Meridia task. Explain what you would delegate, how you would describe it, how you would judge the result and who remains responsible." },
+  { yt: "2A0ur8oGk7U", place: "m1/s1", t: "How an LLM Produces an Answer", wk: "Next-token prediction", why: "A fluent reply can still contain an invented detail.", do: "Pause after the first few words of a draft reply. Suggest two plausible next words and explain why neither proves the reply is true." },
+  { yt: "GfAQwsvj_Hk", place: "m2/s9", t: "Tool Use & MCP", wk: "Tools and connectors", why: "Meridia needs a way to look up a policy without giving the model unrestricted access.", do: "Sketch one read-only tool call. Mark where the server checks permission, then explain what MCP standardises." },
+  { yt: "MT-jzShbzUg", place: "m3/search", t: "Embeddings & Cosine Similarity", wk: "Semantic search", why: "Two complaints can mean the same thing without sharing many words.", do: "Compare a paraphrase and an exact policy number. Which would you search for by similarity and which by keyword?" },
+  { yt: "hd0OMEj--8s", place: "m3/search", t: "RAG: Retrieve Then Generate", wk: "Grounded answers", why: "Lab 3 needs a draft that names the template or rule behind it.", do: "Trace one message through retrieval, the prompt and the draft. What should happen if none of the three results fits?" },
+  { yt: "Gm3CW8tGr_I", place: "m3/arrays", t: "Broadcasting: Shapes Stretch", wk: "Optional · NumPy", why: "Comparing one query with many chunks requires compatible array shapes.", do: "Write down the result shape when you multiply an array of shape (30, 8) by one of shape (8,). Which axis would you sum over to get 30 dot products?" },
+  { yt: "oRO474Toqaw", place: "m4/evals", t: "Precision & Recall", wk: "Classification metrics", why: "A missed complaint and a false alarm have different costs.", do: "If the tool finds all 26 complaints and raises two false alarms, calculate precision and recall. Which changes if you add one more false alarm?" },
+  { yt: "I0XpZEEXB2U", place: "m4/evals", t: "The sklearn Contract & Leakage", wk: "Test integrity", why: "A test stops measuring performance on unseen data if it influences training or tuning.", do: "Explain why you would fit a preprocessing step only on training data. Apply the same principle to Meridia’s 20 sealed messages." },
+  { yt: "hjuJKSoCKiE", place: "m4/release", t: "When Is an AI Feature Ready?", wk: "Release criteria", why: "A high average can hide a missed urgent case.", do: "Use the three runs of the scorer to defend a release decision. Which failure would stop the release even if the average improved?" },
+  { yt: "O0Dy3vaQzxQ", place: "m4/data", t: "Pandas: .loc vs .iloc", wk: "Optional · pandas", why: "A message ID and its row position can diverge after sorting.", do: "Select a failed case by its index label, then select the first row by position. Sort again and compare." },
+  { yt: "4bLBpBUEOtM", place: "m4/data", t: "Inner & Left Merge", wk: "Optional · pandas", why: "An inner join can hide messages for which the model returned no result.", do: "Join the expected cases to one run by message ID. Use a left join to identify missing predictions before scoring." },
+  { yt: "nJFJumMeC9A", place: "m4/data", t: "Pandas Groupby", wk: "Optional · pandas", why: "A single score can hide differences across languages or runs.", do: "Group the scored messages by language and run. Compare the number of errors and the error rate in each group." },
+  { yt: "O0mrmbshvgc", place: "m4/data", t: "SQL Execution Order", wk: "Optional · SQL", why: "A dashboard needs to distinguish individual rows from grouped results.", do: "Filter to one run before grouping by language. Then keep only groups with at least two errors. Explain where WHERE and HAVING belong." },
+  { yt: "NvyxTgQxJ4k", place: "m4/versions", t: "Git: Revert vs Reset", wk: "Optional · Git", why: "A change to the scorer can make two runs hard to compare.", do: "Record the commit for each run. Explain how to undo a shared change while keeping its history." },
+  { yt: "ShysEHLQsVs", place: "python/cs-0", t: "Python Floor Division (//)", wk: "Week 0 · Operators", why: "Floor division counts complete batches when the message count is non-negative.", do: "For 50 messages in batches of 8, use // and % to find the full batches and the remainder." },
+  { yt: "8xA6o2huoR0", place: "python/cs-2", t: "Python Negative Indexing & Slicing", wk: "Week 2 · Lists", why: "Slicing lets you inspect a few test cases without changing the list.", do: "Compare messages[-1], messages[-3:] and messages[:3]. Which expressions return a list?" },
+  { yt: "3CD4UPnA5Io", place: "python/cs-2", t: "List Comprehension: Filter Then Transform", wk: "Week 2 · Loops", why: "A comprehension can collect just the IDs of failed cases.", do: "Write a loop that keeps only failed cases and collects their IDs. Rewrite it as a list comprehension." },
+  { yt: "Jf5u4939ZiY", place: "python/cs-3", t: "Python try / except / finally", wk: "Week 3 · Exceptions", why: "The lab needs to handle API errors without losing track of failed messages.", do: "Identify the operation that may fail, the specific error to catch and the cleanup step that must always run." }
+].map(v => ({ ...v, k: 'video-' + v.yt, src: 'Málick Manso', url: 'https://youtu.be/' + v.yt }));
+
 const ACADEMY_MAP = [
 [
 "AI Fluency: Framework and foundations",
 "https://academy.claude.com/courses/ai-fluency-framework-foundations",
 "Module 1 and the whole course",
-"The 4D framework (Delegation, Description, Discernment, Diligence). Your NotebookLM 4Ds video recaps it."
+"The 4D framework (Delegation, Description, Discernment, Diligence). See the video recap below."
 ],
 [
 "AI capabilities and limitations",
@@ -2539,14 +2564,35 @@ const watchCard = w => `<details class="watch${state.watch[w.k] ? ' is-done' : '
   ${w.yt ? `<div class="video" data-yt="${esc(w.yt)}" data-title="${esc(w.t)}"></div>` : ''}
   <p style="margin:6px 0"><strong>Why:</strong> ${esc(w.why)}</p>
   <p style="margin:6px 0"><strong>Do:</strong> ${esc(w.do)}</p>
-  <div class="row" style="margin-top:8px"><a class="pill" href="${esc(w.url)}" target="_blank" rel="noopener">${w.src === 'CS50P' ? 'Week page' : (w.yt ? 'Lesson page' : 'Open course')}<span class="sr-only"> (opens in a new tab)</span></a>${w.ps ? `<a class="pill" href="${esc(w.ps)}" target="_blank" rel="noopener">Problem set</a>` : ''}${w.notes ? `<a class="pill" href="${esc(w.notes)}" target="_blank" rel="noopener">Notes</a>` : ''}</div>
+  <div class="row" style="margin-top:8px"><a class="pill" href="${esc(w.url)}" target="_blank" rel="noopener">${w.place ? 'Watch on YouTube' : w.src === 'CS50P' ? 'Week page' : (w.yt ? 'Lesson page' : 'Open course')}<span class="sr-only"> (opens in a new tab)</span></a>${w.ps ? `<a class="pill" href="${esc(w.ps)}" target="_blank" rel="noopener">Problem set</a>` : ''}${w.notes ? `<a class="pill" href="${esc(w.notes)}" target="_blank" rel="noopener">Notes</a>` : ''}</div>
   <div class="secdone"><label><input type="checkbox" data-w="${esc(w.k)}" ${state.watch[w.k] ? 'checked' : ''}> Done</label></div></div></details>`;
+const recapsAt = place => RECAPS.filter(v => v.place === place).map(watchCard).join('');
+function recapGroup(place, heading = '') {
+  const rows = recapsAt(place);
+  if (!rows) return '';
+  return (heading ? `<h2 class="sec">${esc(heading)}</h2>` : '') + `<div class="group">${rows}</div>`;
+}
+const courseRow = w => watchCard(w) + (w.src === 'CS50P' ? recapsAt('python/' + w.k) : '');
+function moduleRecaps(id) {
+  if (id === 'm3') return recapGroup('m3/search', 'Retrieval and generation') +
+    recapGroup('m3/arrays', 'Optional · Vector calculations');
+  if (id === 'm4') return recapGroup('m4/evals', 'Evaluation and test integrity') +
+    recapGroup('m4/release', 'Release criteria') +
+    recapGroup('m4/data', 'Optional · Analysing scorer results') +
+    recapGroup('m4/versions', 'Optional · Versioning the scorer');
+  if (id === 'm6') {
+    const ready = RECAPS.find(v => v.place === 'm4/release');
+    if (ready) return `<p>For acceptance criteria, revisit <a href="#module:m4/${ready.k}">${esc(ready.t)}</a> in Module 4.</p>`;
+  }
+  return '';
+}
 const watchCount = ws => `<span data-wcount="${ws.map(w => w.k).join(' ')}">${ws.filter(w => state.watch[w.k]).length} of ${ws.length} done</span>`;
 const watchBlock = n => { const ws = WATCH.filter(w => w.m === n); if (!ws.length) return '';
-  return `<h2 class="sec" id="watch">Watch and do</h2><p>From CS50P (Harvard's free Python course) and Claude Academy (Anthropic's free courses), in the order this module uses them. Open a row to watch. ${watchCount(ws)}.</p><div class="group">${ws.map(watchCard).join('')}</div>`; };
+  return `<h2 class="sec" id="watch">Watch and do</h2><p>From CS50P (Harvard's free Python course) and Claude Academy (Anthropic's free courses), in the order this module uses them. Open a row to watch. Outside courses: ${watchCount(ws)}.</p><div class="group">${ws.map(courseRow).join('')}</div>`; };
 function bindWatch(c){
   c.querySelectorAll('details.watch').forEach(d => d.addEventListener('toggle', () => {
     const v = d.querySelector('.video[data-yt]');
+    if (!d.open && v && d.dataset.wk.startsWith('video-')) v.replaceChildren();
     if (d.open && v && !v.firstChild) v.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(v.dataset.yt)}" allowfullscreen title="${esc(v.dataset.title)}"></iframe>`;
   }));
   c.querySelectorAll('input[data-w]').forEach(cb => cb.addEventListener('change', () => {
@@ -2560,13 +2606,15 @@ function bindWatch(c){
 /* ---------- module ---------- */
 RENDER.module = (c, id) => {
   const m = MODULES.find(x => x.id === id) || MODULES[0];
+  const recaps = moduleRecaps(m.id);
   if (m.status !== 'open') {
     c.innerHTML = `<div class="eyebrow">Module ${m.n} · week of ${esc(m.week)}</div><h1 class="page">${esc(m.title)}</h1>
     <p class="lede">${esc(m.goal)}</p>
     <div class="callout c-jd"><div class="ct">Why employers care</div><ul class="list">${m.jd.map(j=>`<li>${esc(j)}</li>`).join('')}</ul></div>
+    ${recaps}
     ${m.videos ? `<h2 class="sec">Videos</h2><p>The lessons for this module aren't built yet. Watch these in order.</p>${m.videoNote ? `<div class="callout c-trap"><div class="ct">Dates have changed</div><p>${esc(m.videoNote)}</p></div>` : ''}${m.videos.map((v,i) => `<div class="card"><div class="eyebrow">Video ${i+1} of ${m.videos.length}</div><h3 class="sub" style="margin-top:0">${esc(v.t)}</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.id)}" allowfullscreen title="${esc(v.t)}"></iframe></div></div>`).join('')}` : ''}
     ${watchBlock(m.n)}
-    <p>${m.videos ? 'The lessons, lab and questions' : 'This module'} open in the week of ${esc(m.week)}. Finish the modules before it first: each one builds on the one before.</p>`;
+    <p>${m.videos || recaps ? 'The lessons, lab and questions open' : 'This module opens'} in the week of ${esc(m.week)}. Finish the modules before it first: each one builds on the one before.</p>`;
     bindWatch(c);
     return;
   }
@@ -2584,7 +2632,8 @@ RENDER.module = (c, id) => {
   <div class="group toc" id="toc"></div></div>
   <div class="jumps toc-inline">${WATCH.some(w => w.m === m.n) ? '<a href="#watch" class="pill">Watch and do</a>' : ''}<a href="#say" class="pill">Say it out loud</a><a href="#lab" class="pill">Lab</a><a href="#practice" class="pill">Practice</a><a href="#src" class="pill">Sources</a></div>
   ${watchBlock(m.n)}
-  ${m.sections.map(s => `<h2 class="sec" id="${s.id}">${esc(s.title)}</h2>${s.html}
+  ${recaps}
+  ${m.sections.map(s => `<h2 class="sec" id="${s.id}">${esc(s.title)}</h2>${recapGroup(m.id + '/' + s.id)}${s.html}
     <div class="secdone"><label><input type="checkbox" data-sec="${s.id}" ${d[s.id]?'checked':''}> I could explain this section without looking</label></div>`).join('')}
   <h2 class="sec" id="say">Say it out loud</h2>
   <p>Answer each question out loud in under two minutes, with no notes. Then open the model answer and compare. If you can't, reread the section before moving on.</p>
@@ -2773,8 +2822,8 @@ RENDER.python = c => {
   c.innerHTML = `<div class="eyebrow">Outside courses</div><h1 class="page">Python with CS50P</h1>
   <p class="lede">CS50P is Harvard's free introduction to programming with Python. You don't need all of it: the goal is to read and justify every line of the lab scripts. The weeks below are in the order the study plan uses them, not CS50's numbering.</p>
   <div class="callout c-pm"><div class="ct">How to use it</div><ul class="list"><li>Watch the lecture, then do at least two problems from the week's problem set. Reading code isn't the same as writing it.</li><li>After each week, open the lab script you're on and explain the lines that use what you just learned.</li><li>CS50 offers a free certificate for the full course, which needs every problem set and a final project. This plan doesn't aim for it.</li></ul></div>
-  <p>${watchCount(ws)}.</p>
-  <div class="group">${ws.map(watchCard).join('')}</div>
+  <p>${watchCount(ws)}. Videos by Málick Manso are optional recaps and do not count towards CS50P.</p>
+  <div class="group">${ws.map(courseRow).join('')}</div>
   <p class="small">Course home: <a href="https://cs50.harvard.edu/python/" target="_blank" rel="noopener">cs50.harvard.edu/python</a>. CS50's materials are Harvard's; the descriptions here are ours.</p>`;
   bindWatch(c);
 };
@@ -2785,6 +2834,7 @@ RENDER.academy = c => {
   <h2 class="sec">Which course fits which module</h2>
   <div class="tablewrap"><table class="t"><tr><th>Course</th><th>Fits</th><th>Why</th></tr>
   ${ACADEMY_MAP.map(([t,u,m,why]) => `<tr><td><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></td><td>${esc(m)}</td><td>${esc(why)}</td></tr>`).join('')}</table></div>
+  ${recapGroup('m1/s0', 'AI Fluency recap')}
   <div class="callout c-trap"><div class="ct">Two things to know</div><ul class="list"><li>Some demos were recorded on older models (the evals course says August 2026). The method holds; the scores and prices won't match today's.</li><li>Progress, quizzes and badges are kept on the Academy site, not here. Tick "Done" here to track your plan.</li></ul></div>
   <h2 class="sec">Every video and course, in plan order</h2>
   <p>${watchCount(ws)}. Open a row to watch.</p>
@@ -2797,6 +2847,15 @@ RENDER.sources = c => {
   <p class="lede">Every fact in the lessons is taken from these pages. Prices and model details change often: check the live page before quoting a number.</p>
   ${openMods().map(m => `<h2 class="sec">Module ${m.n} · ${esc(m.title)}</h2><ul class="list">${m.sources.map(([t,u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>`).join('')}
   <h2 class="sec">Outside courses</h2><ul class="list"><li><a href="https://cs50.harvard.edu/python/" target="_blank" rel="noopener">CS50P: CS50's Introduction to Programming with Python (Harvard)</a></li><li><a href="https://academy.claude.com/" target="_blank" rel="noopener">Claude Academy (Anthropic)</a></li></ul>
+  <h2 class="sec" id="videos">Course videos by Málick Manso</h2>
+  <p>Open a video in its lesson. These recaps are optional and have their own Done boxes.</p>
+  ${[...MODULES.map(m => [m.id, 'Module ' + m.n + ' · ' + m.short]), ['python', 'Python with CS50P']].map(([page, label]) => {
+    const videos = RECAPS.filter(v => v.place.startsWith(page + '/'));
+    if (!videos.length) return '';
+    const route = page === 'python' ? page : 'module:' + page;
+    return `<h3 class="sub">${esc(label)}</h3><ul class="list">${videos.map(v =>
+      `<li><a href="#${route}/${v.k}">${esc(v.t)}</a></li>`).join('')}</ul>`;
+  }).join('')}
   <h2 class="sec">Job postings</h2><ul class="list">${RADAR.filter(r=>r.url).map(r => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.role)} · ${esc(r.org)}</a></li>`).join('')}</ul>`;
 };
 
