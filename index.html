@@ -370,6 +370,9 @@ textarea.c-in:focus{outline:3px solid var(--accent-fill);outline-offset:1px;bord
 .c-ans .pill{font-weight:600}
 .c-hold{color:var(--red);font-size:15px;font-weight:500;margin:0 0 12px}
 .c-hold:empty{display:none}
+.c-facts tbody th{width:42%;font-size:15px;color:var(--label);background:none;border-bottom:1px solid var(--sep-soft);vertical-align:top;font-weight:600;white-space:normal}
+.c-facts tbody tr:last-child th{border-bottom:none}
+.c-why{margin-top:20px}
 </style>
 </head>
 <body>
@@ -395,7 +398,7 @@ textarea.c-in:focus{outline:3px solid var(--accent-fill);outline-offset:1px;bord
 <script>
 /* ============ COURSE CONTENT ============ */
 const COURSE = {
-  version: "3.2 · Modules 1–2 and business cases · 23 Dec 2026",
+  version: "3.3 · Modules 1–2 and business cases · 23 Dec 2026",
   checked: "17 Dec 2026",
   scenario: {
     name: "Meridia",
@@ -2392,230 +2395,1134 @@ const ACADEMY_MAP = [
 ];
 
 /* ============ BUSINESS CASES (two-week pilot) ============ */
-/* s: situation, o: options {t, n: comment, did: what they chose}, r: result, w: why, l: lesson prompt. Facts from the sources in src. */
+/* s: situation, k: figures, o: options {t, n: comment, did: what they chose}, tl: timeline, r: result, w: causes [title, text], u: checks for your own work, l: prompt, src: sources */
 const CASES = [
-{
-  id: "tsb", mode: "read", org: "TSB", field: "Banking", when: "UK, autumn 2017",
-  title: "One weekend, or in phases?",
-  s: [
-    "TSB is a British bank with about 5.2 million customers. It still runs on the systems of Lloyds, its former parent, and pays to use them. Its new owner, Sabadell, wants TSB on its own platform. The savings are expected to reach £160 million a year.",
-    "The platform is built and will be run by Sabis, a sister company in the Sabadell group. The move was planned for November 2017. In September the board agrees it needs a new plan, and TSB announces a first-quarter 2018 date before that plan is finished.",
-    "A phased move costs more, is harder, and management believes Lloyds will resist it. A single weekend looks simpler for customers. But once the data has moved, going back is practically impossible."
+ {
+  "id": "tsb",
+  "mode": "read",
+  "org": "TSB",
+  "field": "Banking",
+  "when": "UK, autumn 2017",
+  "title": "One weekend, or in phases?",
+  "s": [
+   "TSB is a British retail bank with about 5.2 million customers. It was split off from Lloyds Banking Group in 2014 but still runs on Lloyds' IT platform, and pays to use it. In 2015 the Spanish bank Sabadell bought TSB. Sabadell wants it on a UK version of its own platform, called Proteo4UK. The savings are expected to reach £160 million a year.",
+   "The platform is built and will be run by Sabis, Sabadell's own IT company. Sabis knows the Spanish platform well, but has never managed services from a large number of UK subcontractors. This time it will depend on 85 of them.",
+   "The master plan from March 2016 set the move for 5 November 2017. To hold that date, work was split into parts that run in parallel, so some testing starts before other parts are built. The regulator warned about this in December 2016. User testing has since slipped from the end of March to the end of August 2017.",
+   "On 20 September 2017 the board agrees to re-plan. Nine days later TSB tells the public the move will happen in the first quarter of 2018. The new plan isn't finished yet.",
+   "There are two ways to do it. A phased move costs more and is harder to run, and management expects Lloyds to resist it. A single weekend is simpler to explain and ends the payments to Lloyds sooner. But once the data has moved, there is practically no way back."
   ],
-  q: "You run the programme. What do you recommend to the board?",
-  o: [
-    { t: "Move everyone in one weekend, on the announced date", did: true, n: "TSB's route. It keeps the plan simple, but puts every customer at risk on the same day with no way back." },
-    { t: "Move in phases, and accept the extra cost and the argument with Lloyds", n: "A smaller first group shows you the failures while they're still small. The regulator noted that TSB had reasons against this, mostly cost, difficulty and Lloyds' expected resistance." },
-    { t: "Keep one weekend, but drop the date until written go-live criteria are met", n: "A defensible middle route. It only works if somebody outside the programme can say no." }
+  "q": "You run the programme. What do you recommend to the board?",
+  "o": [
+   {
+    "t": "Move everyone in one weekend, on the announced date",
+    "did": true,
+    "n": "TSB's route. It keeps the plan simple, but puts every customer at risk on the same day with no way back."
+   },
+   {
+    "t": "Move in phases, and accept the extra cost and the argument with Lloyds",
+    "n": "A smaller first group shows you the failures while they're still small. The regulator noted that TSB had reasons against this, mostly cost, difficulty and Lloyds' expected resistance."
+   },
+   {
+    "t": "Keep one weekend, but drop the date until written go-live criteria are met",
+    "n": "A defensible middle route. It only works if somebody outside the programme can say no."
+   }
   ],
-  r: [
-    "TSB moved its customers over the weekend of 20–22 April 2018. The data arrived safely. The platform didn't cope: online, mobile, phone and branch banking all failed, and all 550 branches were affected.",
-    "Things were normal again only in December 2018. TSB paid £32.7 million in redress, and regulators fined it £48.65 million in 2022."
+  "r": [
+   "TSB moved over the weekend of 20–22 April 2018. The data itself arrived safely. The platform didn't cope: online, mobile, phone and branch banking all failed, and all 550 branches were affected. Millions of customers were locked out, and some could see other people's accounts.",
+   "Criminals noticed. Attempted fraud against TSB customers peaked at 70 times the normal level.",
+   "Business returned to normal in December 2018, almost eight months later. TSB paid £32.7 million in redress. In 2022 two regulators fined it £48.65 million, after a 30% discount for settling."
   ],
-  w: [
-    "Both data centres were meant to be tested. Shortly before the move, TSB accepted a proposal from Sabis to test only one. The change was informal, undocumented and never raised as a risk.",
-    "Sabis confirmed it was ready in a letter that was partly about the future: some tests were still pending. Its own suppliers' confirmations had caveats that nobody properly challenged.",
-    "Law firm Slaughter and May found the board wasn't shown a full range of options. TSB's board disputed parts of that report."
+  "w": [
+   [
+    "Half the test was dropped, quietly",
+    "The plan was to test both data centres working together, as they would in real life. Weeks before the move, TSB accepted Sabis' proposal to test only one. The decision was informal, undocumented and not escalated. Configuration errors between the two centres then caused many of the failed logins."
+   ],
+   [
+    "The readiness letter was partly a promise",
+    "Sabis' letter of 5 April was partly about the future, and some tests were still incomplete. The confirmations from its own suppliers had caveats that TSB didn't check. The letter wasn't in the board's papers before the move."
+   ],
+   [
+    "The board had paper, not a clear picture",
+    "The memo recommending the move ran to 972 pages. The regulator found that the board didn't challenge missing sign-offs or the lack of a regression test phase, which checks that fixes haven't broken something else."
+   ],
+   [
+    "No real alternatives on the table",
+    "Law firm Slaughter and May said the board should have seen a full range of options before choosing a single weekend. TSB's board disputed parts of that report."
+   ]
   ],
-  l: "What would you need to see, in writing, before accepting a supplier's \"we're ready\"?",
-  src: [["PRA final notice to TSB (2022)", "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/regulatory-action/final-notice-from-pra-to-tsb-bank.pdf"], ["FCA: TSB fined £48.65m", "https://www.fca.org.uk/news/press-releases/tsb-fined-ps4865m-operational-resilience-failings"], ["Computer Weekly on the Slaughter and May report", "https://www.computerweekly.com/news/252474170/TSB-programme-pulled-apart-in-report-on-IT-meltdown"]]
-},
-{
-  id: "monzo", mode: "read", org: "Monzo", field: "Banking and KYC", when: "UK, early 2019",
-  title: "How much do you check at sign-up?",
-  s: [
-    "Monzo is an app-only bank growing very fast: about 590,000 customers in early 2018, millions soon after. Its promise is an account in minutes, with as little friction as possible.",
-    "New customers pass an ID check with a selfie. An address check exists too, but about 20% of existing current-account customers failed it when it was tried. Among higher-risk customers, 47% failed.",
-    "The bank doesn't ask what people do for a living or how they plan to use the account. The team's view: the products are ordinary, and transaction monitoring will catch anything odd later. A compliance report from December 2018 says asking could help with risk rating."
+  "l": "What would you need to see, in writing, before accepting a supplier's \"we're ready\"?",
+  "src": [
+   [
+    "PRA final notice to TSB (2022)",
+    "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/regulatory-action/final-notice-from-pra-to-tsb-bank.pdf"
+   ],
+   [
+    "FCA: TSB fined £48.65m",
+    "https://www.fca.org.uk/news/press-releases/tsb-fined-ps4865m-operational-resilience-failings"
+   ],
+   [
+    "Computer Weekly on the Slaughter and May report",
+    "https://www.computerweekly.com/news/252474170/TSB-programme-pulled-apart-in-report-on-IT-meltdown"
+   ]
   ],
-  q: "You own onboarding. What do you do with the address check?",
-  o: [
-    { t: "Drop it. The selfie check plus monitoring is enough", did: true, n: "Monzo's choice in early 2019. It protects conversion, but monitoring is weak when you never recorded what normal looks like for that customer." },
-    { t: "Keep it for everyone, and accept lower conversion", n: "Safe, but blunt. A 20% failure rate also includes honest people whose records don't match, so you need a second route for them." },
-    { t: "Check by risk: light for most, more questions when signals point to higher risk", n: "Closest to what the rules ask for. The 47% failure rate among higher-risk customers was a signal to use, not a reason to remove the check." }
+  "k": [
+   [
+    "Customers to move",
+    "5.2 million"
+   ],
+   [
+    "Expected savings",
+    "£160 million a year"
+   ],
+   [
+    "Subcontractors behind Sabis",
+    "85, of which 11 critical"
+   ],
+   [
+    "User testing",
+    "Five months late"
+   ],
+   [
+    "Way back after the move",
+    "Practically none"
+   ]
   ],
-  r: [
-    "In August 2020 the regulator barred Monzo from opening accounts for high-risk customers. Monzo then opened 33,039 accounts in breach of that order, 26,325 of them for high-risk customers.",
-    "Some customers had given well-known London landmarks as their address. A clean-up reviewed 217,000 customers and closed the accounts of 44,163. In July 2025 the fine was £21.1 million."
+  "tl": [
+   [
+    "Mar 2016",
+    "Master plan sets 5 November 2017."
+   ],
+   [
+    "Dec 2016",
+    "The regulator warns about running so much work in parallel."
+   ],
+   [
+    "20 Sep 2017",
+    "The board decides to re-plan."
+   ],
+   [
+    "29 Sep 2017",
+    "TSB announces early 2018, before the new plan is ready."
+   ],
+   [
+    "24 Oct 2017",
+    "The board approves the new plan."
+   ],
+   [
+    "5 Apr 2018",
+    "Sabis sends its letter confirming readiness."
+   ],
+   [
+    "20–22 Apr 2018",
+    "The move takes place."
+   ],
+   [
+    "Dec 2018",
+    "Service is back to normal."
+   ],
+   [
+    "Dec 2022",
+    "The regulators' fines are published."
+   ]
   ],
-  w: [
-    "The assumption that ordinary products mean ordinary customers was never properly tested. Monzo's own 2020 review judged the data good enough, using small samples.",
-    "Warnings came from inside. In 2019, a compliance report called the approach a regulatory breach.",
-    "Growth carried on while controls lagged. By 2022 Monzo had about 5.8 million customers."
+  "u": [
+   "Treat any cut in test scope as a change request: written, with a named owner and a risk.",
+   "Ask suppliers for test results with dates. Put every sentence in the future tense on the risk list.",
+   "Agree the go-live criteria before you announce a date, and name one person outside the project who can stop it."
+  ]
+ },
+ {
+  "id": "monzo",
+  "mode": "read",
+  "org": "Monzo",
+  "field": "Banking and KYC",
+  "when": "UK, early 2019",
+  "title": "How much do you check at sign-up?",
+  "s": [
+   "Monzo is an app-only bank that got its full licence in April 2017. It's growing very fast: from about 250,000 customers in early 2017 to 590,000 a year later, with millions more expected. Its promise is an account in minutes, with as little friction as possible. Revenue is still tiny, £2.7 million in the year to February 2018, so growth is the story investors buy.",
+   "New customers pass a selfie video check against their photo ID. An address check exists too. When it was tried, about 20% of existing current-account customers failed. Among higher-risk customers, 47% failed.",
+   "Monzo doesn't ask what people do for a living, how they plan to use the account or how much they expect to pay in. By default, every personal customer starts in the category \"No Identified Risk\". The team's view is that the products are ordinary, and transaction monitoring will catch anything odd later.",
+   "There are warnings. In December 2017 the regulator said it saw limited evidence that Monzo understood its customer relationships, and Monzo promised to look again. In August 2018 a sample of about 70,000 customers was compared with a national fraud database: almost 9% matched. In December 2018 an internal compliance report said that asking about occupation and planned use would help to rate risk better.",
+   "Now somebody proposes to remove the address check. It blocks many honest customers and slows sign-up."
   ],
-  l: "Which check in your own product exists only on paper, because everyone assumes a later step will catch the problem?",
-  src: [["FCA final notice to Monzo (PDF)", "https://www.fca.org.uk/publication/final-notices/monzo-bank-limited.pdf"], ["FCA: Monzo fined £21m", "https://www.fca.org.uk/news/press-releases/fca-fines-monzo-21m-failings-financial-crime-controls"]]
-},
-{
-  id: "zillow", mode: "listen", org: "Zillow Offers", field: "Marketplace and algorithms", when: "US, autumn 2021",
-  title: "Would you let an algorithm buy houses?",
-  s: [
-    "Zillow is the best-known property site in the United States. Its core business is selling advertising to estate agents. With Zillow Offers it does something new: it buys homes itself, at a price guided by its own forecasts, does small repairs and sells them on.",
-    "In the third quarter of 2021 it bought 9,680 homes and sold 3,032. At the end of the quarter it held 9,790 homes, and had agreed to buy 8,172 more.",
-    "The plan allows profit per home to swing by two percentage points around break-even. The forecasts are missing by far more than that. The housing market is moving fast, and repair crews are hard to find."
+  "q": "You own onboarding. What do you do with the address check?",
+  "o": [
+   {
+    "t": "Drop it. The selfie check plus monitoring is enough",
+    "did": true,
+    "n": "Monzo's choice in early 2019. It protects conversion, but monitoring is weak when you never recorded what normal looks like for that customer."
+   },
+   {
+    "t": "Keep it for everyone, and accept lower conversion",
+    "n": "Safe, but blunt. A 20% failure rate also includes honest people whose records don't match, so you need a second route for them."
+   },
+   {
+    "t": "Check by risk: light for most, more questions when signals point to higher risk",
+    "n": "Closest to what the rules ask for. The 47% failure rate among higher-risk customers was a signal to use, not a reason to remove the check."
+   }
   ],
-  q: "You're the CEO. What do you do?",
-  o: [
-    { t: "Slow down, fix the forecasting model, then grow again", n: "Reasonable if the error is fixable. But you'd still hold thousands of homes while you find out, and each miss costs real money." },
-    { t: "Keep buying. Scale will even out the errors", n: "Scale evens out random errors. It multiplies errors that all go the same way." },
-    { t: "Close it down and take the loss now", did: true, n: "Zillow's choice in November 2021. Painful, but it capped the damage and protected the core business." }
+  "r": [
+   "In August 2020 the regulator barred Monzo from opening accounts for high-risk customers. Monzo then opened 33,039 accounts in breach of that order, 26,325 of them for high-risk customers. The restriction stayed for four and a half years.",
+   "Some customers had given Buckingham Palace, 10 Downing Street or Monzo's own office as their address. Testers also found 4,213 active customers who had been signed up more than once.",
+   "A clean-up in 2022 reviewed 217,000 customers and closed the accounts of 44,163, just under 1% of all customers. In July 2025 Monzo was fined £21.1 million, after a 30% discount."
   ],
-  r: [
-    "On 2 November 2021 Zillow announced it would wind down Zillow Offers and cut about 25% of its staff.",
-    "It wrote down homes by $304 million in that quarter alone, because it had paid more than it expected to sell them for. It lost about $80,000 on each home sold."
+  "w": [
+   [
+    "One control was asked to do another's job",
+    "Monitoring compares what a customer does with what you'd expect. Monzo had never recorded what to expect. In the first half of 2019, 45% of alerts were closed as \"Undecided\"."
+   ],
+   [
+    "The dashboard looked calm because of a default",
+    "Most personal customers ended up as \"No Identified Risk\". That was mostly the starting value, not a finding. The regulator said it gave a misleading picture."
+   ],
+   [
+    "The warnings came from inside, and were on time",
+    "In 2019 the money-laundering officer raised a particular concern about the missing information, and a compliance report called it a regulatory breach. Growth carried on: 5.8 million customers by February 2022."
+   ],
+   [
+    "The fix was rushed too",
+    "The breaches of the 2020 order came from technical flaws, human error and weak governance. In February 2021 Monzo told the regulator it had found no systemic problem. Seven months later a review found more breaches."
+   ]
   ],
-  w: [
-    "Profit per home was set to swing by about 12 percentage points between the second and fourth quarters. The plan allowed two either way.",
-    "Management judged that getting bigger was too risky, needed too much capital and served too few customers: only about 10% of serious sellers who asked for an offer sold to Zillow.",
-    "A wrong price estimate on a website is embarrassing. The same estimate used to buy a house is a loss. The model hadn't changed as much as the cost of being wrong."
+  "l": "Which check in your own product exists only on paper, because everyone assumes a later step will catch the problem?",
+  "src": [
+   [
+    "FCA final notice to Monzo (PDF)",
+    "https://www.fca.org.uk/publication/final-notices/monzo-bank-limited.pdf"
+   ],
+   [
+    "FCA: Monzo fined £21m",
+    "https://www.fca.org.uk/news/press-releases/fca-fines-monzo-21m-failings-financial-crime-controls"
+   ]
   ],
-  l: "If a model you rely on were wrong in the same direction for three months, how would you notice, and what would stop it?",
-  src: [["Zillow Q3 2021 shareholder letter (SEC)", "https://www.sec.gov/Archives/edgar/data/1617640/000161764021000085/exhibit993.htm"]]
-},
-{
-  id: "olx", mode: "read", org: "OLX Autos", field: "Marketplace", when: "Global, November 2022",
-  title: "Growing 84%, and losing money. Continue?",
-  s: [
-    "OLX runs classifieds sites in many countries. The core business is simple: people list things, some pay for visibility. It's profitable and needs little capital.",
-    "OLX Autos goes further. It buys used cars, holds them and sells them on, including straight to consumers. In the six months to September 2022, revenue grew 84% to $1.0 billion, and it sold a record 114,000 cars.",
-    "In the same six months it lost $206 million, partly on stock and the consumer business. Money has become expensive, inflation is high, and used-car demand is cooling after the pandemic peak."
+  "k": [
+   [
+    "Customers, Feb 2018",
+    "590,000, up from 250,000 a year before"
+   ],
+   [
+    "Failed the address check",
+    "About 20%"
+   ],
+   [
+    "Failed it, higher-risk customers",
+    "47%"
+   ],
+   [
+    "Matched a fraud database",
+    "8.72% of a sample"
+   ],
+   [
+    "Default risk rating",
+    "\"No Identified Risk\""
+   ]
   ],
-  q: "You sit on the parent company's investment committee. What do you do?",
-  o: [
-    { t: "Keep investing. Growth like this is rare", n: "Growth shows that people buy. It doesn't show that you make money on each sale, and here every extra car also ties up cash." },
-    { t: "Pull back to the few countries that are nearest to profit", n: "A strong alternative: it tests whether the model works anywhere before you give up on it. It needs honest numbers per country." },
-    { t: "Exit, and protect the classifieds business", did: true, n: "Prosus, the parent, chose this in March 2023, about four months after reporting the record half-year." }
+  "tl": [
+   [
+    "Dec 2017",
+    "The regulator questions how well Monzo knows its customers."
+   ],
+   [
+    "Dec 2018",
+    "A compliance report recommends asking more at sign-up."
+   ],
+   [
+    "Early 2019",
+    "The address check is dropped."
+   ],
+   [
+    "Late 2019",
+    "An outside review finds serious gaps in monitoring."
+   ],
+   [
+    "Jul 2020",
+    "The address check returns."
+   ],
+   [
+    "Aug 2020",
+    "Monzo is barred from opening accounts for high-risk customers."
+   ],
+   [
+    "2022",
+    "Clean-up: 217,000 customers reviewed."
+   ],
+   [
+    "Feb 2025",
+    "The restriction is lifted."
+   ],
+   [
+    "Jul 2025",
+    "The fine: £21.1 million."
+   ]
   ],
-  r: [
-    "In March 2023 Prosus announced it would leave OLX Autos. It looked for buyers country by country. Operations in Argentina, Mexico and Colombia were shut, and about 800 jobs went.",
-    "Prosus reported that the core classifieds business kept growing and became more profitable."
+  "u": [
+   "When a check fails often, look at who fails before you remove it. Here the riskier group failed more than twice as often.",
+   "Never let a default value look like a result. Show \"not assessed\" as its own category.",
+   "If step B is meant to make up for a weak step A, write down what B needs from A, and test it."
+  ]
+ },
+ {
+  "id": "zillow",
+  "mode": "listen",
+  "org": "Zillow Offers",
+  "field": "Marketplace and algorithms",
+  "when": "US, autumn 2021",
+  "title": "Would you let an algorithm buy houses?",
+  "s": [
+   "Zillow is the best-known property site in the United States. Its core business sells advertising and services to estate agents. That part is healthy: $480 million in revenue in the third quarter of 2021, and $130 million in profit before tax.",
+   "Zillow Offers is something new. Zillow buys homes itself, at a price guided by its own forecasts, does small repairs and sells them on. The idea is to give sellers a quick, certain sale. Management wants to reach a large scale, because each home should earn only a little.",
+   "In the third quarter Zillow bought 9,680 homes but sold only 3,032. It now owns 9,790 and has agreed to buy 8,172 more. The segment that holds these homes lost $422 million before tax in the quarter.",
+   "The plan allows the profit per home to swing by two percentage points around break-even. The latest forecast for the fourth quarter is a loss of five to seven points, about twelve points worse than the second quarter. The pandemic, a short market freeze and then a sudden jump in prices have made house prices very hard to predict six months ahead. Repair crews are hard to find, so homes wait longer before they can be sold.",
+   "Zillow has $3.2 billion in cash and investments, and $4.4 billion in debt. Growing Zillow Offers would take a lot more capital."
   ],
-  w: [
-    "The company blamed the market: costlier capital, high inflation and a lasting slowdown in used cars.",
-    "The two businesses look alike from outside but work differently. A classifieds site earns from other people's stock. A car trader owns the stock, so it carries the price risk and the cost of money.",
-    "That second point is an interpretation, not something Prosus said in these terms."
+  "q": "You're the CEO. What do you do?",
+  "o": [
+   {
+    "t": "Slow down, fix the forecasting model, then grow again",
+    "n": "Reasonable if the error is fixable. But you'd still hold thousands of homes while you find out, and each miss costs real money."
+   },
+   {
+    "t": "Keep buying. Scale will even out the errors",
+    "n": "Scale evens out random errors. It multiplies errors that all go the same way."
+   },
+   {
+    "t": "Close it down and take the loss now",
+    "did": true,
+    "n": "Zillow's choice in November 2021. Painful, but it capped the damage and protected the core business."
+   }
   ],
-  l: "Which number would tell you that a fast-growing product is getting worse, not better?",
-  src: [["Prosus half-year results, Nov 2022", "https://www.businesswire.com/news/home/20221123005114/en"], ["Prosus on leaving OLX Autos, Mar 2023", "https://www.businesswire.com/news/home/20230301005953/en"], ["TechCrunch on the closures, Jun 2023", "https://techcrunch.com/2023/06/20/olx-group-layoffs/"]]
-},
-{ id: "quiz1", mode: "quiz", title: "Five questions on this week's cases", from: ["tsb", "monzo", "zillow", "olx"], qs: [
-  { q: "What happened to the plan to test both of TSB's data centres?", a: ["It was cut to one, informally, and never raised as a risk", "It was completed, but the results came in after the move", "It was refused by Lloyds, which still owned the systems"], c: 0, e: "The decision wasn't documented or escalated. An undocumented change to a test plan is a risk nobody owns." },
-  { q: "Why couldn't Monzo's transaction monitoring make up for thin checks at sign-up?", a: ["It was switched off for new customers in their first month", "The bank hadn't recorded what normal activity would look like", "The regulator didn't allow monitoring of low-risk customers"], c: 1, e: "Without occupation or expected use, there's little to compare a transaction with." },
-  { q: "Zillow bought more homes while its forecasts were off. Why did scale make that worse?", a: ["Larger volumes made each repair more expensive per home", "Sellers learned the pricing rules and waited for better offers", "Errors in the same direction add up instead of cancelling out"], c: 2, e: "Scale helps with random errors. A systematic error grows with every purchase." },
-  { q: "What is the main difference between OLX classifieds and OLX Autos?", a: ["Autos owned the stock, so it carried price risk and capital cost", "Autos charged private sellers, while classifieds charged dealers", "Autos worked in Europe only, while classifieds were global"], c: 0, e: "Owning the goods changes the economics, even if the website looks similar." },
-  { q: "TSB's supplier sent a letter confirming it was ready. What was wrong with relying on it?", a: ["It was signed by the bank's own programme team", "It covered the branches but not the mobile app", "It was partly forward-looking, with tests still pending"], c: 2, e: "Ask what has been tested, by whom and with what result. A promise about the future isn't evidence." }
-]},
-{
-  id: "n26", mode: "read", org: "N26", field: "Banking and KYC", when: "Germany, late 2021",
-  title: "Your growth is capped. What do you fix first?",
-  s: [
-    "N26 is a Berlin mobile bank that has been adding about 170,000 customers a month. Investors value it as a growth company.",
-    "The regulator, BaFin, has already fined it €4.25 million for reporting suspicious transactions late. Now it goes further: new customers are capped at about 50,000 a month, and a special monitor will follow the bank's progress.",
-    "You also run a business in the United States and a pilot in Brazil. The cap has no end date. It lifts when BaFin is satisfied."
+  "r": [
+   "On 2 November 2021 Zillow announced it would wind down Zillow Offers and cut about 25% of its staff.",
+   "It wrote down the homes it owned by $304 million in that quarter, because it had paid more than it now expected to get for them. It expected another $240 to $265 million in losses in the next quarter, mostly on homes it had already agreed to buy.",
+   "The homes it had already sold in the quarter had still made a small profit, about $7,000 each after interest. The problem sat in the homes it hadn't sold yet."
   ],
-  q: "You're on the management board. Where do the money and attention go first?",
-  o: [
-    { t: "Into compliance and systems, even if that means closing other markets", did: true, n: "Broadly N26's route: it says it spent more than €100 million, and left the US within three months of the cap." },
-    { t: "Into markets outside the regulator's reach, to keep growth going", n: "This spreads the same weak controls over more countries, and tells the regulator where your priorities are." },
-    { t: "Into earning more from existing customers, with compliance as a parallel project", n: "Part of this makes sense, and N26 did shift towards existing customers. As the main answer, it treats the cause as a side job." }
+  "w": [
+   [
+    "The error went one way",
+    "A model that is sometimes too high and sometimes too low averages out over thousands of homes. This one was wrong in the same direction at the same time, on homes bought within a few months."
+   ],
+   [
+    "Buying ran ahead of selling",
+    "Zillow bought about three homes for each one it sold. By the time the sales showed the error, the stock was already there. The volume that was meant to make the business work made the loss bigger."
+   ],
+   [
+    "Good results hid the risk",
+    "In the second quarter profit per home was above plan, because prices rose faster than the model expected. That was also a forecast error, only a pleasant one."
+   ],
+   [
+    "Few customers were happy",
+    "Only about 10% of serious sellers who asked for an offer sold to Zillow. The other 90% were mostly disappointed. Management called growing further too risky, too volatile and too hungry for capital."
+   ]
   ],
-  r: [
-    "The cap was eased to 60,000 and lifted on 1 June 2024, about two and a half years later. Weeks before that, BaFin fined N26 another €9.2 million for late reports in 2022.",
-    "It didn't end there. In December 2025, after a new audit found serious deficiencies, BaFin appointed another special monitor, demanded more capital and stopped new mortgage lending in the Netherlands. N26 still made its first annual profit for 2025: €1.6 million."
+  "l": "If a model you rely on were wrong in the same direction for three months, how would you notice, and what would stop it?",
+  "src": [
+   [
+    "Zillow Q3 2021 shareholder letter (SEC)",
+    "https://www.sec.gov/Archives/edgar/data/1617640/000161764021000085/exhibit993.htm"
+   ]
   ],
-  w: [
-    "A co-founder said the cap had cost N26 billions of euros in value. The fines were small next to that. The lost growth was the real penalty.",
-    "Fixing one problem isn't the same as fixing how the organisation finds problems. The 2025 findings were about risk management, complaints and the lending business, not only money laundering.",
-    "The last point is an interpretation based on the regulator's findings."
+  "k": [
+   [
+    "Homes bought, Q3",
+    "9,680"
+   ],
+   [
+    "Homes sold, Q3",
+    "3,032"
+   ],
+   [
+    "Owned at quarter end",
+    "9,790"
+   ],
+   [
+    "Already agreed to buy",
+    "8,172"
+   ],
+   [
+    "Swing allowed per home",
+    "2 points either way"
+   ],
+   [
+    "Forecast for Q4",
+    "5 to 7 points below break-even"
+   ]
   ],
-  l: "What would a regulator's cap on new customers cost your product per month, and would that change your budget for controls today?",
-  src: [["Banking Dive: cap lifted, May 2024", "https://www.bankingdive.com/news/n26-bafin-growth-cap-aml-compliance-sar-stalf-tayenthal/717397/"], ["Finextra: new BaFin measures, Dec 2025", "https://www.finextra.com/newsarticle/47057/n26-hit-with-fresh-bafin-sanctions-appoints-mike-dargan-ceo"], ["Finance Magnates: first annual profit", "https://www.financemagnates.com/fintech/n26-turns-first-annual-profit-as-revenue-surpasses-500-million/"]]
-},
-{
-  id: "citi", mode: "read", org: "Citibank and Revlon", field: "Banking operations", when: "US, August 2020",
-  title: "Three people approve it. Is that a control?",
-  s: [
-    "Citibank handles loan payments for Revlon, the cosmetics group. Today's job: pay lenders about $7.8 million in interest. The loan itself isn't due until 2023.",
-    "The payment software, Flexcube, makes this awkward. The simplest way is to enter the payment as if the whole loan were being repaid, then send the principal, about $894 million, to an internal account instead of to the lenders.",
-    "To do that, three boxes must be set: FRONT, FUND and PRINCIPAL. One person enters it, a second checks it, a third approves. The bank calls this the six-eyes rule."
+  "tl": [
+   [
+    "Q3 2020",
+    "583 homes sold in the quarter."
+   ],
+   [
+    "Q2 2021",
+    "Profit per home is well above plan."
+   ],
+   [
+    "Q3 2021",
+    "9,680 homes bought in three months."
+   ],
+   [
+    "Autumn 2021",
+    "Signing of new contracts is paused until the end of the year."
+   ],
+   [
+    "2 Nov 2021",
+    "Zillow announces that Zillow Offers will close."
+   ],
+   [
+    "Into 2022",
+    "The remaining homes are sold and about 25% of jobs go."
+   ]
   ],
-  q: "You own this process. What do you change before the next payment?",
-  o: [
-    { t: "Nothing. Three separate reviewers is a strong control", did: true, n: "In effect, this was the process on the day. Three people looking at the same confusing screen can share one misunderstanding." },
-    { t: "Add a fourth approver for amounts above $100 million", n: "More eyes on the same screen. It adds delay and spreads responsibility, but doesn't make the mistake visible." },
-    { t: "Make the system show, before release, how much money will leave the bank", n: "This targets the real gap. \"$894 million will leave the bank\" is hard to approve by accident." }
+  "u": [
+   "Track errors with their sign, not only their size. Ten small misses in the same direction are an alarm.",
+   "Investigate results that are far better than plan as seriously as results that are worse.",
+   "Set a volume limit that tightens by itself when the forecast leaves its agreed range."
+  ]
+ },
+ {
+  "id": "olx",
+  "mode": "read",
+  "org": "OLX Autos",
+  "field": "Marketplace",
+  "when": "Global, November 2022",
+  "title": "Growing 84%, and losing money. Continue?",
+  "s": [
+   "OLX runs classifieds sites in more than 30 countries. The core business is simple: people list things, and some pay to be seen. It needs little capital. Leaving out Ukraine, it keeps 27 cents of trading profit from each dollar of revenue, nine points better than a year ago.",
+   "OLX Autos goes further. It buys used cars, holds them and sells them on, more and more often straight to consumers. The idea is to own the whole deal instead of only the advert.",
+   "In the six months to September 2022, revenue at OLX Autos grew 84% to $1.0 billion. It sold a record 114,000 cars, 60% more than a year earlier. It also lost $206 million, mostly because of investment in selling direct to consumers.",
+   "That works out at roughly $8,800 in revenue and $1,800 in losses for each car. Revenue grew faster than the number of cars, so part of the growth is simply higher prices.",
+   "Management says this half-year is the peak of the investment and that losses will shrink from here. The parent company, Prosus, has promised that its online businesses together will be profitable within about two years. Meanwhile interest rates and inflation are rising, and the pandemic boom in used cars is fading."
   ],
-  r: [
-    "Only PRINCIPAL was ticked. All three people believed that was enough. On 11 August 2020 nearly $900 million of Citibank's own money went to Revlon's lenders. The bank noticed the next day.",
-    "Lenders holding about half returned the money. Others kept more than $500 million, and in 2021 a court let them. An appeals court overturned that in September 2022."
+  "q": "You sit on the parent company's investment committee. What do you do?",
+  "o": [
+   {
+    "t": "Keep investing. Growth like this is rare",
+    "n": "Growth shows that people buy. It doesn't show that you make money on each sale, and here every extra car also ties up cash."
+   },
+   {
+    "t": "Pull back to the few countries that are nearest to profit",
+    "n": "A strong alternative: it tests whether the model works anywhere before you give up on it. It needs honest numbers per country."
+   },
+   {
+    "t": "Exit, and protect the classifieds business",
+    "did": true,
+    "n": "Prosus, the parent, chose this in March 2023, about four months after reporting the record half-year."
+   }
   ],
-  w: [
-    "The reviewers checked that the form was filled in as they expected. None of them saw the result of the form.",
-    "A workaround had become the normal procedure, so the risky step felt routine.",
-    "The box names didn't say what they did. This is a product design failure as much as a human one."
+  "r": [
+   "In March 2023 Prosus said a worldwide growth strategy for OLX Autos was no longer right for the company, and began looking for a way out.",
+   "It first looked for a buyer or investor, then decided to sell country by country. Argentina, Mexico and Colombia found no buyer and were closed. Businesses in Chile, India, Indonesia and Turkey were named as possible sales. About 800 jobs went, on top of about 1,500 announced in January.",
+   "Prosus described the classifieds business that remained as profitable, cash-generating and growing fast."
   ],
-  l: "Where do people in your process approve a form, when they should be approving its consequence?",
-  src: [["US Court of Appeals opinion, Sep 2022 (PDF)", "https://www.govinfo.gov/content/pkg/USCOURTS-ca2-21-00487/pdf/USCOURTS-ca2-21-00487-2.pdf"], ["The Register, with the screen", "https://www.theregister.com/2021/02/19/citibank_money_mistake/"], ["Planet Money transcript (NPR)", "https://www.npr.org/transcripts/1019909860"]]
-},
-{
-  id: "ing", mode: "listen", org: "ING Netherlands", field: "Banking and KYC", when: "Netherlands, 2010 to 2016",
-  title: "When do KYC gaps become a board problem?",
-  s: [
-    "ING is one of the largest banks in the Netherlands. By law it must know its customers, watch their transactions and report unusual ones.",
-    "The compliance department is short of people and training. The monitoring system can produce more alerts than the team can handle, so it's set to produce only a limited number. Responsibility for customer checks is split over three divisions.",
-    "The central bank has warned ING about weaknesses. Improvement programmes exist, but they move slowly. No single person sees the whole picture."
+  "w": [
+   [
+    "The market turned",
+    "Prosus blamed a deep and lasting slowdown in used cars, caused by costlier capital, high inflation and the end of pandemic habits."
+   ],
+   [
+    "Two businesses under one name",
+    "A classifieds site earns from other people's goods. A car trader owns the goods, so it carries the price risk, the repairs and the cost of money. This is our reading, not Prosus' words."
+   ],
+   [
+    "Growth in revenue said little about health",
+    "Higher car prices lift revenue without selling more cars. When prices fall, the same effect works against you, and the cars on your parking lot lose value too. This is our reading as well."
+   ],
+   [
+    "The promise to investors set the clock",
+    "With a public date for profitability, the biggest loss-maker is the first place to look. The strategy may have needed more time than the parent company had."
+   ]
   ],
-  q: "You lead one of the three divisions. What do you do?",
-  o: [
-    { t: "Keep the alert limit, and work through the improvement programme", did: true, n: "Close to what happened. The limit makes the workload look under control while hiding how much is missed." },
-    { t: "Hire more analysts and raise the limit in steps", n: "Necessary, but slow. Without one owner, three divisions will still each fix their own part." },
-    { t: "Take it to the board: one owner, and a monthly count of what we're not checking", n: "It makes the hidden risk visible to the people who can fund a fix. It's also the uncomfortable option for you personally." }
+  "l": "Which number would tell you that a fast-growing product is getting worse, not better?",
+  "src": [
+   [
+    "Prosus half-year results, Nov 2022",
+    "https://www.businesswire.com/news/home/20221123005114/en"
+   ],
+   [
+    "Prosus on leaving OLX Autos, Mar 2023",
+    "https://www.businesswire.com/news/home/20230301005953/en"
+   ],
+   [
+    "TechCrunch on the closures, Jun 2023",
+    "https://techcrunch.com/2023/06/20/olx-group-layoffs/"
+   ]
   ],
-  r: [
-    "In September 2018 ING agreed to pay €775 million: a fine of €675 million, plus €100 million for what it had saved on compliance staff over the years.",
-    "Prosecutors described a women's underwear trader that allegedly laundered about €150 million through its accounts, and a one-person building-materials firm with cash machines in Suriname."
+  "k": [
+   [
+    "Revenue, six months",
+    "$1.0 billion, up 84%"
+   ],
+   [
+    "Cars sold",
+    "114,000, up 60%"
+   ],
+   [
+    "Trading loss",
+    "$206 million"
+   ],
+   [
+    "Loss per car, our calculation",
+    "About $1,800"
+   ],
+   [
+    "Core classifieds margin",
+    "27%"
+   ]
   ],
-  w: [
-    "The alert limit was set by staff capacity, not by risk. Prosecutors said only the tip of the iceberg was investigated.",
-    "Many alerts were closed almost without investigation.",
-    "With three divisions involved, nobody had the full picture. That partly explains why senior management didn't see how serious it was. Prosecutors found no evidence that individuals did it on purpose."
+  "tl": [
+   [
+    "Nov 2022",
+    "Record half-year reported. Losses are said to have peaked."
+   ],
+   [
+    "Jan 2023",
+    "OLX announces 15% job cuts worldwide, about 1,500 people."
+   ],
+   [
+    "Mar 2023",
+    "Prosus says it will look at every option for OLX Autos, including exit."
+   ],
+   [
+    "Jun 2023",
+    "Three countries closed, others for sale, about 800 more jobs cut."
+   ]
   ],
-  l: "What in your project is limited by capacity but reported as if it were limited by need?",
-  src: [["Dutch Public Prosecution Service, Sep 2018", "https://www.prosecutionservice.nl/latest/news/2018/09/04/ing-pays-775-million-due-to-serious-shortcomings-in-money-laundering-prevention"], ["ING statement (SEC filing)", "https://www.sec.gov/Archives/edgar/data/0001039765/000119312518266031/d602410dex991.htm"]]
-},
-{
-  id: "bcc", mode: "read", org: "Birmingham City Council", field: "Failed IT project", when: "UK, 1 April 2022",
-  title: "Status red, launch in ten days. Do you go?",
-  s: [
-    "Birmingham City Council is replacing its ageing finance and HR system with Oracle. The original idea was to use the standard product. Along the way it was adapted to the council's own processes, including a custom tool that matches bank payments to accounts.",
-    "The project is late. A financial impact assessment from 24 March warns of serious effects on the business. The steering committee's update for the next day doesn't clearly show it. Testers write that they can't fully test, because loading bank files keeps failing.",
-    "The committee's report shows cash management as green. The suppliers support going live. Their caveats are in the supporting detail."
+  "u": [
+   "Next to every growth figure, show the result per unit: per car, per order, per customer.",
+   "Split growth into volume and price before you celebrate it.",
+   "When a new product shares a brand with an old one, write down how each makes money. If the answers differ, manage and report them separately."
+  ]
+ },
+ {
+  "id": "quiz1",
+  "mode": "quiz",
+  "title": "Five questions on this week's cases",
+  "from": [
+   "tsb",
+   "monzo",
+   "zillow",
+   "olx"
   ],
-  q: "You sit on the steering committee. Launch is planned for 11 April. What's your vote?",
-  o: [
-    { t: "Go live, and fix the open issues afterwards", did: true, n: "The committee's decision. It works only if the open issues can be fixed while running, and matching bank payments wasn't one of those." },
-    { t: "Delay until the bank files have been tested end to end", n: "Costs time and pride. It also asks one clear question: can we close the books on this system?" },
-    { t: "Go live with HR and payroll, and hold back finance", n: "Worth asking. It needs proof that the parts can be separated, and the public reports don't show whether that was possible." }
+  "qs": [
+   {
+    "q": "What happened to the plan to test both of TSB's data centres?",
+    "a": [
+     "It was cut to one, informally, and never raised as a risk",
+     "It was completed, but the results came in after the move",
+     "It was refused by Lloyds, which still owned the systems"
+    ],
+    "c": 0,
+    "e": "The decision wasn't documented or escalated. An undocumented change to a test plan is a risk nobody owns."
+   },
+   {
+    "q": "Why couldn't Monzo's transaction monitoring make up for thin checks at sign-up?",
+    "a": [
+     "It was switched off for new customers in their first month",
+     "The bank hadn't recorded what normal activity would look like",
+     "The regulator didn't allow monitoring of low-risk customers"
+    ],
+    "c": 1,
+    "e": "Without occupation or expected use, there's little to compare a transaction with."
+   },
+   {
+    "q": "Zillow bought more homes while its forecasts were off. Why did scale make that worse?",
+    "a": [
+     "Larger volumes made each repair more expensive per home",
+     "Sellers learned the pricing rules and waited for better offers",
+     "Errors in the same direction add up instead of cancelling out"
+    ],
+    "c": 2,
+    "e": "Scale helps with random errors. A systematic error grows with every purchase."
+   },
+   {
+    "q": "What is the main difference between OLX classifieds and OLX Autos?",
+    "a": [
+     "Autos owned the stock, so it carried price risk and capital cost",
+     "Autos charged private sellers, while classifieds charged dealers",
+     "Autos worked in Europe only, while classifieds were global"
+    ],
+    "c": 0,
+    "e": "Owning the goods changes the economics, even if the website looks similar."
+   },
+   {
+    "q": "TSB's supplier sent a letter confirming it was ready. What was wrong with relying on it?",
+    "a": [
+     "It was signed by the bank's own programme team",
+     "It covered the branches but not the mobile app",
+     "It was partly forward-looking, with tests still pending"
+    ],
+    "c": 2,
+    "e": "Ask what has been tested, by whom and with what result. A promise about the future isn't evidence."
+   }
+  ]
+ },
+ {
+  "id": "n26",
+  "mode": "read",
+  "org": "N26",
+  "field": "Banking and KYC",
+  "when": "Germany, late 2021",
+  "title": "Your growth is capped. What do you fix first?",
+  "s": [
+   "N26 is a mobile bank from Berlin. It has been adding about 170,000 customers a month across Europe, and investors value it as a growth company. It also has a business in the United States and is preparing one in Brazil.",
+   "Banks must report suspicious transactions quickly. In September 2021 the German regulator, BaFin, orders N26 to pay €4.25 million because many of its reports came too late.",
+   "A few weeks later BaFin goes further. New customers are limited to 70,000 a month, and the limit is later tightened to 50,000. A special monitor will follow the bank's progress on the spot.",
+   "The cap has no end date. It lifts when BaFin is satisfied. That means N26 can't plan around it, and can't tell investors when growth will return.",
+   "Money and good people are limited. The compliance team needs both. So do the American business, the Brazilian launch and the new products meant to earn more from existing customers."
   ],
-  r: [
-    "The system went live on 11 April 2022. Within weeks, errors appeared in cash transactions. The council couldn't produce reliable accounts, and staff had to match payments by hand.",
-    "In September 2023 the council became effectively bankrupt, through a combination of equal-pay claims and the cost of this project. The bill was put at about £130 million, against an early estimate of about £20 million."
+  "q": "You're on the management board. Where do the money and attention go first?",
+  "o": [
+   {
+    "t": "Into compliance and systems, even if that means closing other markets",
+    "did": true,
+    "n": "Broadly N26's route: it says it spent more than €100 million, and left the US within three months of the cap."
+   },
+   {
+    "t": "Into markets outside the regulator's reach, to keep growth going",
+    "n": "This spreads the same weak controls over more countries, and tells the regulator where your priorities are."
+   },
+   {
+    "t": "Into earning more from existing customers, with compliance as a parallel project",
+    "n": "Part of this makes sense, and N26 did shift towards existing customers. As the main answer, it treats the cause as a side job."
+   }
   ],
-  w: [
-    "Auditors found the committee didn't properly understand the level of risk it was accepting.",
-    "Bad news didn't travel. The auditors described a culture where it was unwelcome or hard to share, so warnings sat in emails and annexes.",
-    "Choosing a standard product and then adapting it gave the council the cost of both."
+  "r": [
+   "N26 closed its US business less than three months after the cap and later ended its pilot in Brazil. It says it spent more than €100 million on compliance, systems and staff. The cap was eased to 60,000 and lifted on 1 June 2024.",
+   "Days before that, BaFin fined it another €9.2 million, because reports in 2022 had again been late. The second failure happened while the first was being repaired.",
+   "In December 2025 BaFin stepped in again, after a 2024 audit found serious deficiencies in risk management, complaints and lending. N26 got a second special monitor, had to hold more capital and may not offer new mortgages in the Netherlands. It still made its first annual profit for 2025: €1.6 million on about €500 million in revenue."
   ],
-  l: "How would a tester's worst finding reach your steering committee within a day, in their own words?",
-  src: [["The Register on the auditors' report, Feb 2025", "https://www.theregister.com/2025/02/27/birmingham_oracle_auditors/"], ["Computer Weekly on the same report", "https://www.computerweekly.com/news/366619557/Auditor-2026-till-Birmingham-recovers-from-botched-Oracle-project"], ["The Register: the cost and the bankruptcy", "https://www.theregister.com/2025/01/29/birmingham_oracle/"]]
-},
-{ id: "quiz2", mode: "quiz", title: "Five questions on this week's cases", from: ["n26", "citi", "ing", "bcc"], qs: [
-  { q: "What was the most expensive part of N26's problems with the regulator, by its co-founder's account?", a: ["The fines, which grew with each late report", "The growth it missed while the cap was in place", "The cost of leaving the United States early"], c: 1, e: "The two fines came to under €14 million. The cap, he said, cost billions in value." },
-  { q: "Why did three approvals fail to stop Citibank's payment?", a: ["Two of the three approvals were skipped to save time", "The third approver had no authority over that amount", "All three shared the same wrong idea of what the boxes did"], c: 2, e: "Independent checks need an independent view. Show reviewers the consequence, not only the form." },
-  { q: "What set the number of alerts ING's monitoring system produced?", a: ["The number of staff available to look at them", "The risk rating given to each group of clients", "The limits the central bank had agreed with ING"], c: 0, e: "Capacity set the limit, so the reports hid what wasn't being looked at." },
-  { q: "Where were the suppliers' caveats before Birmingham went live?", a: ["In a separate letter that the council never received", "In the supporting detail, not in the main message", "In the contract, as standard limits on liability"], c: 1, e: "Read the annex. Better still, ask each supplier to state its main caveat out loud in the meeting." },
-  { q: "TSB, ING and Birmingham share one pattern. Which?", a: ["A warning existed, but didn't reach the people deciding", "A new technology was used before it had been proven", "A supplier hid its failures until after the launch"], c: 0, e: "In all three, someone knew. The skill to practise is building a route for bad news." }
-]}
+  "w": [
+   [
+    "The fine was the small number",
+    "The two fines together came to under €14 million. The chief executive said the cap had cost N26 billions of euros in value, because it couldn't grow."
+   ],
+   [
+    "Focus helped",
+    "Leaving two markets freed money and attention for the problem that decided everything else. The bank also shifted from winning customers to earning more from the ones it had, and halved its loss in 2023."
+   ],
+   [
+    "Fixing a problem isn't fixing the organisation",
+    "The first measures were about money laundering. The later ones were about risk management, complaints and lending. Our reading: N26 repaired what it was told to repair, while weaknesses grew in the newer parts of the business."
+   ],
+   [
+    "Trust takes longer than systems",
+    "Even after the cap was lifted, the monitor stayed, and BaFin kept the right to bring the cap back."
+   ]
+  ],
+  "l": "What would a regulator's cap on new customers cost your product per month, and would that change your budget for controls today?",
+  "src": [
+   [
+    "Banking Dive: cap lifted, May 2024",
+    "https://www.bankingdive.com/news/n26-bafin-growth-cap-aml-compliance-sar-stalf-tayenthal/717397/"
+   ],
+   [
+    "Finextra: new BaFin measures, Dec 2025",
+    "https://www.finextra.com/newsarticle/47057/n26-hit-with-fresh-bafin-sanctions-appoints-mike-dargan-ceo"
+   ],
+   [
+    "Finance Magnates: first annual profit",
+    "https://www.financemagnates.com/fintech/n26-turns-first-annual-profit-as-revenue-surpasses-500-million/"
+   ]
+  ],
+  "k": [
+   [
+    "New customers before the cap",
+    "About 170,000 a month"
+   ],
+   [
+    "Cap",
+    "70,000, then 50,000 a month"
+   ],
+   [
+    "First fine",
+    "€4.25 million"
+   ],
+   [
+    "End date of the cap",
+    "None given"
+   ],
+   [
+    "Other bets",
+    "United States, Brazil"
+   ]
+  ],
+  "tl": [
+   [
+    "Sep 2021",
+    "€4.25 million for late reports."
+   ],
+   [
+    "Autumn 2021",
+    "Growth cap and special monitor."
+   ],
+   [
+    "Within 3 months",
+    "N26 closes its US business."
+   ],
+   [
+    "May 2024",
+    "Second fine: €9.2 million, for late reports in 2022."
+   ],
+   [
+    "1 Jun 2024",
+    "The cap is lifted."
+   ],
+   [
+    "Dec 2025",
+    "New measures: a second monitor, more capital, no new Dutch mortgages."
+   ],
+   [
+    "Jun 2026",
+    "First annual profit reported, for 2025."
+   ]
+  ],
+  "u": [
+   "Put a price on a regulator's stop: lost customers per month times their value. Use it when you argue for the controls budget.",
+   "Before launching a new product, ask whether the control team can carry it, not only the development team.",
+   "After fixing a finding, ask where else the same weakness could exist, and check there before the regulator does."
+  ]
+ },
+ {
+  "id": "citi",
+  "mode": "read",
+  "org": "Citibank and Revlon",
+  "field": "Banking operations",
+  "when": "US, August 2020",
+  "title": "Three people approve it. Is that a control?",
+  "s": [
+   "Citibank is the agent for a $1.8 billion loan that Revlon, the cosmetics group, took in 2016. It collects Revlon's payments and passes them on to the 315 lenders. The loan isn't due until 2023.",
+   "The mood is bad. Revlon is short of cash in the pandemic and has just moved valuable brands into a new loan that favours some lenders. Others feel cheated and are preparing to sue. The old loan trades at only 25 to 30 cents on the dollar, so few lenders expect to see all their money again.",
+   "Today, 11 August 2020, the job is small: pay about $7.8 million in interest, and move a few lenders into the new loan. The payment software, Flexcube, makes this awkward. The practical way is to enter it as if the whole loan were being repaid, then send the principal, about $894 million, to an internal account instead of to the lenders.",
+   "To keep the principal inside the bank, three fields must be set: PRINCIPAL, FRONT and FUND. A contractor in India enters the payment, his local manager checks it, and a senior manager in Delaware approves it. The bank calls this the six-eyes rule.",
+   "Before the payment is released, the software also shows a general warning that money will leave the bank, and asks whether to continue. Some money is supposed to leave, so the warning always appears."
+  ],
+  "q": "You own this process. What do you change before the next payment?",
+  "o": [
+   {
+    "t": "Nothing. Three separate reviewers is a strong control",
+    "did": true,
+    "n": "In effect, this was the process on the day. Three people looking at the same confusing screen can share one misunderstanding."
+   },
+   {
+    "t": "Add a fourth approver for amounts above $100 million",
+    "n": "More eyes on the same screen. It adds delay and spreads responsibility, but doesn't make the mistake visible."
+   },
+   {
+    "t": "Make the system show, before release, how much money will leave the bank",
+    "n": "This targets the real gap. The software did warn that money would leave, but the same warning appeared for a normal payment. An amount next to what you expected is much harder to approve by accident."
+   }
+  ],
+  "r": [
+   "Only PRINCIPAL was set. All three people believed that was enough. Nearly $900 million of Citibank's own money went to Revlon's lenders, three years early.",
+   "The next morning the contractor saw it while going through the previous day's transactions. Citibank asked for the money back that afternoon. Lenders holding about half returned it. Ten firms kept more than $500 million.",
+   "In February 2021 a judge ruled they could keep it: it was money they were owed, and nothing had clearly told them it was a mistake. An appeals court overturned that in September 2022, two years after the payment."
+  ],
+  "w": [
+   [
+    "Three people, one misunderstanding",
+    "The reviewers looked at the same screen with the same belief about what the fields did. A second and third pair of eyes help only if they check something different."
+   ],
+   [
+    "The warning couldn't be told apart from normal",
+    "It appeared whether $7.8 million or $900 million was leaving. The contractor clicked yes. A warning that always shows up teaches people to click through it. This is our reading."
+   ],
+   [
+    "A workaround had become the procedure",
+    "Entering a full repayment to pay some interest was a trick to get around the software. Each time it worked, it felt more routine."
+   ],
+   [
+    "The context made it costly",
+    "Angry lenders who expected to lose most of their money suddenly got all of it. In calmer times the same error might have been fixed with a few phone calls."
+   ]
+  ],
+  "l": "Where do people in your process approve a form, when they should be approving its consequence?",
+  "src": [
+   [
+    "US Court of Appeals, concurring opinion, Sep 2022 (PDF)",
+    "https://www.govinfo.gov/content/pkg/USCOURTS-ca2-21-00487/pdf/USCOURTS-ca2-21-00487-2.pdf"
+   ],
+   [
+    "The Register, with the screen",
+    "https://www.theregister.com/2021/02/19/citibank_money_mistake/"
+   ],
+   [
+    "Planet Money transcript (NPR)",
+    "https://www.npr.org/transcripts/1019909860"
+   ]
+  ],
+  "k": [
+   [
+    "Meant to go out",
+    "$7.8 million"
+   ],
+   [
+    "Meant to stay inside",
+    "$894 million"
+   ],
+   [
+    "Fields to set",
+    "PRINCIPAL, FRONT, FUND"
+   ],
+   [
+    "Approvals",
+    "Three people"
+   ],
+   [
+    "Price of the old loan",
+    "25 to 30 cents per dollar"
+   ]
+  ],
+  "tl": [
+   [
+    "2016",
+    "Revlon borrows $1.8 billion."
+   ],
+   [
+    "May 2020",
+    "Brands move to a new loan, and some lenders object."
+   ],
+   [
+    "11 Aug 2020",
+    "The payment goes out."
+   ],
+   [
+    "12 Aug 2020",
+    "The error is found. Citibank asks for the money back."
+   ],
+   [
+    "17 Aug 2020",
+    "Citibank sues the lenders who refuse."
+   ],
+   [
+    "Feb 2021",
+    "A court lets them keep it."
+   ],
+   [
+    "Sep 2022",
+    "The appeals court overturns that ruling."
+   ]
+  ],
+  "u": [
+   "Show the consequence before approval: \"$901.8 million will leave the bank. The usual amount is $7.8 million.\"",
+   "Give each reviewer a different question. One checks the input, one checks the total, one compares it with the instruction.",
+   "Keep a list of workarounds in live processes. Each one is a product requirement nobody has written down."
+  ]
+ },
+ {
+  "id": "ing",
+  "mode": "listen",
+  "org": "ING Netherlands",
+  "field": "Banking and KYC",
+  "when": "Netherlands, 2010 to 2016",
+  "title": "When do KYC gaps become a board problem?",
+  "s": [
+   "ING is one of the largest banks in the Netherlands. By law it must know who its customers are, watch their transactions and report unusual ones to the authorities. Banks are the gatekeepers of the financial system.",
+   "From 2010 onwards ING knows that its Dutch business has weaknesses here. Customer files are incomplete or missing. Some customers sit in the wrong risk group, so they get lighter checks than they should. Reviews are late, and accounts that should be closed stay open.",
+   "The monitoring system can produce more alerts than the team can handle. So it's set up to produce only a limited number. The compliance department is short of people, and those it has aren't trained well enough.",
+   "Responsibility for customer checks is split over three divisions. Each sees its own part, and nobody sees the whole. The central bank has warned ING several times and taken formal measures. Improvement programmes exist, but they move slowly.",
+   "On paper the numbers look manageable: alerts come in, and alerts get closed. More staff would cost money every year, and there's no visible incident to justify it."
+  ],
+  "q": "You lead one of the three divisions. What do you do?",
+  "o": [
+   {
+    "t": "Keep the alert limit, and work through the improvement programme",
+    "did": true,
+    "n": "Close to what happened. The limit makes the workload look under control while hiding how much is missed."
+   },
+   {
+    "t": "Hire more analysts and raise the limit in steps",
+    "n": "Necessary, but slow. Without one owner, three divisions will still each fix their own part."
+   },
+   {
+    "t": "Take it to the board: one owner, and a monthly count of what we're not checking",
+    "n": "It makes the hidden risk visible to the people who can fund a fix. It's also the uncomfortable option for you personally."
+   }
+  ],
+  "r": [
+   "In September 2018 ING agreed to pay €775 million: a fine of €675 million, plus €100 million for what it had saved on compliance staff over the years.",
+   "Prosecutors gave examples. Through one telecom company's accounts, bribes worth tens of millions of dollars went to a company owned by the daughter of Uzbekistan's president. A women's underwear trader allegedly laundered about €150 million. A one-man building-materials firm placed 15 cash machines in Suriname and really worked as a currency exchange.",
+   "ING's executive board gave up its bonus for 2018, and several former senior managers faced measures. Nobody was prosecuted personally."
+  ],
+  "w": [
+   [
+    "The limit followed capacity, not risk",
+    "The system was set to what the team could process. Prosecutors said only the proverbial tip of the iceberg was investigated. The reports showed the work done, not the work left out."
+   ],
+   [
+    "Alerts were closed too easily",
+    "The underwear trader did trigger alerts. They were set aside as \"not unusual\" with little investigation."
+   ],
+   [
+    "Three owners meant no owner",
+    "Prosecutors said the split partly explains why senior management didn't grasp how serious it was. For the same reason they couldn't hold individuals responsible: many people each held a small part."
+   ],
+   [
+    "Saving looked like efficiency",
+    "The €100 million was calculated from years of underspending on staff. Each year's saving looked sensible. The bill came later, almost eight times as large."
+   ]
+  ],
+  "l": "What in your project is limited by capacity but reported as if it were limited by need?",
+  "src": [
+   [
+    "Dutch Public Prosecution Service, Sep 2018",
+    "https://www.prosecutionservice.nl/latest/news/2018/09/04/ing-pays-775-million-due-to-serious-shortcomings-in-money-laundering-prevention"
+   ],
+   [
+    "ING statement (SEC filing)",
+    "https://www.sec.gov/Archives/edgar/data/0001039765/000119312518266031/d602410dex991.htm"
+   ]
+  ],
+  "k": [
+   [
+    "Period",
+    "2010 to 2016"
+   ],
+   [
+    "Divisions sharing the task",
+    "Three, with no overall owner"
+   ],
+   [
+    "Alerts",
+    "Limited to what staff could handle"
+   ],
+   [
+    "Central bank",
+    "Several warnings and formal measures"
+   ],
+   [
+    "Customer files",
+    "Some incomplete or missing"
+   ]
+  ],
+  "tl": [
+   [
+    "2010",
+    "ING knows about weaknesses in how its policy is applied."
+   ],
+   [
+    "2010–2016",
+    "Warnings from the central bank. Programmes move slowly."
+   ],
+   [
+    "Early 2016",
+    "Investigators notice that suspects in several cases bank with ING, and open an investigation."
+   ],
+   [
+    "Sep 2018",
+    "Settlement: €775 million."
+   ],
+   [
+    "After",
+    "One central KYC centre, and client risk committees in the business."
+   ]
+  ],
+  "u": [
+   "Report what you didn't do next to what you did: alerts suppressed, files overdue, checks skipped.",
+   "When a limit exists because of capacity, label it that way and say what it would be if risk decided.",
+   "For any duty shared by several teams, name one person who sees the total."
+  ]
+ },
+ {
+  "id": "bcc",
+  "mode": "read",
+  "org": "Birmingham City Council",
+  "field": "Failed IT project",
+  "when": "UK, 1 April 2022",
+  "title": "Green report, worried testers. Do you go?",
+  "s": [
+   "Birmingham City Council, Europe's largest local authority, handles about £3 billion a year. Its finance and HR run on an SAP system from 1999. In 2019 it chose to replace it with Oracle's cloud software.",
+   "The first plan was to go live in December 2020 for finance and February 2021 for HR and payroll, for about £20 million. It was later moved to April 2022 for everything, and the budget doubled to £40 million.",
+   "The rule was \"adopt, not adapt\": change the council's processes to fit the standard product. In practice the project did the opposite and adapted Oracle to existing habits. One of the custom parts is a system that matches bank payments to the council's accounts. Without it, you can't know who has paid.",
+   "On 24 March a financial impact assessment describes what the unresolved issues would mean for the business. The committee's papers for the next day don't point it out. Between 29 and 31 March, testers write to the integrator and the programme director: bank files won't load, important reports fail, and functions that used to work now show errors.",
+   "Today is 1 April. The committee is told that the bank matching has no open defects, apart from intermittent issues. Cash management is marked green. All three suppliers support going live. They have caveats, but those are in the supporting detail. Launch is in ten days, already more than a year late."
+  ],
+  "q": "You sit on the steering committee. Launch is planned for 11 April. What's your vote?",
+  "o": [
+   {
+    "t": "Go live, and fix the open issues afterwards",
+    "did": true,
+    "n": "The committee's decision. It works only if the open issues can be fixed while running, and matching bank payments wasn't one of those."
+   },
+   {
+    "t": "Delay until the bank files have been tested end to end",
+    "n": "Costs time and pride. It also asks one clear question: can we close the books on this system?"
+   },
+   {
+    "t": "Go live with HR and payroll, and hold back finance",
+    "n": "Worth asking. It needs proof that the parts can be separated, and the public reports don't show whether that was possible."
+   }
+  ],
+  "r": [
+   "The system went live on 11 April 2022. Within weeks, errors appeared in cash transactions. The council couldn't produce accounts that auditors could sign, and for 18 months it had no audit trail to detect fraud. Matching payments by hand and similar workarounds cost about £61,300 a week.",
+   "In September 2023 the council became effectively bankrupt. Equal-pay claims were a large part of that. The auditors called the Oracle project a contributing factor, not the root cause.",
+   "The council decided to start again with standard Oracle and buy a separate product for bank matching. In January 2026 the total was forecast at £144 million, more than seven times the first estimate."
+  ],
+  "w": [
+   [
+    "Green didn't mean tested",
+    "Cash management was reported green while staff said it was unstable. Some tests weren't finished because the system kept failing. The colour told the committee less than the emails did."
+   ],
+   [
+    "Bad news stayed in the annex",
+    "The impact assessment was never discussed, as far as the minutes show. The suppliers' caveats were in the supporting detail. The auditors described a culture where bad news was often unwelcome."
+   ],
+   [
+    "They bought standard and built custom",
+    "The council paid for a standard product and then for changing it. The custom bank matching was the part that failed worst."
+   ],
+   [
+    "Stopping might have been cheaper",
+    "The auditors concluded that, with better test information, the committee would probably not have approved the launch. Delaying and keeping SAP running might have cost less."
+   ]
+  ],
+  "l": "How would a tester's worst finding reach your steering committee within a day, in their own words?",
+  "src": [
+   [
+    "The Register on the auditors' report, Feb 2025",
+    "https://www.theregister.com/2025/02/27/birmingham_oracle_auditors/"
+   ],
+   [
+    "Computer Weekly on the same report",
+    "https://www.computerweekly.com/news/366619557/Auditor-2026-till-Birmingham-recovers-from-botched-Oracle-project"
+   ],
+   [
+    "The Register: cost and delays, Jan 2026",
+    "https://www.theregister.com/2026/01/29/birmingham_oracle_latest/"
+   ],
+   [
+    "The Register: weekly cost of workarounds, Dec 2024",
+    "https://www.theregister.com/2024/12/06/birmingham_erp_budget/"
+   ]
+  ],
+  "k": [
+   [
+    "Money managed",
+    "About £3 billion a year"
+   ],
+   [
+    "Budget",
+    "£20 million, then £40 million"
+   ],
+   [
+    "First go-live date",
+    "December 2020"
+   ],
+   [
+    "Cash management status",
+    "Green"
+   ],
+   [
+    "Testers' emails that week",
+    "Bank files won't load"
+   ]
+  ],
+  "tl": [
+   [
+    "Jul 2019",
+    "Oracle chosen to replace SAP."
+   ],
+   [
+    "Dec 2020",
+    "First planned go-live, missed."
+   ],
+   [
+    "24 Mar 2022",
+    "Impact assessment written."
+   ],
+   [
+    "29–31 Mar 2022",
+    "Testers report failures by email."
+   ],
+   [
+    "1 Apr 2022",
+    "The committee meets, and suppliers support launch."
+   ],
+   [
+    "11 Apr 2022",
+    "Go-live."
+   ],
+   [
+    "Sep 2023",
+    "The council is effectively bankrupt."
+   ],
+   [
+    "Feb 2025",
+    "The auditors' forensic report."
+   ],
+   [
+    "Jan 2026",
+    "Total cost forecast at £144 million."
+   ]
+  ],
+  "u": [
+   "Define what each colour means before the project starts. Green should need evidence, such as a test passed on a date.",
+   "Give testers five minutes in the go-live meeting, without the programme manager summarising for them.",
+   "Ask one closing question before launch: \"What would make you vote no?\" Write down every answer."
+  ]
+ },
+ {
+  "id": "quiz2",
+  "mode": "quiz",
+  "title": "Five questions on this week's cases",
+  "from": [
+   "n26",
+   "citi",
+   "ing",
+   "bcc"
+  ],
+  "qs": [
+   {
+    "q": "What was the most expensive part of N26's problems with the regulator, by its co-founder's account?",
+    "a": [
+     "The fines, which grew with each late report",
+     "The growth it missed while the cap was in place",
+     "The cost of leaving the United States early"
+    ],
+    "c": 1,
+    "e": "The two fines came to under €14 million. The cap, he said, cost billions in value."
+   },
+   {
+    "q": "Why did three approvals fail to stop Citibank's payment?",
+    "a": [
+     "Two of the three approvals were skipped to save time",
+     "The third approver had no authority over that amount",
+     "All three shared the same wrong idea of what the boxes did"
+    ],
+    "c": 2,
+    "e": "Independent checks need an independent view. Show reviewers the consequence, not only the form."
+   },
+   {
+    "q": "What set the number of alerts ING's monitoring system produced?",
+    "a": [
+     "The number of staff available to look at them",
+     "The risk rating given to each group of clients",
+     "The limits the central bank had agreed with ING"
+    ],
+    "c": 0,
+    "e": "Capacity set the limit, so the reports hid what wasn't being looked at."
+   },
+   {
+    "q": "Where were the suppliers' caveats before Birmingham went live?",
+    "a": [
+     "In a separate letter that the council never received",
+     "In the supporting detail, not in the main message",
+     "In the contract, as standard limits on liability"
+    ],
+    "c": 1,
+    "e": "Read the annex. Better still, ask each supplier to state its main caveat out loud in the meeting."
+   },
+   {
+    "q": "TSB, ING and Birmingham share one pattern. Which?",
+    "a": [
+     "A warning existed, but didn't reach the people deciding",
+     "A new technology was used before it had been proven",
+     "A supplier hid its failures until after the launch"
+    ],
+    "c": 0,
+    "e": "In all three, someone knew. The skill to practise is building a route for bad news."
+   }
+  ]
+ }
 ];
 </script>
 <script>
@@ -3160,6 +4067,7 @@ function speak(parts, btn, idle){
   next();
 }
 const paras = a => a.map(p => `<p>${esc(p)}</p>`).join('');
+const facts = (rows, a, b) => `<div class="tablewrap"><table class="t c-facts"><thead class="sr-only"><tr><th scope="col">${a}</th><th scope="col">${b}</th></tr></thead><tbody>${rows.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div>`;
 RENDER.case = (c, id) => {
   const x = CASES.find(y => y.id === id); if (!x) return RENDER.cases(c);
   if (x.mode === 'quiz') return caseQuiz(c, x);
@@ -3169,24 +4077,27 @@ RENDER.case = (c, id) => {
   <p class="c-meta">${esc(x.field)} · ${esc(x.when)}</p>
   <h2 class="sec c-step" style="margin-top:28px">The situation <span class="small">3 min</span></h2>
   ${talk('s', x.mode === 'listen' && !s.revealed)}<div class="c-txt">${paras(x.s)}</div>
+  <h3 class="sub">The numbers</h3>${facts(x.k, 'Figure', 'Value')}
   ${s.revealed ? '' : `<h2 class="sec c-step">Your decision <span class="small">2 min</span></h2>
   <form id="cForm"><fieldset class="c-opts"><legend>${esc(x.q)}</legend>${x.o.map((o, k) => `<label class="opt"><input type="radio" name="pick" value="${k}" ${s.pick === k ? 'checked' : ''}><span>${esc(o.t)}</span></label>`).join('')}</fieldset>
   <label class="c-f" for="cWhy">Your main reason, in one sentence</label><textarea class="c-in" id="cWhy" maxlength="400">${esc(s.why || '')}</textarea>
   <fieldset class="c-sure"><legend>How sure are you?</legend>${[['sure', "I'm sure"], ['guess', 'Guessing']].map(([v, t]) => `<label><input type="radio" name="sure" value="${v}" ${s.sure === v ? 'checked' : ''}>${t}</label>`).join('')}</fieldset>
   <p class="c-hold" id="cHold" role="alert"></p><button class="btn btn-primary" type="submit">See what happened</button></form>`}
-  ${s.revealed ? `<h2 class="sec c-step" id="result">What happened <span class="small">3 min</span></h2>
+  ${s.revealed ? `<h2 class="sec c-step" id="result">What happened <span class="small">4 min</span></h2>
   ${talk('r', x.mode === 'listen')}<div class="c-txt">${paras(x.r)}</div>
-  <h3 class="sub">Why</h3><ul class="list">${x.w.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-  <h3 class="sub">${esc(x.q)}</h3>
+  <h3 class="sub">Timeline</h3>${facts(x.tl, 'When', 'What happened')}
+  <h2 class="sec">Why it went this way</h2>${x.w.map(([h, t]) => `<h3 class="sub c-why">${esc(h)}</h3><p>${esc(t)}</p>`).join('')}
+  <h2 class="sec">Your options, looking back</h2>
   <div class="group">${x.o.map((o, k) => `<div class="c-ans">${k === s.pick || o.did ? `<div class="tags">${k === s.pick ? `<span class="pill you">Your choice, ${s.sure === 'sure' ? 'sure' : 'guessing'}</span>` : ''}${o.did ? '<span class="pill">What they did</span>' : ''}</div>` : ''}<strong>${esc(o.t)}</strong><p>${esc(o.n)}</p>${k === s.pick && s.why ? `<p>Your reason: ${esc(s.why)}</p>` : ''}</div>`).join('')}</div>
   <p class="small">You know the ending now and they didn't. Judge your reasoning, not whether you matched the result.</p>
-  <h2 class="sec c-step">Your rule <span class="small">2 min</span></h2>
+  <h2 class="sec">Use it in your own work</h2><ul class="list">${x.u.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+  <h2 class="sec c-step">Your rule <span class="small">1 min</span></h2>
   <label class="c-f" for="cRule" style="margin-top:0">${esc(x.l)}</label><textarea class="c-in" id="cRule" maxlength="400">${esc(s.rule || '')}</textarea>
   <p class="c-hold" id="cHold2" role="alert"></p>
   <div class="row"><button class="btn btn-primary" id="cDone">${s.done ? 'Save the rule' : 'Save and finish'}</button><button class="btn btn-ghost" data-go="cases">All cases</button></div>
   <h2 class="sec">Sources</h2><ul class="list">${x.src.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}<span class="sr-only"> (opens in a new tab)</span></a></li>`).join('')}</ul>
-  <p class="small">Checked on 23 December 2026. The options and comments are written for this course.</p>` : ''}`;
-  c.querySelectorAll('[data-talk]').forEach(b => b.onclick = () => { const on = !!speech; c.querySelectorAll('[data-talk]').forEach(o => { if (o !== b) o.textContent = 'Listen'; }); if (on && b.textContent !== 'Stop') stopSpeech(); speak(b.dataset.talk === 's' ? [...x.s, x.q] : [...x.r, ...x.w], b, 'Listen'); });
+  <p class="small">Checked on 23 December 2026. The options, comments and advice are written for this course.</p>` : ''}`;
+  c.querySelectorAll('[data-talk]').forEach(b => b.onclick = () => { const on = !!speech; c.querySelectorAll('[data-talk]').forEach(o => { if (o !== b) o.textContent = 'Listen'; }); if (on && b.textContent !== 'Stop') stopSpeech(); speak(b.dataset.talk === 's' ? [...x.s, x.q] : [...x.r, ...x.w.flat().map(t => /[.?!"]$/.test(t) ? t : t + '.')], b, 'Listen'); });
   const f = $('#cForm');
   if (f) {
     f.addEventListener('input', () => { const p = f.elements.pick.value, u = f.elements.sure.value; if (p !== '') s.pick = +p; if (u) s.sure = u; s.why = $('#cWhy').value; $('#cHold').textContent = ''; save(); });
